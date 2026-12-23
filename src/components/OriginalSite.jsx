@@ -42,19 +42,37 @@ function Photo({ src, alt, className = "", fallback = "" }) {
 
 function Header() {
   const [open, setOpen] = useState(false);
+  const [ventureMenuOpen, setVentureMenuOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
+  const [searchQuery, setSearchQuery] = useState("");
   const path = window.location.pathname.replace(/\/$/, "") || "/";
   const links = [
     ["ABOUT", "/about"],
-    ["VENTURES", "/ventures"],
     ["BLOG", "/blog"],
     ["CONTACT", "/contact"]
+  ];
+  const ventureLinks = [
+    ["ALL VENTURES", "/ventures"],
+    ["DEVELOPMENT & PROJECTS", "/ventures#development"],
+    ["ONEX ACADEMY", "/ventures/academy"],
+    ["PROPERTIES", "/ventures/properties"],
+    ["MARKET SERVICES", "/ventures/services"],
+    ["FOUNDATION", "/ventures/foundation"],
+    ["BPTX", "/ventures#bptx"],
+    ["HOMEX", "/ventures#homex"]
   ];
 
   useEffect(() => {
     document.body.classList.toggle("nav-open", open || searchOpen);
     return () => document.body.classList.remove("nav-open");
   }, [open, searchOpen]);
+
+  const submitSearch = (event) => {
+    event.preventDefault();
+    const query = searchQuery.trim();
+    if (!query) return;
+    window.location.href = "/search?q=" + encodeURIComponent(query);
+  };
 
   return (
     <header className="site-header original-header">
@@ -64,19 +82,34 @@ function Header() {
       </a>
       <div className="original-header-actions">
         <nav className="original-nav" aria-label="Main navigation">
-          <a className={path === "/about" ? "active" : ""} href="/about">ABOUT</a>
+          <a className={path === "/about" ? "active" : ""} aria-current={path === "/about" ? "page" : undefined} href="/about">ABOUT</a>
           <div className="original-nav-dropdown">
-            <a className={path.startsWith("/ventures") ? "active" : ""} href="/ventures">VENTURES <ChevronDown size={13}/></a>
-            <div className="original-dropdown-menu">
-              <a href="/ventures">Global Ventures</a>
-              <a href="/ventures/properties">Properties</a>
-              <a href="/ventures/academy">ONEX Academy</a>
-              <a href="/ventures/services">Market Services</a>
-              <a href="/ventures/foundation">Foundation</a>
-            </div>
+            <a className={path.startsWith("/ventures") ? "active" : ""} aria-current={path.startsWith("/ventures") ? "page" : undefined} href="/ventures">VENTURES</a>
+            <button
+              className="original-dropdown-toggle"
+              type="button"
+              aria-label={ventureMenuOpen ? "Close Ventures menu" : "Open Ventures menu"}
+              aria-expanded={ventureMenuOpen}
+              onClick={() => setVentureMenuOpen(!ventureMenuOpen)}
+            >
+              <ChevronDown size={13}/>
+            </button>
+            {ventureMenuOpen && (
+              <div className="original-dropdown-menu is-open">
+                {ventureLinks.map(([label, href]) => (
+                  <a href={href} key={href} onClick={() => setVentureMenuOpen(false)}>{label}</a>
+                ))}
+              </div>
+            )}
           </div>
-          <a className={path === "/blog" ? "active" : ""} href="/blog">BLOG</a>
-          <a className={path === "/contact" ? "active" : ""} href="/contact">CONTACT</a>
+          {links.slice(1).map(([label, href]) => (
+            <a
+              className={path === href ? "active" : ""}
+              aria-current={path === href ? "page" : undefined}
+              href={href}
+              key={href}
+            >{label}</a>
+          ))}
         </nav>
         <button className="original-search-button" type="button" aria-label="Search" aria-expanded={searchOpen} onClick={() => setSearchOpen(!searchOpen)}>
           {searchOpen ? <X size={19}/> : <Search size={19}/>}
@@ -86,16 +119,28 @@ function Header() {
         </button>
       </div>
       {searchOpen && (
-        <form className="original-search-panel" onSubmit={(event) => {event.preventDefault(); window.location.href="/blog";}}>
-          <input aria-label="Search the website" placeholder="Search..." autoFocus/>
+        <form className="original-search-panel" onSubmit={submitSearch} role="search">
+          <input
+            aria-label="Search the website"
+            placeholder="Search pages and ventures..."
+            value={searchQuery}
+            onChange={(event) => setSearchQuery(event.target.value)}
+            autoFocus
+            required
+          />
           <button type="submit" aria-label="Submit search"><Search size={17}/></button>
         </form>
       )}
       {open && (
         <nav className="original-mobile-nav" aria-label="Mobile navigation">
-          {links.map(([label, href]) => <a href={href} key={href} onClick={() => setOpen(false)}>{label}<ArrowUpRight size={15}/></a>)}
-          <a href="/ventures/properties" onClick={() => setOpen(false)}>PROPERTIES<ArrowUpRight size={15}/></a>
-          <a href="/ventures/academy" onClick={() => setOpen(false)}>ONEX ACADEMY<ArrowUpRight size={15}/></a>
+          <a href="/" onClick={() => setOpen(false)}>HOME<ArrowUpRight size={15}/></a>
+          <a href="/about" onClick={() => setOpen(false)}>ABOUT<ArrowUpRight size={15}/></a>
+          <a href="/ventures" onClick={() => setOpen(false)}>ALL VENTURES<ArrowUpRight size={15}/></a>
+          {ventureLinks.slice(1).map(([label, href]) => (
+            <a href={href} key={href} onClick={() => setOpen(false)}>{label}<ArrowUpRight size={15}/></a>
+          ))}
+          <a href="/blog" onClick={() => setOpen(false)}>BLOG<ArrowUpRight size={15}/></a>
+          <a href="/contact" onClick={() => setOpen(false)}>CONTACT<ArrowUpRight size={15}/></a>
         </nav>
       )}
     </header>
@@ -479,6 +524,56 @@ function InsightsPage() {
   </>;
 }
 
+const searchablePages = [
+  { title: "Home", description: "Dr. Nittin K.A., ONEX Group, strategic portfolio and global footprint.", href: "/" , terms: "home founder personal brand vision empire" },
+  { title: "About Dr. Nittin K.A.", description: "The Visionary, leadership story, legacy and ONEX Group verticals.", href: "/about", terms: "about biography profile 20 years sangram singh" },
+  { title: "Global Ventures", description: "ONEX Development, global network and selected projects.", href: "/ventures", terms: "ventures development real estate projects canada india uae" },
+  { title: "ONEX Academy", description: "Professional programs, training courses and future skills.", href: "/ventures/academy", terms: "academy education course real estate manager professional expert business gateway" },
+  { title: "Properties", description: "ONEX Properties, Seven Seas and Vocatech.", href: "/ventures/properties", terms: "properties real estate property seven seas vocatech" },
+  { title: "Market Services", description: "Consulting, advisory and BPTX services.", href: "/ventures/services", terms: "market services consulting advisory feasibility analysis bptx" },
+  { title: "ONEX Foundation", description: "Community, education and social impact initiatives.", href: "/ventures/foundation", terms: "foundation social impact ngo shiksha yatra scholarship education" },
+  { title: "BPTX", description: "Blockchain-enabled real estate tokenisation information.", href: "/ventures#bptx", terms: "bptx token blockchain property investment" },
+  { title: "HOMEX", description: "Vacation homes and global property services.", href: "/ventures#homex", terms: "homex vacation homes property" },
+  { title: "Contact", description: "Business enquiries and global contact information.", href: "/contact", terms: "contact email connect message enquiry" }
+];
+
+function SearchResultsPage() {
+  const initialQuery = new URLSearchParams(window.location.search).get("q") || "";
+  const [query, setQuery] = useState(initialQuery);
+  const normalized = query.trim().toLowerCase();
+  const results = normalized
+    ? searchablePages.filter((item) => (item.title + " " + item.description + " " + item.terms).toLowerCase().includes(normalized))
+    : [];
+  const submit = (event) => {
+    event.preventDefault();
+    const value = query.trim();
+    if (value) window.location.href = "/search?q=" + encodeURIComponent(value);
+  };
+
+  return (
+    <>
+      <PageHero kicker="DR. NITTIN K.A. · SEARCH" title={<>Search <em>the Website</em></>} subtitle="Find pages, ventures, projects and information across the website." />
+      <section className="search-results-page">
+        <form className="search-results-form" onSubmit={submit} role="search">
+          <input value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Search pages and ventures..." aria-label="Search query" />
+          <button className="gold-button" type="submit"><Search size={15}/> SEARCH</button>
+        </form>
+        {normalized ? (
+          <>
+            <p className="search-result-count">{results.length} result{results.length === 1 ? "" : "s"} for “{initialQuery || query}”</p>
+            {results.length ? (
+              <div className="search-result-list">
+                {results.map((item) => <a href={item.href} key={item.href}><div><h2>{item.title}</h2><p>{item.description}</p></div><ArrowUpRight size={17}/></a>)}
+              </div>
+            ) : <p className="search-empty">No matching pages found. Try searching for About, Ventures, Academy, Properties, Foundation or Contact.</p>}
+          </>
+        ) : <p className="search-empty">Enter a page, venture or topic to search.</p>}
+        <a className="search-back-home" href="/">RETURN TO HOME <ArrowRight size={14}/></a>
+      </section>
+    </>
+  );
+}
+
 export default function OriginalSite() {
   const path = window.location.pathname.replace(/\/$/, "") || "/";
   useEffect(() => {
@@ -488,6 +583,7 @@ export default function OriginalSite() {
       "/ventures": "Global Ventures | Dr. Nittin K.A.",
       "/contact": "Contact Dr. Nittin K.A. | Global Business Inquiries",
       "/blog": "Business Insights | Dr. Nittin K.A.",
+      "/search": "Search | Dr. Nittin K.A.",
       "/ventures/properties": "The Properties | Dr. Nittin K.A.",
       "/ventures/academy": "ONEX Academy | Dr. Nittin K.A.",
       "/ventures/services": "Market Services | Dr. Nittin K.A.",
@@ -502,6 +598,7 @@ export default function OriginalSite() {
     case "/ventures": page = <VenturesPage />; break;
     case "/contact": page = <ContactPage />; break;
     case "/blog": page = <InsightsPage />; break;
+    case "/search": page = <SearchResultsPage />; break;
     case "/ventures/properties": page = <PropertiesPage />; break;
     case "/ventures/academy": page = <AcademyPage />; break;
     case "/ventures/services": page = <ServicesPage />; break;
