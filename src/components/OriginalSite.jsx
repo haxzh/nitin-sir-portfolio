@@ -4,6 +4,7 @@ import {
   X, ChevronRight, Building2, GraduationCap, Hotel, Award, Users,
   BriefcaseBusiness, HeartHandshake, ShieldCheck, Phone, ExternalLink
 } from "lucide-react";
+import heroFallbackImage from "../assets/hero.png";
 import {
   profile, pillars, ventures, canadaProjects, indiaProjects, uaeProjects,
   academyPrograms, hospitalityBrands, hubs, impactInitiatives, awards
