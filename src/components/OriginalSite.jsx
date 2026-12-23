@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import {
   ArrowDown, ArrowRight, ArrowUpRight, Globe2, Mail, MapPin, Menu,
   X, ChevronRight, Building2, GraduationCap, Hotel, Award, Users,
-  BriefcaseBusiness, HeartHandshake, ShieldCheck, Phone, ExternalLink
+  BriefcaseBusiness, HeartHandshake, ShieldCheck, Phone, ExternalLink, Search, ChevronDown
 } from "lucide-react";
 import heroFallbackImage from "../assets/hero.png";
 import {
@@ -42,48 +42,60 @@ function Photo({ src, alt, className = "", fallback = "" }) {
 
 function Header() {
   const [open, setOpen] = useState(false);
-  const [scrolled, setScrolled] = useState(false);
+  const [searchOpen, setSearchOpen] = useState(false);
   const path = window.location.pathname.replace(/\/$/, "") || "/";
   const links = [
-    ["Home", "/"],
-    ["About", "/about"],
-    ["Ventures", "/ventures"],
-    ["Business Insights", "/blog"],
-    ["Contact", "/contact"]
+    ["ABOUT", "/about"],
+    ["VENTURES", "/ventures"],
+    ["BLOG", "/blog"],
+    ["CONTACT", "/contact"]
   ];
 
   useEffect(() => {
-    const update = () => setScrolled(window.scrollY > 24);
-    update();
-    window.addEventListener("scroll", update, { passive: true });
-    return () => window.removeEventListener("scroll", update);
-  }, []);
-
-  useEffect(() => {
-    document.body.classList.toggle("nav-open", open);
+    document.body.classList.toggle("nav-open", open || searchOpen);
     return () => document.body.classList.remove("nav-open");
-  }, [open]);
+  }, [open, searchOpen]);
 
   return (
-    <header className={"site-header " + (scrolled ? "is-scrolled" : "")}>
-      <a className="brand" href="/" aria-label="Dr. Nittin K.A. home">
-        <span className="brand-mark">N<span>K</span></span>
-        <span className="brand-copy"><strong>DR. NITTIN K.A.</strong><small>BUILDING GLOBAL LEGACIES</small></span>
+    <header className="site-header original-header">
+      <a className="original-brand" href="/" aria-label="Dr. Nittin K.A. home">
+        <strong>DR. NITTIN <span>K.A.</span></strong>
+        <small>PERSONAL BRAND</small>
       </a>
-      <nav className="desktop-nav" aria-label="Main navigation">
-        {links.map(([label, href]) => (
-          <a className={path === href || (href !== "/" && path.startsWith(href)) ? "active" : ""} href={href} key={href}>{label}</a>
-        ))}
-      </nav>
-      <a className="header-cta" href="/contact">Connect <ArrowUpRight size={15} /></a>
-      <button className="nav-toggle" type="button" aria-label={open ? "Close menu" : "Open menu"} aria-expanded={open} onClick={() => setOpen(!open)}>
-        {open ? <X size={23} /> : <Menu size={23} />}
-      </button>
+      <div className="original-header-actions">
+        <nav className="original-nav" aria-label="Main navigation">
+          <a className={path === "/about" ? "active" : ""} href="/about">ABOUT</a>
+          <div className="original-nav-dropdown">
+            <a className={path.startsWith("/ventures") ? "active" : ""} href="/ventures">VENTURES <ChevronDown size={13}/></a>
+            <div className="original-dropdown-menu">
+              <a href="/ventures">Global Ventures</a>
+              <a href="/ventures/properties">Properties</a>
+              <a href="/ventures/academy">ONEX Academy</a>
+              <a href="/ventures/services">Market Services</a>
+              <a href="/ventures/foundation">Foundation</a>
+            </div>
+          </div>
+          <a className={path === "/blog" ? "active" : ""} href="/blog">BLOG</a>
+          <a className={path === "/contact" ? "active" : ""} href="/contact">CONTACT</a>
+        </nav>
+        <button className="original-search-button" type="button" aria-label="Search" aria-expanded={searchOpen} onClick={() => setSearchOpen(!searchOpen)}>
+          {searchOpen ? <X size={19}/> : <Search size={19}/>}
+        </button>
+        <button className="original-mobile-toggle" type="button" aria-label={open ? "Close menu" : "Open menu"} aria-expanded={open} onClick={() => setOpen(!open)}>
+          {open ? <X size={22}/> : <Menu size={22}/>}
+        </button>
+      </div>
+      {searchOpen && (
+        <form className="original-search-panel" onSubmit={(event) => {event.preventDefault(); window.location.href="/blog";}}>
+          <input aria-label="Search the website" placeholder="Search..." autoFocus/>
+          <button type="submit" aria-label="Submit search"><Search size={17}/></button>
+        </form>
+      )}
       {open && (
-        <nav className="mobile-nav" aria-label="Mobile navigation">
-          {links.map(([label, href]) => <a href={href} key={href} onClick={() => setOpen(false)}>{label}<ArrowUpRight size={16} /></a>)}
-          <a href="/ventures/properties" onClick={() => setOpen(false)}>Luxury Properties<ArrowUpRight size={16} /></a>
-          <a href="/ventures/academy" onClick={() => setOpen(false)}>ONEX Academy<ArrowUpRight size={16} /></a>
+        <nav className="original-mobile-nav" aria-label="Mobile navigation">
+          {links.map(([label, href]) => <a href={href} key={href} onClick={() => setOpen(false)}>{label}<ArrowUpRight size={15}/></a>)}
+          <a href="/ventures/properties" onClick={() => setOpen(false)}>PROPERTIES<ArrowUpRight size={15}/></a>
+          <a href="/ventures/academy" onClick={() => setOpen(false)}>ONEX ACADEMY<ArrowUpRight size={15}/></a>
         </nav>
       )}
     </header>
@@ -188,19 +200,17 @@ function HomePage() {
   ];
   return (
     <>
-      <section className="home-hero" id="home">
-        <div className="hero-grain" />
-        <div className="home-hero-copy">
-          <SectionEyebrow light>VISIONARY • ENTREPRENEUR • LEADER</SectionEyebrow>
-          <p className="hero-pretitle">DR. NITTIN K.A. PERSONAL BRAND</p>
-          <h1>DR. NITTIN<br /><em>K.A.</em></h1>
-          <div className="hero-line" />
-          <h2>Building Global Legacies</h2>
-          <p>Redefining global development through visionary leadership and unwavering excellence. Building empires that stand the test of time.</p>
-          <div className="hero-actions"><a className="gold-button" href="#enterprise">EXPLORE THE VISION <ArrowUpRight size={15} /></a><a className="text-button" href="/about">READ BIOGRAPHY <ArrowRight size={15} /></a></div>
-          <span className="hero-scroll-label">SCROLL <ArrowDown size={14} /></span>
+      <section className="home-hero original-home-hero" id="home">
+        <div className="original-hero-content">
+          <p className="original-hero-kicker">VISIONARY <span>•</span> ENTREPRENEUR <span>•</span> LEADER</p>
+          <h1><span>DR. NITTIN</span><em>K.A.</em></h1>
+          <p className="original-hero-description">Redefining global development through visionary leadership and<br className="desktop-break"/> unwavering excellence. Building empires that stand the test of time.</p>
+          <div className="original-hero-actions">
+            <a className="original-gold-pill" href="#enterprise">EXPLORE THE VISION</a>
+            <a className="original-dark-pill" href="/about">READ BIOGRAPHY</a>
+          </div>
+          <a className="original-scroll" href="#enterprise">SCROLL <ArrowDown size={13}/></a>
         </div>
-        <div className="home-hero-portrait"><div className="portrait-border" /><Photo src={portrait} alt="Dr. Nittin K.A." className="portrait-photo" fallback={fallbackPortrait} /><span className="portrait-caption">DR. NITTIN K.A. · COFOUNDER & CEO</span></div>
       </section>
       <section className="enterprise-section" id="enterprise">
         <div className="enterprise-head"><SectionEyebrow>THE GLOBAL ENTERPRISE</SectionEyebrow><h2>ONE X <em>EMPIRE</em></h2><p>A diversified portfolio of industry-leading ventures, committed to excellence and sustainable global growth.</p></div>
