@@ -61,3 +61,31 @@
 @media(max-width:420px){
   .bptx-why-grid{grid-template-columns:1fr}
 }
+
+
+/* Source media/layout corrections from the public nittinka.com page */
+.india-project-visual{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:210px 210px;gap:10px;align-self:stretch}
+.india-project-visual .photo{min-height:0}
+.india-project-visual .photo:first-child{grid-row:span 2}
+.course-grid article{position:relative;overflow:hidden}
+.course-photo{width:calc(100% + 48px);height:170px;margin:-24px -24px 20px}
+.course-photo img{object-fit:cover}
+.academy-team-photo{height:240px;width:100%;margin-top:24px}
+.academy-stats{grid-template-columns:repeat(4,1fr)}
+.vocatech-ai-visual{height:300px;margin-top:34px}
+.vocatech-ai-caption{color:#aeb9c5;font-size:9px;line-height:1.8}
+.shiksha-gallery{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:12px 0 28px}
+.shiksha-gallery .photo{height:210px}
+@media(max-width:760px){
+  .india-project-visual{grid-template-columns:1fr 1fr;grid-template-rows:140px 140px}
+  .course-photo{height:145px}
+  .academy-stats{grid-template-columns:1fr 1fr}
+  .academy-team-photo{height:190px}
+  .vocatech-ai-visual{height:220px}
+  .shiksha-gallery .photo{height:145px}
+}
+@media(max-width:420px){
+  .academy-stats{grid-template-columns:1fr}
+  .shiksha-gallery{grid-template-columns:1fr}
+  .shiksha-gallery .photo{height:180px}
+}
