@@ -1,16 +1,31 @@
-# React + Vite
+# Dr. Nittin K.A. — Executive Personal Brand
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+A responsive React + Vite personal branding website for Dr. Nittin K.A., Cofounder & CEO of ONEX Group.
 
-Currently, two official plugins are available:
+## Stack
+- React + Vite
+- Framer Motion
+- Lucide React
+- Custom responsive CSS
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Local development
+```bash
+npm install
+npm run dev
+```
 
-## React Compiler
+## Production build
+```bash
+npm run build
+npm run preview
+```
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+The production site is generated in `dist/`. Upload the **contents** of `dist/` to the domain's cPanel `public_html` folder.
 
-## Expanding the Oxlint configuration
+## Content and images
+Portfolio facts and content are centralised in `src/data/portfolioData.js`. Replace illustrative Unsplash photography with approved ONEX / Dr. Nittin K.A. media before public launch. The hero portrait currently references the portrait URL linked from the official website: `https://www.nittinka.com/images/Nitinsir.png`.
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
+The contact form opens the visitor's email application with a prepared message. It does not deliver messages through a server. Use a trusted form endpoint or backend if direct web submissions are required.
+
+## Hosting
+The Vite build is static and does not require a Node.js process on GoDaddy cPanel. The `public/.htaccess` file is copied into `dist/` during build and provides SPA fallback and basic response headers.
