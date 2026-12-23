@@ -72,14 +72,15 @@ export const hubs = [
 ];
 
 export const impactInitiatives = [
-  { title: "One for One", category: "Education & essentials", detail: "The official site reports 10,000+ pairs of shoes provided to underprivileged children.", image: "https://images.unsplash.com/photo-1516627145497-ae6968895b74?auto=format&fit=crop&w=900&q=85" },
-  { title: "COVID Relief", category: "Healthcare support", detail: "Distribution of oxygen cylinders and frontline healthcare resources during COVID-19.", image: "https://images.unsplash.com/photo-1584515933487-779824d29309?auto=format&fit=crop&w=900&q=85" },
-  { title: "Gift of Sight", category: "Community health", detail: "Free eye-care services through medical camps, vision screening and corrective eyewear.", image: "https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?auto=format&fit=crop&w=900&q=85" },
-  { title: "Paralympic Support", category: "Inclusive opportunity", detail: "Support for athlete training, development and participation opportunities.", image: "https://images.unsplash.com/photo-1517649763962-0c623066013b?auto=format&fit=crop&w=900&q=85" },
-  { title: "Laptop Distribution", category: "Education", detail: "An initiative to support students through access to learning tools.", image: "https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=900&q=85" },
-  { title: "Scholarship Program", category: "Education", detail: "The official site reports educational support that has enabled 300+ students.", image: "https://images.unsplash.com/photo-1491013516836-7db643ee125a?auto=format&fit=crop&w=900&q=85" },
-  { title: "Shiksha Yatra", category: "Digital literacy", detail: "A computer-awareness initiative that began in February 2013, covering computer basics and common productivity tools.", image: "https://images.unsplash.com/photo-1509062522246-3755977927d7?auto=format&fit=crop&w=900&q=85" },
-  { title: "Blood Donation", category: "Community support", detail: "Organised donation campaigns to provide critical resources to communities.", image: "https://images.unsplash.com/photo-1615461066841-6116e61058f4?auto=format&fit=crop&w=900&q=85" },
+  { title: "One for One", category: "Education & essentials", detail: "Empowering young lives by providing 10,000+ pairs of shoes to underprivileged children, supporting their journey towards education and a better future.", image: "https://images.unsplash.com/photo-1516627145497-ae6968895b74?auto=format&fit=crop&w=900&q=85" },
+  { title: "NGO Social Activities", category: "Community outreach", detail: "Supporting communities through outreach programs.", image: "https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?auto=format&fit=crop&w=900&q=85" },
+  { title: "COVID Relief", category: "Healthcare support", detail: "Facilitated the distribution of oxygen cylinders and frontline healthcare resources, strengthening emergency response during COVID-19.", image: "https://images.unsplash.com/photo-1584515933487-779824d29309?auto=format&fit=crop&w=900&q=85" },
+  { title: "Gift of Sight", category: "Community health", detail: "Delivered comprehensive eye care services through free medical camps, including vision screening and distribution of corrective eyewear.", image: "https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?auto=format&fit=crop&w=900&q=85" },
+  { title: "Paralympic Support", category: "Inclusive opportunity", detail: "Strengthening athletic potential by supporting training, development, and participation opportunities for aspiring athletes.", image: "https://images.unsplash.com/photo-1517649763962-0c623066013b?auto=format&fit=crop&w=900&q=85" },
+  { title: "Laptop Distribution", category: "Education", detail: "Helping students.", image: "https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=900&q=85" },
+  { title: "Gift of Education", category: "Education", detail: "Empowering students.", image: "https://images.unsplash.com/photo-1491013516836-7db643ee125a?auto=format&fit=crop&w=900&q=85" },
+  { title: "Blood Donation", category: "Community support", detail: "Facilitated organized donation campaigns to deliver critical resources and aid to underprivileged communities.", image: "https://images.unsplash.com/photo-1615461066841-6116e61058f4?auto=format&fit=crop&w=900&q=85" },
+  { title: "Scholarship Program", category: "Education", detail: "Enabled educational advancement for 300+ students through structured scholarship and academic support programs.", image: "https://images.unsplash.com/photo-1509062522246-3755977927d7?auto=format&fit=crop&w=900&q=85" },
 ];
 
 export const awards = [
