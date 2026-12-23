@@ -11,7 +11,7 @@ import {
 
 const ORIGINAL = "https://www.nittinka.com";
 const portrait = ORIGINAL + "/images/Nitinsir.png";
-const fallbackPortrait = "/src/assets/hero.png";
+const fallbackPortrait = heroFallbackImage;
 
 function Photo({ src, alt, className = "", fallback = "" }) {
   const [failed, setFailed] = useState(false);
@@ -377,18 +377,61 @@ function VenturesPage() {
 function PropertiesPage() {
   return <>
     <PageHero kicker="ONEX GROUP · PROPERTY PORTFOLIO" title={<>The <em>Properties</em></>} subtitle="Redefining luxury living and hospitality with iconic developments that stand at the intersection of innovation and comfort." />
-    <PropertiesSection />
     <HospitalitySection />
     <VocatechSection />
   </>;
 }
 
+function ConsultingOnlySection() {
+  const services = [
+    "Conducting Feasibility Studies",
+    "Highest & Best Use Studies",
+    "Competitive Market Analysis",
+    "Portfolio Optimization",
+    "Investment Strategy Development",
+    "Market Research & Insights"
+  ];
+  return (
+    <section className="venture-section consulting-section">
+      <div className="section-heading">
+        <SectionEyebrow>ONE-X CONSULTING SERVICES &amp; ADVISORY</SectionEyebrow>
+        <h2>Strategic Real Estate <em>Solutions</em></h2>
+        <p>Driving value through expertise &amp; innovation. We provide expert advisory services to governments, developers, and investors across the real estate lifecycle. From large-scale mixed-use developments to site-specific feasibility studies, our solutions are tailored to maximize long-term value and efficiency.</p>
+      </div>
+      <div className="consulting-intro">
+        <SectionEyebrow>OUR EXPERTISE</SectionEyebrow>
+        <h3>Real Estate Analysis &amp; Strategic Advisory</h3>
+        <p>We help clients navigate complex real estate landscapes through data-driven insights, feasibility assessments, and strategic planning. Our services are designed to maximize value and reduce risk across all stages of development.</p>
+      </div>
+      <div className="consulting-grid">
+        {services.map((service, index) => <article key={service}><span>0{index + 1}</span><h4>{service}</h4><ArrowUpRight size={17} /></article>)}
+      </div>
+    </section>
+  );
+}
+
+function VocatechHeroOnly() {
+  return (
+    <section className="venture-section vocatech-section">
+      <div className="vocatech-hero">
+        <Photo src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=1600&q=85" alt="Digital learning and artificial intelligence" />
+        <div>
+          <SectionEyebrow>FUTURE OF LEARNING</SectionEyebrow>
+          <h2>VOCATECH</h2>
+          <p>Empowering skills for a global workforce through AI-driven training, innovation, and real-world expertise.</p>
+          <p>Bridging the gap between technology and talent by delivering industry-ready skills for tomorrow’s workforce.</p>
+          <span>SCROLL</span>
+        </div>
+      </div>
+    </section>
+  );
+}
+
 function AcademyPage() {
   return <>
     <PageHero kicker="ONEX GROUP · EDUCATION" title={<>ONEX <em>Academy</em></>} subtitle="Pioneering the future of education and professional development with industry-leading courses and technical training." />
-    <AcademySection />
-    <EntertainmentConsulting />
-    <VocatechSection />
+    <ConsultingOnlySection />
+    <VocatechHeroOnly />
   </>;
 }
 
