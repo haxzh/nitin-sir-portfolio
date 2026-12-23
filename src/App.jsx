@@ -1,6 +1,6 @@
-import ExecutiveSite from "./components/ExecutiveSite";
-import "./App.css";
+import OriginalSite from "./components/OriginalSite";
+import "./OriginalSite.css";
 
 export default function App() {
-  return <ExecutiveSite />;
+  return <OriginalSite />;
 }
