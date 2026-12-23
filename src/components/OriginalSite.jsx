@@ -132,9 +132,9 @@ function Footer() {
     <footer className="site-footer">
       <div className="footer-main">
         <div className="footer-brand">
-          <a className="brand footer-logo" href="/">
-            <span className="brand-mark">N<span>K</span></span>
-            <span className="brand-copy"><strong>DR. NITTIN K.A.</strong><small>BUILDING GLOBAL LEGACIES</small></span>
+          <a className="original-brand footer-original-brand" href="/" aria-label="Dr. Nittin K.A. home">
+            <strong>DR. NITTIN <span>K.A.</span></strong>
+            <small>PERSONAL BRAND</small>
           </a>
           <p>Visionary entrepreneur and leader committed to global development and excellence across industries.</p>
         </div>
