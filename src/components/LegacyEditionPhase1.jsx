@@ -197,7 +197,7 @@ function VenturePreview({ venture, index, mobile = false }) {
       <div className="venture-preview-image">
         <img src={venture.image} alt="" loading="lazy" />
         <span className="image-status">ILLUSTRATIVE IMAGE · REPLACE WITH APPROVED ONEX MEDIA</span>
-        <span className="image-index">{String(index + 1).padStart(2, "0")} / 10</span>
+        <span className="image-index">{String(index + 1).padStart(2, "0")} / {ventures.length}</span>
       </div>
       <div className="venture-preview-caption">
         <span>{venture.category}</span>

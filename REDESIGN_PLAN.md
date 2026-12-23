@@ -87,3 +87,9 @@ It also includes a masthead-style header and footer.
 - Check keyboard operation, mobile layout from 360px, reduced-motion preferences and page overflow.
 - Replace illustrative media with approved originals.
 - Run the production build and check the GoDaddy static output.
+
+
+## 2026-12-23 source-site migration update
+A deeper public-site inspection covered Home, About, Ventures, Ventures Academy, Properties and Contact. The full content snapshot includes ONEX Properties, Academy programmes and outcomes, Vocatech / Braincruise, ONEX Entertainment and Consulting, BPTX, HOMEX, ONEX Foundation, social programmes and award captions. It is stored in `src/data/sourceWebsiteMigration.js`.
+
+The phase-one Ventures index now contains the 11 venture and portfolio names found across the homepage and Ventures page. Remaining chapters are not rendered yet. The Gazette and several linked subroutes could not be fetched and remain TODOs. Original portrait / award / project image binaries also need to be copied locally before domain cutover. The old site must remain online until then.
