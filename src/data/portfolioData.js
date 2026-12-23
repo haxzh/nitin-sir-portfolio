@@ -16,16 +16,16 @@ export const pillars = [
 ];
 
 export const ventures = [
-  { name: "ONEX Development", category: "Real estate development", description: "Creating world-class infrastructure and premium property opportunities.", image: "https://images.unsplash.com/photo-1487958449943-2429e8be8625?auto=format&fit=crop&w=1100&q=85", target: "#real-estate" },
-  { name: "ONEX Properties", category: "Property advisory", description: "Residential and commercial sales, luxury off-plan investments and property guidance.", image: "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1100&q=85", target: "#real-estate" },
-  { name: "ONEX Academy", category: "Education", description: "Global learning opportunities, practical knowledge and future-ready programmes.", image: "https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=1100&q=85", target: "#education" },
-  { name: "Vocatech", category: "AI & vocational learning", description: "AI-driven education, mentorship and transformation for a global workforce.", image: "https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=1100&q=85", target: "#education" },
-  { name: "Seven Seas", category: "Hospitality", description: "A hospitality experience built around comfort, dining and guest services.", image: "https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=1100&q=85", target: "#hospitality" },
-  { name: "BPTX", category: "Property technology", description: "A blockchain-enabled real estate tokenisation concept and digital marketplace.", image: "https://images.unsplash.com/photo-1639762681485-074b7f938ba0?auto=format&fit=crop&w=1100&q=85", target: "#innovation" },
-  { name: "ONEX Foundation", category: "Social impact", description: "Community development through education, access and humanitarian initiatives.", image: "https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?auto=format&fit=crop&w=1100&q=85", target: "#foundation" },
-  { name: "ONEX Entertainment", category: "Global events", description: "Entertainment services supported by a global network, expertise and customisation.", image: "https://images.unsplash.com/photo-1492684223066-81342ee5ff30?auto=format&fit=crop&w=1100&q=85", target: "#innovation" },
-  { name: "ONEX Consulting", category: "Consulting & advisory", description: "Strategic real estate analysis, feasibility studies and advisory services.", image: "https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=1100&q=85", target: "#innovation" },
-  { name: "HOMEX", category: "Vacation homes", description: "Vacation-home services designed to connect properties with global guests.", image: "https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1100&q=85", target: "#hospitality" },
+  { name: "ONEX Development", category: "Real estate development", description: "Creating world-class infrastructure and premium property opportunities.", image: "https://www.nittinka.com/images/architec2.png", target: "#real-estate" },
+  { name: "ONEX Properties", category: "Property advisory", description: "Residential and commercial sales, luxury off-plan investments and property guidance.", image: "https://www.nittinka.com/images/h1.png", target: "#real-estate" },
+  { name: "ONEX Academy", category: "Education", description: "Global learning opportunities, practical knowledge and future-ready programmes.", image: "https://www.nittinka.com/images/found2.png", target: "#education" },
+  { name: "Vocatech", category: "AI & vocational learning", description: "AI-driven education, mentorship and transformation for a global workforce.", image: "https://www.nittinka.com/images/market.png", target: "#education" },
+  { name: "Seven Seas", category: "Hospitality", description: "A hospitality experience built around comfort, dining and guest services.", image: "https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&q=80&w=800", target: "#hospitality" },
+  { name: "BPTX", category: "Property technology", description: "A blockchain-enabled real estate tokenisation concept and digital marketplace.", image: "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&q=80&w=600", target: "#innovation" },
+  { name: "ONEX Foundation", category: "Social impact", description: "Community development through education, access and humanitarian initiatives.", image: "https://www.nittinka.com/images/foundation.png", target: "#foundation" },
+  { name: "ONEX Entertainment", category: "Global events", description: "Entertainment services supported by a global network, expertise and customisation.", image: "https://www.nittinka.com/images/sa7.png", target: "#innovation" },
+  { name: "ONEX Consulting", category: "Consulting & advisory", description: "Strategic real estate analysis, feasibility studies and advisory services.", image: "https://www.nittinka.com/images/faciability.png", target: "#innovation" },
+  { name: "HOMEX", category: "Vacation homes", description: "Vacation-home services designed to connect properties with global guests.", image: "https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?auto=format&fit=crop&q=80&w=1200", target: "#hospitality" },
   { name: "Secure Investments", category: "Investment services", description: "Building a legacy of trust and financial growth for partners worldwide.", image: "https://images.unsplash.com/photo-1560518883-ce09059eeffa?auto=format&fit=crop&w=1100&q=85", target: "#bptx", needsOwnerDetail: true },
 ];
 
@@ -44,8 +44,8 @@ export const indiaProjects = [
 ];
 
 export const uaeProjects = [
-  { name: "Seven Seas Hotel", location: "Dubai, UAE", status: "4-star hotel", detail: "The official portfolio describes 317 rooms, five dining outlets, a pool, banquet facilities and a club." },
-  { name: "Green County Villa Project", location: "Ajman, UAE", status: "100+ villas", detail: "A premium villa community designed for modern living." },
+  { name: "Seven Seas Hotel", location: "Dubai, UAE", status: "4 Star, Dubai", detail: "Welcome to a world of comfort and elegance. With 317 spacious rooms, 5 dining outlets, pool, banquet & club.", image: "https://images.unsplash.com/photo-1582672060674-bc2bd808a8b5?auto=format&fit=crop&q=80&w=1000" },
+  { name: "Green County Villa Project In Ajman", location: "Ajman, UAE", status: "Onex Villa Project - Ajman 100+ Villas", detail: "A newly developed premium villa community designed for modern living with spacious layouts and prime location.", image: "https://images.unsplash.com/photo-1613490493576-7fde63acd811?auto=format&fit=crop&q=80&w=1000" },
 ];
 
 export const academyPrograms = [
@@ -83,14 +83,14 @@ export const academyPrograms = [
 ];
 
 export const hospitalityBrands = [
-  { name: "Al Bustan Hotel", location: "Sharjah, UAE", image: "https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?auto=format&fit=crop&w=900&q=85" },
-  { name: "Nesrine Hammamet", location: "Tunisia", image: "https://images.unsplash.com/photo-1571896349842-33c89424de2d?auto=format&fit=crop&w=900&q=85" },
-  { name: "Geoffrey's Resto Bar", location: "Hospitality portfolio", image: "https://images.unsplash.com/photo-1414235077428-338989a2e8c0?auto=format&fit=crop&w=900&q=85" },
-  { name: "Rockafellas Club", location: "Hospitality portfolio", image: "https://images.unsplash.com/photo-1514933651103-005eec06c04b?auto=format&fit=crop&w=900&q=85" },
-  { name: "OVO English Club", location: "Hospitality portfolio", image: "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=900&q=85" },
-  { name: "Nafas Al Balad", location: "Hospitality portfolio", image: "https://images.unsplash.com/photo-1555396273-367ea4eb4db5?auto=format&fit=crop&w=900&q=85" },
-  { name: "Salt Restaurant", location: "Hospitality portfolio", image: "https://images.unsplash.com/photo-1559339352-11d035aa65de?auto=format&fit=crop&w=900&q=85" },
-  { name: "Express Punjabi Dhaba", location: "Hospitality portfolio", image: "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=900&q=85" },
+  { name: "Al Bustan Hotel", location: "Sharjah, UAE", image: "https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&q=80&w=800" },
+  { name: "Nesrine Hammamet", location: "Tunisia", image: "https://www.nittinka.com/images/nasreenhotel.png" },
+  { name: "Geoffrey's Resto Bar", location: "Hospitality portfolio", image: "https://www.nittinka.com/images/geoffreysRetobar.png" },
+  { name: "Rockafellas Club", location: "Hospitality portfolio", image: "https://images.unsplash.com/photo-1566737236500-c8ac43014a67?auto=format&fit=crop&q=80&w=400" },
+  { name: "OVO English Club", location: "Hospitality portfolio", image: "https://images.unsplash.com/photo-1545128485-c400e7702796?auto=format&fit=crop&q=80&w=400" },
+  { name: "Nafas Al Balad", location: "Hospitality portfolio", image: "https://images.unsplash.com/photo-1555396273-367ea4eb4db5?auto=format&fit=crop&q=80&w=400" },
+  { name: "Salt Restaurant", location: "Hospitality portfolio", image: "https://www.nittinka.com/images/saltresturant.png" },
+  { name: "Express Punjabi Dhaba", location: "Hospitality portfolio", image: "https://www.nittinka.com/images/punjabidhaba.png" },
 ];
 
 export const hubs = [
@@ -100,14 +100,14 @@ export const hubs = [
 ];
 
 export const impactInitiatives = [
-  { title: "One for One", category: "Education & essentials", detail: "Empowering young lives by providing 10,000+ pairs of shoes to underprivileged children, supporting their journey towards education and a better future.", image: "https://images.unsplash.com/photo-1516627145497-ae6968895b74?auto=format&fit=crop&w=900&q=85" },
-  { title: "NGO Social Activities", category: "Community outreach", detail: "Supporting communities through outreach programs.", image: "https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?auto=format&fit=crop&w=900&q=85" },
-  { title: "COVID Relief", category: "Healthcare support", detail: "Facilitated the distribution of oxygen cylinders and frontline healthcare resources, strengthening emergency response during COVID-19.", image: "https://images.unsplash.com/photo-1584515933487-779824d29309?auto=format&fit=crop&w=900&q=85" },
-  { title: "Gift of Sight", category: "Community health", detail: "Delivered comprehensive eye care services through free medical camps, including vision screening and distribution of corrective eyewear.", image: "https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?auto=format&fit=crop&w=900&q=85" },
-  { title: "Paralympic Support", category: "Inclusive opportunity", detail: "Strengthening athletic potential by supporting training, development, and participation opportunities for aspiring athletes.", image: "https://images.unsplash.com/photo-1517649763962-0c623066013b?auto=format&fit=crop&w=900&q=85" },
-  { title: "Laptop Distribution", category: "Education", detail: "Helping students.", image: "https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=900&q=85" },
-  { title: "Gift of Education", category: "Education", detail: "Empowering students.", image: "https://images.unsplash.com/photo-1491013516836-7db643ee125a?auto=format&fit=crop&w=900&q=85" },
-  { title: "Blood Donation", category: "Community support", detail: "Facilitated organized donation campaigns to deliver critical resources and aid to underprivileged communities.", image: "https://images.unsplash.com/photo-1615461066841-6116e61058f4?auto=format&fit=crop&w=900&q=85" },
+  { title: "One for One", category: "Education & essentials", detail: "Empowering young lives by providing 10,000+ pairs of shoes to underprivileged children, supporting their journey towards education and a better future.", image: "https://images.unsplash.com/photo-1594498653385-d5172c532c00?auto=format&fit=crop&q=80&w=400" },
+  { title: "NGO Social Activities", category: "Community outreach", detail: "Supporting communities through outreach programs.", image: "https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?auto=format&fit=crop&q=80&w=400" },
+  { title: "COVID Relief", category: "Healthcare support", detail: "Facilitated the distribution of oxygen cylinders and frontline healthcare resources, strengthening emergency response during COVID-19.", image: "https://images.unsplash.com/photo-1584483766114-2cea6facdf57?auto=format&fit=crop&q=80&w=400" },
+  { title: "Gift of Sight", category: "Community health", detail: "Delivered comprehensive eye-care services through free medical camps, including vision screening and distribution of corrective eyewear.", image: "https://images.unsplash.com/photo-1576091160550-2173dba999ef?auto=format&fit=crop&q=80&w=400" },
+  { title: "Paralympic Support", category: "Inclusive opportunity", detail: "Strengthening athletic potential by supporting training, development, and participation opportunities for aspiring athletes.", image: "https://www.nittinka.com/images/a19.png" },
+  { title: "Laptop Distribution", category: "Education", detail: "Helping students.", image: "https://images.unsplash.com/photo-1497633762265-9d179a990aa6?auto=format&fit=crop&q=80&w=400" },
+  { title: "Gift of Education", category: "Education", detail: "Empowering students.", image: "https://images.unsplash.com/photo-1503676260728-1c00da094a0b?auto=format&fit=crop&q=80&w=400" },
+  { title: "Blood Donation", category: "Community support", detail: "Facilitated organized donation campaigns to deliver critical resources and aid to underprivileged communities.", image: "https://www.nittinka.com/images/a17.png" },
   { title: "Scholarship Program", category: "Education", detail: "Enabled educational advancement for 300+ students through structured scholarship and academic support programs.", image: "https://images.unsplash.com/photo-1509062522246-3755977927d7?auto=format&fit=crop&w=900&q=85" },
 ];
 
