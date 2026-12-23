@@ -33,3 +33,31 @@
 @media(max-width:760px){.site-header{height:70px;padding:0 5%;grid-template-columns:1fr auto}.desktop-nav,.header-cta{display:none}.nav-toggle{display:grid;place-items:center;width:42px;height:42px;border:1px solid rgba(197,165,110,.35);background:transparent;color:var(--gold2)}.mobile-nav{position:fixed;display:flex;flex-direction:column;top:70px;left:0;right:0;padding:15px 6% 25px;background:#081523;border-top:1px solid rgba(197,165,110,.25);box-shadow:0 20px 30px rgba(0,0,0,.25)}.mobile-nav a{display:flex;justify-content:space-between;padding:15px 0;border-bottom:1px solid rgba(197,165,110,.17);color:#f5f3ee;font-size:10px}.home-hero{height:auto;min-height:900px;max-height:none;grid-template-columns:1fr;padding-top:95px}.home-hero-copy{padding:55px 7% 0;max-width:none}.home-hero h1{font-size:clamp(76px,20vw,120px)}.hero-pretitle{margin-top:34px}.hero-scroll-label{display:none}.home-hero-portrait{height:430px;padding:0 8% 0 0;margin-top:10px}.portrait-border{inset:0 8% 0 5%}.portrait-caption{bottom:18px;left:8%}.enterprise-section,.portfolio-section,.footprint-section,.connect-band,.about-lead,.legacy-section,.verticals-section,.ventures-global,.venture-section{padding:70px 6%}.enterprise-head{margin-bottom:45px}.enterprise-profile{grid-template-columns:1fr;gap:24px;margin-bottom:50px}.enterprise-profile>.photo{height:370px}.enterprise-profile h3{font-size:64px}.pillars-grid{grid-template-columns:1fr}.pillar-card{min-height:300px}.enterprise-statement p{font-size:19px}.portfolio-grid{grid-template-columns:1fr}.portfolio-item{min-height:225px}.footprint-grid{grid-template-columns:1fr}.footprint-card,.footprint-card:not(:first-child){padding:22px 0;border-right:0;border-bottom:1px solid rgba(23,37,58,.17)}.market-total strong{font-size:58px}.connect-band{grid-template-columns:1fr;gap:35px}.footer-main{grid-template-columns:1fr 1fr}.footer-brand,.footer-newsletter{grid-column:span 2}.footer-bottom{gap:12px;align-items:flex-start;flex-direction:column;padding:16px 0;font-size:6px}.page-hero{min-height:405px;padding:125px 7% 65px}.page-hero h1{font-size:clamp(60px,15vw,85px)}.about-lead{grid-template-columns:1fr;gap:30px}.about-lead>.photo{height:390px}.legacy-stats{grid-template-columns:1fr}.testimonial-section{grid-template-columns:1fr;padding:70px 7%;gap:30px}.testimonial-image>.photo{height:370px}.verticals-grid{grid-template-columns:repeat(2,1fr)}.world-regions{grid-template-columns:1fr;margin:30px 0 60px}.reach-block{grid-template-columns:1fr;gap:30px}.reach-cards{grid-template-columns:1fr}.reach-cards article:first-child{grid-column:auto}.development-feature,.projects-layout,.regional-projects,.people-section,.entertainment-section,.bptx-top,.marketplace-block,.homex-section,.foundation-intro,.hospitality-hero{grid-template-columns:1fr;gap:25px}.development-feature>.photo{height:300px}.benefit-grid{grid-template-columns:repeat(2,1fr)}.project-feature-grid{grid-template-columns:1fr 1fr}.other-developments>div{grid-template-columns:repeat(2,1fr)}.regional-projects>.photo{min-height:300px;grid-row:1}.uae-grid{grid-template-columns:1fr}.academy-hero,.properties-hero,.vocatech-hero{min-height:400px}.academy-hero>div:not(.photo),.properties-hero>div:not(.photo),.vocatech-hero>div:not(.photo){padding:35px 25px}.course-grid{grid-template-columns:1fr}.academy-stats{grid-template-columns:1fr}.properties-stats{grid-template-columns:1fr}.properties-stats article{border-right:0;border-bottom:1px solid rgba(23,37,58,.17)}.people-section>.photo{height:330px}.entertainment-photos{grid-template-columns:1fr 1fr}.entertainment-photos>.photo{height:150px}.consulting-grid{grid-template-columns:1fr 1fr}.differentiator-grid{grid-template-columns:1fr 1fr}.hospitality-hero>.photo{height:300px;min-height:0}.hospitality-hero>div:not(.photo){padding:10px 0}.hospitality-grid,.awards-grid{grid-template-columns:1fr 1fr}.yield-card{grid-template-columns:1fr}.yield-card>.photo{height:220px}.marketplace-features{grid-template-columns:1fr 1fr}.homex-section>.photo{height:290px}.foundation-intro>.photo{height:280px}.impact-grid{grid-template-columns:1fr 1fr}.shiksha-section>.photo{height:250px}.contact-details{padding:45px 6%;grid-template-columns:1fr}.social-section{padding:60px 6%}}
 @media(max-width:420px){.brand-mark{font-size:33px}.brand-mark span{font-size:26px}.brand-copy strong{font-size:8px}.brand-copy small{font-size:5px}.home-hero{min-height:820px}.home-hero-portrait{height:360px}.hero-actions{gap:14px}.gold-button{padding:0 13px;font-size:7px}.portfolio-item h3{font-size:31px}.verticals-grid{grid-template-columns:1fr 1fr}.consulting-grid{grid-template-columns:1fr}.entertainment-photos{grid-template-columns:1fr}.entertainment-photos>.photo{height:180px}.hospitality-grid,.awards-grid,.impact-grid{grid-template-columns:1fr}.other-developments>div{grid-template-columns:1fr 1fr}.project-feature-grid{grid-template-columns:1fr}.market-total{gap:12px}.market-total strong{font-size:50px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+
+
+/* Source-faithful detail additions */
+.course-outcome{
+  min-height:0!important;
+  margin:10px 0 14px!important;
+  padding:10px 12px;
+  border-left:2px solid var(--gold);
+  background:rgba(197,165,110,.08);
+  color:#e1e5e9!important;
+  font-size:9px!important;
+  line-height:1.75!important;
+}
+.course-outcome strong{color:var(--gold2);font-weight:600}
+.academy-stats{grid-template-columns:repeat(4,1fr)}
+.bptx-why{margin-top:42px;padding:30px 0;border-top:1px solid rgba(197,165,110,.25)}
+.bptx-why>.eyebrow{margin-bottom:18px}
+.bptx-why-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.bptx-why-grid article{min-height:150px;padding:20px;background:#192d44;border:1px solid rgba(197,165,110,.17)}
+.bptx-why-grid h4{margin:0 0 12px;color:#f5f3ee;font:500 22px var(--serif)}
+.bptx-why-grid p{margin:0;color:#aeb9c5;font-size:9px;line-height:1.8}
+@media(max-width:760px){
+  .academy-stats{grid-template-columns:1fr}
+  .bptx-why-grid{grid-template-columns:1fr 1fr}
+}
+@media(max-width:420px){
+  .bptx-why-grid{grid-template-columns:1fr}
+}
