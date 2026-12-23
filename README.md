@@ -1,6 +1,9 @@
-# Dr. Nittin K.A. — Executive Personal Brand
+# Dr. Nittin K.A. — Executive Portfolio
 
-A responsive React + Vite personal branding website for Dr. Nittin K.A., Cofounder & CEO of ONEX Group.
+A premium editorial personal-brand website for Dr. Nittin K.A., Cofounder & CEO of ONEX Group.
+
+## Design direction
+A distinct executive-journal layout: immersive portrait hero, oversized editorial typography, restrained champagne-gold accents, asymmetrical business showcases, global presence visualisation, and dedicated venture, project, education, hospitality, impact and recognition stories.
 
 ## Stack
 - React + Vite
@@ -20,12 +23,17 @@ npm run build
 npm run preview
 ```
 
-The production site is generated in `dist/`. Upload the **contents** of `dist/` to the domain's cPanel `public_html` folder.
+The static production site is generated in `dist/`. Upload the **contents** of `dist/` to the domain's cPanel `public_html` directory. The `public/.htaccess` file is copied into the build output.
 
-## Content and images
-Portfolio facts and content are centralised in `src/data/portfolioData.js`. Replace illustrative Unsplash photography with approved ONEX / Dr. Nittin K.A. media before public launch. The hero portrait currently references the portrait URL linked from the official website: `https://www.nittinka.com/images/Nitinsir.png`.
+## Content and media
+Content records are maintained in `src/data/portfolioData.js`. The main portrait points to the portrait URL used by the official website. Supporting property, hospitality and classroom images currently use illustrative editorial photography and should be replaced with approved ONEX media before the final public launch. Do not treat the illustrative images as photographs of actual ONEX assets.
 
-The contact form opens the visitor's email application with a prepared message. It does not deliver messages through a server. Use a trusted form endpoint or backend if direct web submissions are required.
+## Contact form
+The contact form opens the visitor's email application with a prepared enquiry. It does not submit directly to a website server. Configure a trusted form service or backend if direct submission is required.
 
-## Hosting
-The Vite build is static and does not require a Node.js process on GoDaddy cPanel. The `public/.htaccess` file is copied into `dist/` during build and provides SPA fallback and basic response headers.
+## GoDaddy cPanel
+1. Run `npm install` and `npm run build`.
+2. Open the generated `dist` directory.
+3. Upload the contents of `dist` to the target domain's `public_html`.
+4. Confirm that `.htaccess` is present in `public_html`.
+5. Enable SSL and test on desktop and mobile.
