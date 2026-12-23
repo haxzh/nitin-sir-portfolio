@@ -26,6 +26,7 @@ export const ventures = [
   { name: "ONEX Entertainment", category: "Global events", description: "Entertainment services supported by a global network, expertise and customisation.", image: "https://images.unsplash.com/photo-1492684223066-81342ee5ff30?auto=format&fit=crop&w=1100&q=85", target: "#innovation" },
   { name: "ONEX Consulting", category: "Consulting & advisory", description: "Strategic real estate analysis, feasibility studies and advisory services.", image: "https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=1100&q=85", target: "#innovation" },
   { name: "HOMEX", category: "Vacation homes", description: "Vacation-home services designed to connect properties with global guests.", image: "https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1100&q=85", target: "#hospitality" },
+  { name: "Secure Investments", category: "Investment services", description: "Building a legacy of trust and financial growth for partners worldwide.", image: "https://images.unsplash.com/photo-1560518883-ce09059eeffa?auto=format&fit=crop&w=1100&q=85", target: "#bptx", needsOwnerDetail: true },
 ];
 
 export const canadaProjects = [
@@ -48,10 +49,37 @@ export const uaeProjects = [
 ];
 
 export const academyPrograms = [
-  { name: "Real Estate Professional Program", duration: "5 weeks", level: "Beginner · Intermediate", detail: "AI-powered real estate tools, digital workflows and client engagement strategies." },
-  { name: "Real Estate Manager Program", duration: "8 weeks", level: "Beginner · Intermediate", detail: "AI-driven marketing campaigns, lead generation and analytics." },
-  { name: "Real Estate Expert Program", duration: "8 weeks", level: "Intermediate · Expert", detail: "AI-based market intelligence, predictive trends and scalable growth strategies." },
-  { name: "Business Gateway Program", duration: "4 nights · 5 days", level: "Intermediate · Industry experts", detail: "A Dubai business immersion programme focused on cross-border trade dynamics." },
+  {
+    name: "Real Estate Professional Program Structure",
+    duration: "5 Weeks",
+    level: "Beginner, Intermediate",
+    format: "Video + Live + Webinar + Tools",
+    detail: "Build essential skills in AI-powered real estate tools, digital workflows, and client engagement strategies.",
+    outcome: "Industry-ready expertise with a Certified Real Estate Professional credential."
+  },
+  {
+    name: "Real Estate Manager Program Structure",
+    duration: "8 Weeks",
+    level: "Beginner, Intermediate",
+    format: "Video + Live + Webinar + Tools",
+    detail: "Learn to design and optimize AI-driven real estate marketing campaigns that attract, convert, and retain clients.",
+    outcome: "Practical mastery of lead generation and analytics with a Certified Real Estate Marketing Specialist certificate."
+  },
+  {
+    name: "Real Estate Expert Program Structure",
+    duration: "8 Weeks",
+    level: "Intermediate, Expert",
+    format: "Video + Live + Webinar + Tools",
+    detail: "Advance your career by mastering AI-based market intelligence, predictive trends, and scalable growth strategies.",
+    outcome: "Strategic leadership skills with a Certified Real Estate Expert designation."
+  },
+  {
+    name: "Business Gateway Program",
+    duration: "4 Nights | 5 Days",
+    level: "Intermediate, Industrial Expert",
+    format: "Dubai Tour + Class",
+    detail: "To position entrepreneurs from Dry Fruits, Construction, Property, Forex, Crypto, Import-Export, Fabric, and Gold Jewellery sectors to explore Dubai's Business Influence-model while understanding cross-border trade dynamics."
+  },
 ];
 
 export const hospitalityBrands = [
