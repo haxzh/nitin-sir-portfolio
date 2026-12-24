@@ -1143,7 +1143,7 @@ button {
 .site-footer {
   position: relative;
   overflow: hidden;
-  background: linear-gradient(112deg, #bd5147 0%, #d45d82 49%, #8f145d 100%);
+  background: #080808;
   color: #fff;
 }
 
@@ -1173,11 +1173,13 @@ button {
 }
 
 .footer-brand strong {
+  color: #d7b76f;
   font-size: 22px;
   letter-spacing: 0.04em;
 }
 
 .footer-brand span {
+  color: #fff;
   font-size: 10px;
   font-weight: 700;
   letter-spacing: 0.18em;
@@ -1186,6 +1188,7 @@ button {
 .footer-identity p {
   max-width: 350px;
   margin: 0 0 12px;
+  color: rgba(255, 255, 255, 0.88);
   font-size: 13px;
   line-height: 1.6;
 }
@@ -1194,6 +1197,7 @@ button {
   display: inline-flex;
   align-items: center;
   gap: 7px;
+  color: #d7b76f;
   font-size: 12px;
   font-weight: 700;
 }
@@ -1210,6 +1214,7 @@ button {
 }
 
 .footer-social-title {
+  color: #d7b76f;
   font-size: 12px;
   font-weight: 700;
   letter-spacing: 0.06em;
@@ -1226,7 +1231,7 @@ button {
   width: 46px;
   height: 46px;
   place-items: center;
-  border: 1px solid rgba(255, 255, 255, 0.78);
+  border: 1px solid rgba(215, 183, 111, 0.8);
   border-radius: 50%;
   color: #fff;
   font-size: 17px;
@@ -1248,19 +1253,20 @@ button {
   align-items: center;
   justify-content: center;
   gap: 12px;
-  border-top: 1px solid rgba(255, 255, 255, 0.34);
+  border-top: 1px solid rgba(215, 183, 111, 0.38);
   color: rgba(255, 255, 255, 0.92);
   font-size: 11px;
 }
 
 .footer-legal {
   display: flex;
+  color: #d7b76f;
   gap: 12px;
 }
 
 .footer-legal span + span {
   padding-left: 12px;
-  border-left: 1px solid rgba(255, 255, 255, 0.58);
+  border-left: 1px solid rgba(215, 183, 111, 0.58);
 }
 
 .footer-back-to-top {
@@ -1272,8 +1278,8 @@ button {
   height: 42px;
   place-items: center;
   border-radius: 50%;
-  background: #541243;
-  color: #fff;
+  background: #d7b76f;
+  color: #111;
   font-size: 24px;
   line-height: 1;
 }
@@ -1355,15 +1361,15 @@ button {
   align-items: center;
   gap: 10px;
   padding: 0 14px;
-  background: #b72b83;
-  color: #fff;
+  background: #d7b76f;
+  color: #111;
   font-size: 12px;
   font-weight: 700;
   transition: background 180ms ease;
 }
 
 .closing-story-copy a:hover {
-  background: #961f6a;
+  background: #b99a55;
 }
 
 .preview-section {
