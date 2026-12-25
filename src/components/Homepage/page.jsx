@@ -283,7 +283,7 @@ export default function Hero() {
           {businessAreas.map((area, index) => (
             <a
                   className="business-card scroll-reveal-card"
-              href="#contact"
+              href="contact"
               aria-label={`Contact us about ${area.title}`}
               key={area.title}
               style={{ transitionDelay: `${index * 90}ms` }}

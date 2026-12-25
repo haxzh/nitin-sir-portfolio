@@ -41,7 +41,7 @@ export default function App() {
             </div>
             <div className="closing-story-copy">
               <p>From our roots in Canada to our growing presence in India and the UAE, ONEX Group brings businesses together to create lasting value through excellence, innovation and long-term vision.</p>
-              <a href="#profile">Discover our vision <span aria-hidden="true">→</span></a>
+              <a href="profile">Discover our vision <span aria-hidden="true">→</span></a>
             </div>
           </div>
         </section>
