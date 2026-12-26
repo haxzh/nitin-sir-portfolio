@@ -59,6 +59,8 @@ export default function Navbar() {
   const [activeMenu, setActiveMenu] = useState(null);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const isHomePage = window.location.pathname === "/";
+  const resolveHref = (href) => href.startsWith("#") && !isHomePage ? `/${href}` : href;
 
   useEffect(() => {
     const update = () => setScrolled(window.scrollY > 20);
@@ -78,7 +80,7 @@ export default function Navbar() {
       onMouseLeave={() => setActiveMenu(null)}
     >
       <div className="nav-container">
-        <a className="brand" href="#home" aria-label="Dr. Nittin K.A. home">
+        <a className="brand" href={resolveHref("#home")} aria-label="Dr. Nittin K.A. home">
           <span className="brand-mark">NK</span>
           <span className="brand-text">
             <strong>DR. NITTIN K.A.</strong>
@@ -93,15 +95,15 @@ export default function Navbar() {
               key={menu.label}
               onMouseEnter={() => setActiveMenu(menu)}
             >
-              <a href={menu.href} onFocus={() => setActiveMenu(menu)}>
+              <a href={resolveHref(menu.href)} onFocus={() => setActiveMenu(menu)}>
                 {menu.label}
                 <span className="nav-chevron" aria-hidden="true" />
               </a>
             </div>
           ))}
-          <a className="nav-item nav-link" href="#news">Latest News</a>
-          <a className="nav-item nav-link" href="#recognition">Recognition</a>
-          <a className="nav-item nav-link" href="#contact">Contact</a>
+          <a className="nav-item nav-link" href={resolveHref("#news")}>Latest News</a>
+          <a className="nav-item nav-link" href={resolveHref("#recognition")}>Recognition</a>
+          <a className="nav-item nav-link" href={resolveHref("#contact")}>Contact</a>
         </nav>
 
         <div className="nav-actions">
@@ -133,7 +135,7 @@ export default function Navbar() {
             </div>
             <div className="mega-links">
               {activeMenu.links.map((link) => (
-                <a href={link.href} key={link.label} onClick={() => setActiveMenu(null)}>
+                <a href={resolveHref(link.href)} key={link.label} onClick={() => setActiveMenu(null)}>
                   {link.label}
                   <span aria-hidden="true">›</span>
                 </a>
@@ -145,13 +147,13 @@ export default function Navbar() {
 
       <nav className={`mobile-nav${mobileOpen ? " is-open" : ""}`} aria-label="Mobile navigation">
         {menus.map((menu) => (
-          <a href={menu.href} key={menu.label} onClick={() => setMobileOpen(false)}>
+          <a href={resolveHref(menu.href)} key={menu.label} onClick={() => setMobileOpen(false)}>
             {menu.label}<span aria-hidden="true">›</span>
           </a>
         ))}
-        <a href="#news" onClick={() => setMobileOpen(false)}>Latest News<span aria-hidden="true">›</span></a>
-        <a href="#recognition" onClick={() => setMobileOpen(false)}>Recognition<span aria-hidden="true">›</span></a>
-        <a href="#contact" onClick={() => setMobileOpen(false)}>Contact<span aria-hidden="true">›</span></a>
+        <a href={resolveHref("#news")} onClick={() => setMobileOpen(false)}>Latest News<span aria-hidden="true">›</span></a>
+        <a href={resolveHref("#recognition")} onClick={() => setMobileOpen(false)}>Recognition<span aria-hidden="true">›</span></a>
+        <a href={resolveHref("#contact")} onClick={() => setMobileOpen(false)}>Contact<span aria-hidden="true">›</span></a>
       </nav>
     </header>
   );

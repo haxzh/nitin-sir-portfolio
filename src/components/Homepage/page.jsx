@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import founderPortrait from "../Image/Confident Indian Professional at Desk.png";
+import businessAreas from "../../businessAreas";
 
 const pillars = [
   {
@@ -40,45 +41,6 @@ const slides = [
     description: "Building stronger connections between business, learning and a more inclusive future.",
     image: "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=2400&q=90",
     alt: "Warm contemporary interior with a view outdoors",
-  },
-];
-
-const businessAreas = [
-  {
-    title: "Real Estate & Development",
-    image: "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1100&q=85",
-  },
-  {
-    title: "Education & Future Skills",
-    image: "https://images.unsplash.com/photo-1523580494863-6f3031224c94?auto=format&fit=crop&w=1100&q=85",
-  },
-  {
-    title: "Hospitality",
-    image: "https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=1100&q=85",
-  },
-  {
-    title: "Technology & Innovation",
-    image: "https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=1100&q=85",
-  },
-  {
-    title: "Property Advisory",
-    image: "https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=1100&q=85",
-  },
-  {
-    title: "Vacation Homes",
-    image: "https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1100&q=85",
-  },
-  {
-    title: "Community Impact",
-    image: "https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?auto=format&fit=crop&w=1100&q=85",
-  },
-  {
-    title: "Global Business Services",
-    image: "https://images.unsplash.com/photo-1497366811353-6870744d04b2?auto=format&fit=crop&w=1100&q=85",
-  },
-  {
-    title: "Events & Experiences",
-    image: "https://images.unsplash.com/photo-1492684223066-81342ee5ff30?auto=format&fit=crop&w=1100&q=85",
   },
 ];
 
@@ -148,7 +110,8 @@ const latestNewsStories = [
 export default function Hero() {
   const [activeSlide, setActiveSlide] = useState(0);
   const businessGridRef = useRef(null);
-  const awardsGridRef = useRef(null);
+  const awardsSectionRef = useRef(null);
+  const awardsTrackRef = useRef(null);
   const futureReadyGridRef = useRef(null);
   const latestNewsGridRef = useRef(null);
 
@@ -165,7 +128,7 @@ export default function Hero() {
   useEffect(() => {
     const grids = [
       businessGridRef.current,
-      awardsGridRef.current,
+      awardsTrackRef.current,
       futureReadyGridRef.current,
       latestNewsGridRef.current,
     ];
@@ -191,6 +154,56 @@ export default function Hero() {
 
     cards.forEach((card) => observer.observe(card));
     return () => observer.disconnect();
+  }, []);
+
+  useEffect(() => {
+    const section = awardsSectionRef.current;
+    const track = awardsTrackRef.current;
+    if (!section || !track || window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      return undefined;
+    }
+
+    let horizontalDistance = 0;
+    let animationFrame = 0;
+
+    const updatePosition = () => {
+      animationFrame = 0;
+      const sectionTop = section.getBoundingClientRect().top + window.scrollY;
+      const scrollDistance = Math.max(0, section.offsetHeight - window.innerHeight);
+      const progress = scrollDistance
+        ? Math.min(1, Math.max(0, (window.scrollY - sectionTop) / scrollDistance))
+        : 0;
+
+      track.style.transform = `translate3d(${-horizontalDistance * progress}px, 0, 0)`;
+    };
+
+    const queuePositionUpdate = () => {
+      if (!animationFrame) animationFrame = window.requestAnimationFrame(updatePosition);
+    };
+
+    const measureSection = () => {
+      section.classList.add("is-scroll-linked");
+      horizontalDistance = Math.max(0, track.scrollWidth - section.clientWidth);
+      section.style.height = `${window.innerHeight + horizontalDistance}px`;
+      updatePosition();
+    };
+
+    const resizeObserver = new ResizeObserver(measureSection);
+    resizeObserver.observe(track);
+    resizeObserver.observe(section);
+    window.addEventListener("scroll", queuePositionUpdate, { passive: true });
+    window.addEventListener("resize", measureSection);
+    measureSection();
+
+    return () => {
+      resizeObserver.disconnect();
+      window.removeEventListener("scroll", queuePositionUpdate);
+      window.removeEventListener("resize", measureSection);
+      if (animationFrame) window.cancelAnimationFrame(animationFrame);
+      section.classList.remove("is-scroll-linked");
+      section.style.height = "";
+      track.style.transform = "";
+    };
   }, []);
 
   const showSlide = (index) => {
@@ -282,38 +295,45 @@ export default function Hero() {
         <div className="business-grid" ref={businessGridRef}>
           {businessAreas.map((area, index) => (
             <a
-                  className="business-card scroll-reveal-card"
-              href="contact"
-              aria-label={`Contact us about ${area.title}`}
+              className="business-card scroll-reveal-card"
+              href={area.href}
+              aria-label={`Explore ${area.title.trim()}`}
               key={area.title}
               style={{ transitionDelay: `${index * 90}ms` }}
             >
               <img src={area.image} alt="" loading="lazy" />
-              <span>{area.title}<i aria-hidden="true">↗</i></span>
+              <span>{area.title.trim()}<i aria-hidden="true">↗</i></span>
             </a>
           ))}
         </div>
       </section>
 
-      <section className="awards-section" id="recognition" aria-labelledby="awards-heading">
+      <section
+        className="awards-section"
+        id="recognition"
+        aria-labelledby="awards-heading"
+        ref={awardsSectionRef}
+      >
         <div className="awards-inner">
-          <div className="awards-heading">
-            <h2 id="awards-heading">AWARDS &amp; RECOGNITION</h2>
-            <p>A few moments of recognition from the journey. Award images and details can be updated later.</p>
-          </div>
-          <div className="awards-grid" ref={awardsGridRef}>
-            {awardImages.map((image, index) => (
-              <a
-                className="award-card scroll-reveal-card"
-                href="#contact"
-                aria-label={`Contact us about award ${index + 1}`}
-                key={image}
-                style={{ transitionDelay: `${index * 90}ms` }}
-              >
-                <img src={image} alt="" loading="lazy" />
-                <span>AWARD NAME 0{index + 1}<i aria-hidden="true">↗</i></span>
-              </a>
-            ))}
+          <div className="awards-viewport">
+            <div className="awards-track" ref={awardsTrackRef}>
+              <div className="awards-heading">
+                <span className="awards-kicker">Recognition</span>
+                <h2 id="awards-heading">AWARDS &amp; RECOGNITION</h2>
+                <p>A few moments of recognition from the journey. Award images and details can be updated later.</p>
+                <span className="awards-scroll-hint">Scroll to explore <i aria-hidden="true">↓</i></span>
+              </div>
+              {awardImages.map((image, index) => (
+                <article
+                  className="award-card scroll-reveal-card"
+                  key={image}
+                  style={{ transitionDelay: `${index * 90}ms` }}
+                >
+                  <img src={image} alt="" loading="lazy" draggable="false" />
+                  <span>AWARD NAME 0{index + 1}</span>
+                </article>
+              ))}
+            </div>
           </div>
         </div>
       </section>
