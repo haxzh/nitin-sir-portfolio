@@ -16,6 +16,7 @@ const pillars = [
     icon: <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="1" /><path d="M9 7h1m4 0h1m-6 4h1m4 0h1m-6 4h1m4 0h1m-3 6v-3" /></svg>,
   },
 ];
+import banner1 from "../Image/banner1.png";
 
 const slides = [
   {
@@ -23,9 +24,10 @@ const slides = [
     title: "Purpose Led.",
     titleAccent: "Performance Driven.",
     description: "A global business ecosystem focused on excellence, innovation and creating lasting value.",
-    image: "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=2400&q=90",
+    image: banner1,
     alt: "Modern city towers rising against the sky",
   },
+
   {
     eyebrow: "DESIGNING WHAT COMES NEXT",
     title: "Shaping spaces.",
@@ -43,14 +45,22 @@ const slides = [
     alt: "Warm contemporary interior with a view outdoors",
   },
 ];
+import award1 from "../Image/award1.png";
+import award2 from "../Image/award2.jpeg";
+import award3 from "../Image/award3.png";
+import award4 from "../Image/award4.png";
 
 const awardImages = [
-  "https://images.unsplash.com/photo-1505373877841-8d25f7d46678?auto=format&fit=crop&w=1100&q=85",
-  "https://images.unsplash.com/photo-1492684223066-81342ee5ff30?auto=format&fit=crop&w=1100&q=85",
-  "https://images.unsplash.com/photo-1511795409834-ef04bbd61622?auto=format&fit=crop&w=1100&q=85",
-  "https://images.unsplash.com/photo-1511578314322-379afb476865?auto=format&fit=crop&w=1100&q=85",
-  "https://images.unsplash.com/photo-1505236858219-8359eb29e329?auto=format&fit=crop&w=1100&q=85",
-  "https://images.unsplash.com/photo-1464366400600-7168b8af9bc3?auto=format&fit=crop&w=1100&q=85",
+  award1,
+  award2,
+  award3,
+  award4,
+  // "https://images.unsplash.com/photo-1505373877841-8d25f7d46678?auto=format&fit=crop&w=1100&q=85",
+  // "https://images.unsplash.com/photo-1492684223066-81342ee5ff30?auto=format&fit=crop&w=1100&q=85",
+  // "https://images.unsplash.com/photo-1511795409834-ef04bbd61622?auto=format&fit=crop&w=1100&q=85",
+  // "https://images.unsplash.com/photo-1511578314322-379afb476865?auto=format&fit=crop&w=1100&q=85",
+  // "https://images.unsplash.com/photo-1505236858219-8359eb29e329?auto=format&fit=crop&w=1100&q=85",
+  // "https://images.unsplash.com/photo-1464366400600-7168b8af9bc3?auto=format&fit=crop&w=1100&q=85",
 ];
 
 const newsStories = [
@@ -348,7 +358,7 @@ export default function Hero() {
             {newsStories.map((story, index) => (
               <a
                 className="news-card scroll-reveal-card"
-                href="https://www.nittinka.com/blog"
+                href=""
                 target="_blank"
                 rel="noreferrer"
                 aria-label={`Read more: ${story.title}`}
@@ -377,9 +387,7 @@ export default function Hero() {
               {latestNewsPosts.map((post) => (
                 <a
                   className="news-social-card scroll-reveal-card"
-                  href="https://www.nittinka.com/blog"
-                  target="_blank"
-                  rel="noreferrer"
+                  href="/blog"
                   aria-label={`Read group update from ${post.date}`}
                   key={post.dateTime}
                 >
@@ -399,9 +407,7 @@ export default function Hero() {
               {latestNewsStories.map((story) => (
                 <a
                   className="news-feature-card scroll-reveal-card"
-                  href="https://www.nittinka.com/blog"
-                  target="_blank"
-                  rel="noreferrer"
+                  href="/blog"
                   aria-label={`Read more: ${story.title}`}
                   key={story.title}
                 >

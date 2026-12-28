@@ -46,15 +46,6 @@ const menus = [
   },
 ];
 
-function SearchIcon() {
-  return (
-    <svg viewBox="0 0 24 24" aria-hidden="true">
-      <circle cx="10.7" cy="10.7" r="6.2" />
-      <path d="m15.2 15.2 5 5" />
-    </svg>
-  );
-}
-
 export default function Navbar() {
   const [activeMenu, setActiveMenu] = useState(null);
   const [mobileOpen, setMobileOpen] = useState(false);
@@ -99,15 +90,11 @@ export default function Navbar() {
               </a>
             </div>
           ))}
-          <a className="nav-item nav-link" href="#recognition">Recognition</a>
-          <a className="nav-item nav-link" href="#contact">Contact</a>
+          <a className="nav-item nav-link" href="/recognition">Recognition</a>
+          {/* <a className="nav-item nav-link" href="#contact">Contact</a> */}
         </nav>
 
         <div className="nav-actions">
-          <button className="search-button" type="button" aria-label="Search">
-            <SearchIcon />
-            <span>Search</span>
-          </button>
           <button
             className={`menu-button${mobileOpen ? " is-open" : ""}`}
             type="button"
@@ -137,6 +124,7 @@ export default function Navbar() {
                   <span aria-hidden="true">›</span>
                 </a>
               ))}
+              <a href="/recognition" onClick={() => setMobileOpen(false)}>Recognition<span aria-hidden="true">›</span></a>
             </div>
           </div>
         </div>
@@ -148,8 +136,8 @@ export default function Navbar() {
             {menu.label}<span aria-hidden="true">›</span>
           </a>
         ))}
-        <a href="#recognition" onClick={() => setMobileOpen(false)}>Recognition<span aria-hidden="true">›</span></a>
-        <a href="#contact" onClick={() => setMobileOpen(false)}>Contact<span aria-hidden="true">›</span></a>
+        <a href="/recognition" onClick={() => setMobileOpen(false)}>Recognition<span aria-hidden="true">›</span></a>
+        {/* <a href="#contact" onClick={() => setMobileOpen(false)}>Contact<span aria-hidden="true">›</span></a> */}
       </nav>
     </header>
   );

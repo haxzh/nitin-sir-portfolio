@@ -37,7 +37,8 @@ button {
   left: 0;
   width: 100%;
   height: 82px;
-  background: #fff;
+  background: #050505;
+  color: #fff;
   border-bottom: 1px solid transparent;
   transition: height 220ms ease, border-color 220ms ease, box-shadow 220ms ease;
 }
@@ -70,7 +71,7 @@ button {
   place-items: center;
   border: 1px solid #c9a063;
   border-radius: 50%;
-  color: #a77834;
+  color: #fff;
   font-family: Georgia, serif;
   font-size: 17px;
   letter-spacing: -1px;
@@ -88,7 +89,7 @@ button {
 }
 
 .brand-text small {
-  color: #8a8d92;
+  color: #b8b8b8;
   font-size: 8px;
   font-weight: 700;
   letter-spacing: 1.45px;
@@ -129,7 +130,7 @@ button {
   bottom: 0;
   left: 17px;
   height: 3px;
-  background: #dd052b;
+  background: #a98232;
   transform: scaleX(0);
   transition: transform 180ms ease;
 }
@@ -147,8 +148,8 @@ button {
 .nav-chevron {
   width: 7px;
   height: 7px;
-  border-right: 1.5px solid #777;
-  border-bottom: 1.5px solid #777;
+  border-right: 1.5px solid #fff;
+  border-bottom: 1.5px solid #fff;
   transform: rotate(45deg) translateY(-2px);
   transition: transform 180ms ease;
 }
@@ -163,27 +164,6 @@ button {
   justify-content: flex-end;
   gap: 18px;
   flex: 0 0 190px;
-}
-
-.search-button {
-  display: flex;
-  align-items: center;
-  gap: 7px;
-  border: 0;
-  background: transparent;
-  cursor: pointer;
-  font-size: 12px;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.7px;
-}
-
-.search-button svg {
-  width: 20px;
-  height: 20px;
-  fill: none;
-  stroke: #111318;
-  stroke-width: 1.8;
 }
 
 .menu-button {
@@ -203,7 +183,7 @@ button {
   display: block;
   width: 24px;
   height: 2px;
-  background: #111318;
+  background: #fff;
   transition: transform 180ms ease, opacity 180ms ease;
 }
 
@@ -225,6 +205,7 @@ button {
   left: 0;
   width: 100%;
   background: #fff;
+  color: #111318;
   border-top: 1px solid #ededed;
   border-bottom: 1px solid #ddd;
   box-shadow: 0 20px 30px rgba(21, 24, 30, 0.08);
@@ -250,7 +231,7 @@ button {
 }
 
 .mega-feature small {
-  color: #ff3151;
+  color: #967127;
   font-size: 11px;
   font-weight: 800;
   letter-spacing: 1.5px;
@@ -294,18 +275,19 @@ button {
 }
 
 .mega-links a span {
-  color: #dd052b;
+  color: #a98232;
   font-size: 25px;
   font-weight: 400;
 }
 
 .mega-links a:hover {
-  color: #dd052b;
+  color: #967127;
   padding-left: 7px;
 }
 
 .mobile-nav {
   display: none;
+  color: #111318;
 }
 
 .page-preview {
@@ -386,8 +368,8 @@ button {
   min-height: min(760px, calc(100svh - 82px));
   height: min(760px, calc(100svh - 82px));
   overflow: hidden;
-  color: #fff;
-  background: #202426;
+  color: #191919;
+  background: #fff;
   isolation: isolate;
 }
 
@@ -417,6 +399,7 @@ button {
   height: 100%;
   object-fit: cover;
   object-position: center 48%;
+  filter: saturate(1.08) contrast(1.06);
   transform: scale(1.035);
   transition: transform 7s ease;
 }
@@ -428,8 +411,8 @@ button {
 .hero-shade {
   z-index: 1;
   background:
-    linear-gradient(90deg, rgba(7, 12, 14, 0.76) 0%, rgba(7, 12, 14, 0.46) 43%, rgba(7, 12, 14, 0.06) 100%),
-    linear-gradient(0deg, rgba(7, 12, 14, 0.46) 0%, transparent 32%);
+    linear-gradient(90deg, rgba(255, 255, 255, 0.16) 0%, rgba(255, 255, 255, 0.08) 38%, rgba(255, 255, 255, 0) 68%),
+    linear-gradient(0deg, rgba(255, 255, 255, 0.04) 0%, transparent 32%);
 }
 
 .hero-content {
@@ -460,13 +443,13 @@ button {
   content: "";
   width: 38px;
   height: 3px;
-  background: #dd052b;
+  background: #a98232;
 }
 
 .hero-content h1 {
   max-width: 700px;
   margin: 22px 0 16px;
-  color: #fff;
+  color: #191919;
   font-size: clamp(42px, 6vw, 84px);
   font-weight: 700;
   line-height: 0.98;
@@ -475,14 +458,14 @@ button {
 }
 
 .hero-content h1 em {
-  color: inherit;
+  color: #a98232;
   font-style: normal;
 }
 
 .hero-content p {
   max-width: 530px;
   margin: 0;
-  color: rgba(255, 255, 255, 0.9);
+  color: #45413a;
   font-size: clamp(15px, 1.45vw, 19px);
   line-height: 1.6;
 }
@@ -493,8 +476,8 @@ button {
   gap: 24px;
   margin-top: 30px;
   padding: 15px 19px;
-  border: 1px solid rgba(255, 255, 255, 0.75);
-  color: #fff;
+  border: 1px solid #a98232;
+  color: #191919;
   font-size: 12px;
   font-weight: 800;
   letter-spacing: 0.9px;
@@ -503,17 +486,18 @@ button {
 }
 
 .hero-cta span {
-  color: #dd052b;
+  color: #967127;
   font-size: 18px;
 }
 
 .hero-cta:hover {
-  border-color: #dd052b;
-  background: #dd052b;
+  border-color: #a98232;
+  background: #a98232;
+  color: #191919;
 }
 
 .hero-cta:hover span {
-  color: #fff;
+  color: #191919;
 }
 
 .hero-controls {
@@ -537,21 +521,21 @@ button {
   height: 3px;
   padding: 0;
   border: 0;
-  background: rgba(255, 255, 255, 0.5);
+  background: rgba(25, 25, 25, 0.24);
   cursor: pointer;
   transition: width 180ms ease, background 180ms ease;
 }
 
 .hero-dot.is-active {
   width: 48px;
-  background: #dd052b;
+  background: #a98232;
 }
 
 .hero-counter {
   display: flex;
   align-items: center;
   gap: 9px;
-  color: #fff;
+  color: #191919;
   font-size: 12px;
   font-weight: 700;
   letter-spacing: 1px;
@@ -560,7 +544,7 @@ button {
 .hero-counter i {
   width: 22px;
   height: 1px;
-  background: rgba(255, 255, 255, 0.65);
+  background: rgba(25, 25, 25, 0.42);
 }
 
 .hero-arrows {
@@ -573,16 +557,17 @@ button {
   height: 42px;
   display: grid;
   place-items: center;
-  border: 1px solid rgba(255, 255, 255, 0.85);
-  background: rgba(10, 14, 16, 0.28);
-  color: #fff;
+  border: 1px solid rgba(25, 25, 25, 0.45);
+  background: rgba(255, 255, 255, 0.75);
+  color: #191919;
   cursor: pointer;
   transition: background 180ms ease, border-color 180ms ease;
 }
 
 .hero-arrows button:hover {
-  border-color: #dd052b;
-  background: #dd052b;
+  border-color: #a98232;
+  background: #a98232;
+  color: #191919;
 }
 
 .hero-arrows button span {
@@ -600,7 +585,7 @@ button {
   display: flex;
   align-items: center;
   gap: 12px;
-  color: rgba(255, 255, 255, 0.85);
+  color: #45413a;
   font-size: 9px;
   font-weight: 700;
   letter-spacing: 1.6px;
@@ -609,7 +594,7 @@ button {
 .hero-scroll i {
   width: 44px;
   height: 1px;
-  background: rgba(255, 255, 255, 0.7);
+  background: rgba(25, 25, 25, 0.42);
 }
 
 .chairman-message {
@@ -642,7 +627,7 @@ button {
   width: 27px;
   height: 2px;
   margin: 0 10px 3px 0;
-  background: #dd052b;
+  background: #a98232;
 }
 
 .chairman-copy h2 {
@@ -655,14 +640,14 @@ button {
 }
 
 .chairman-copy h2 em {
-  color: #d7b34d;
+  color: #a98232;
   font-style: normal;
 }
 
 .chairman-copy > p {
   max-width: 615px;
   margin: 0;
-  color: #586579;
+  color: #4b4b4b;
   font-size: clamp(14px, 1.15vw, 16px);
   line-height: 1.7;
 }
@@ -670,10 +655,10 @@ button {
 .chairman-pillars-note {
   margin-top: 21px;
   padding: 16px 18px;
-  border-left: 3px solid #18253b;
+  border-left: 3px solid #a98232;
   border-radius: 0 10px 10px 0;
-  background: #f5f7fa;
-  color: #202b3d;
+  background: #f7f5ef;
+  color: #292929;
   font-size: 14px;
   font-weight: 700;
   line-height: 1.5;
@@ -692,7 +677,7 @@ button {
   flex-direction: column;
   align-items: center;
   gap: 8px;
-  color: #586579;
+  color: #514d45;
 }
 
 .chairman-pillar > span {
@@ -700,11 +685,11 @@ button {
   height: 46px;
   display: grid;
   place-items: center;
-  border: 1px solid #e7ebf1;
+  border: 1px solid #e6dfd1;
   border-radius: 50%;
   background: #fff;
   box-shadow: 0 3px 11px rgba(17, 24, 39, 0.07);
-  color: #18253b;
+  color: #967127;
 }
 
 .chairman-pillar svg {
@@ -742,10 +727,10 @@ button {
   flex-direction: column;
   gap: 7px;
   padding: 20px 24px;
-  border-bottom: 3px solid #dd052b;
+  border-bottom: 3px solid #a98232;
   border-radius: 0 32px 0 0;
   background: #fff;
-  box-shadow: 0 12px 30px rgba(17, 24, 39, 0.14);
+  box-shadow: 0 12px 30px rgba(17, 24, 39, 0.1);
 }
 
 .chairman-nameplate strong {
@@ -810,7 +795,7 @@ button {
   aspect-ratio: 2.42 / 1;
   overflow: hidden;
   border-radius: 9px;
-  background: #22272c;
+  background: #e8e3d8;
   isolation: isolate;
 }
 
@@ -853,18 +838,19 @@ button {
   bottom: -11px;
   left: 0;
   height: 1px;
-  background: rgba(255, 255, 255, 0.8);
+  background: rgba(255, 255, 255, 0.88);
   content: "";
 }
 
 .business-card i {
+  color: #e5c675;
   font-size: 15px;
   font-style: normal;
 }
 
 .awards-section {
   padding: 0;
-  background: #f5f6f8;
+  background: #fff;
 }
 
 .awards-inner {
@@ -885,7 +871,7 @@ button {
 }
 
 .awards-kicker {
-  color: #a77834;
+  color: #967127;
   font-size: 10px;
   font-weight: 800;
   letter-spacing: 0.2em;
@@ -894,7 +880,7 @@ button {
 
 .awards-heading h2 {
   margin: 14px 0 0;
-  color: #111318;
+  color: #191919;
   font-family: Georgia, "Times New Roman", serif;
   font-size: clamp(32px, 4vw, 58px);
   font-weight: 400;
@@ -905,7 +891,7 @@ button {
 .awards-heading p {
   max-width: 320px;
   margin: 18px 0 0;
-  color: #565d68;
+  color: #55514a;
   font-size: 14px;
   line-height: 1.7;
 }
@@ -915,7 +901,7 @@ button {
   align-items: center;
   gap: 12px;
   margin-top: 35px;
-  color: #767a81;
+  color: #68635a;
   font-size: 9px;
   font-weight: 700;
   letter-spacing: 0.13em;
@@ -923,7 +909,7 @@ button {
 }
 
 .awards-scroll-hint i {
-  color: #a77834;
+  color: #967127;
   font-size: 16px;
   font-style: normal;
 }
@@ -1014,7 +1000,7 @@ button {
 
 .latest-news-section {
   padding: 82px 24px 96px;
-  background: #f7f5f0;
+  background: #fff;
 }
 
 .latest-news-inner {
@@ -1030,7 +1016,7 @@ button {
 
 .latest-news-heading h2 {
   margin: 0;
-  color: #111318;
+  color: #191919;
   font-size: clamp(28px, 3.2vw, 40px);
   font-weight: 400;
   letter-spacing: 0.1em;
@@ -1038,7 +1024,7 @@ button {
 
 .latest-news-heading p {
   margin: 10px auto 0;
-  color: #565d68;
+  color: #55514a;
   font-size: 16px;
   line-height: 1.55;
 }
@@ -1116,7 +1102,7 @@ button {
 }
 
 .news-card-copy i {
-  color: #ff3151;
+  color: #e5c675;
   font-size: 16px;
   font-style: normal;
 }
@@ -1146,8 +1132,10 @@ button {
   padding: 16px;
   overflow: hidden;
   border-radius: 6px;
-  background: #101114;
-  color: #fff;
+  border: 1px solid #e8e1d4;
+  background: #fff;
+  color: #191919;
+  box-shadow: 0 10px 30px rgba(24, 20, 12, 0.06);
 }
 
 .news-social-byline {
@@ -1164,8 +1152,8 @@ button {
   flex: 0 0 25px;
   place-items: center;
   border-radius: 50%;
-  background: #e51d43;
-  color: #fff;
+  background: #a98232;
+  color: #191919;
   font-size: 12px;
   font-weight: 700;
 }
@@ -1182,7 +1170,7 @@ button {
 
 .news-social-byline time {
   margin-top: 2px;
-  color: #a7a9ad;
+  color: #77736b;
   font-size: 9px;
 }
 
@@ -1190,7 +1178,7 @@ button {
   display: -webkit-box;
   margin: 10px 0;
   overflow: hidden;
-  color: #e4e5e7;
+  color: #4b4b4b;
   font-size: 11px;
   line-height: 1.45;
   -webkit-box-orient: vertical;
@@ -1216,8 +1204,10 @@ button {
   min-height: 250px;
   overflow: hidden;
   border-radius: 6px;
-  background: #252525;
-  color: #fff;
+  border: 1px solid #e8e1d4;
+  background: #fff;
+  color: #191919;
+  box-shadow: 0 10px 30px rgba(24, 20, 12, 0.06);
 }
 
 .news-feature-card > img {
@@ -1238,7 +1228,7 @@ button {
 }
 
 .news-feature-category {
-  color: #d7d7d7;
+  color: #967127;
   font-size: 9px;
   letter-spacing: 0.1em;
 }
@@ -1254,7 +1244,7 @@ button {
   display: flex;
   align-items: center;
   gap: 7px;
-  color: #d62a4b;
+  color: #967127;
   font-size: 9px;
   font-weight: 700;
   letter-spacing: 0.06em;
@@ -1267,7 +1257,7 @@ button {
 
 .news-feature-copy time {
   margin-top: 18px;
-  color: #ddd;
+  color: #77736b;
   font-size: 9px;
   font-style: italic;
 }
@@ -1275,8 +1265,8 @@ button {
 .site-footer {
   position: relative;
   overflow: hidden;
-  background: #080808;
-  color: #fff;
+  background: #fff;
+  color: #191919;
 }
 
 .site-footer-inner {
@@ -1305,13 +1295,13 @@ button {
 }
 
 .footer-brand strong {
-  color: #d7b76f;
+  color: #967127;
   font-size: 22px;
   letter-spacing: 0.04em;
 }
 
 .footer-brand span {
-  color: #fff;
+  color: #191919;
   font-size: 10px;
   font-weight: 700;
   letter-spacing: 0.18em;
@@ -1320,7 +1310,7 @@ button {
 .footer-identity p {
   max-width: 350px;
   margin: 0 0 12px;
-  color: rgba(255, 255, 255, 0.88);
+  color: #55514a;
   font-size: 13px;
   line-height: 1.6;
 }
@@ -1329,7 +1319,7 @@ button {
   display: inline-flex;
   align-items: center;
   gap: 7px;
-  color: #d7b76f;
+  color: #967127;
   font-size: 12px;
   font-weight: 700;
 }
@@ -1346,7 +1336,7 @@ button {
 }
 
 .footer-social-title {
-  color: #d7b76f;
+  color: #967127;
   font-size: 12px;
   font-weight: 700;
   letter-spacing: 0.06em;
@@ -1363,9 +1353,9 @@ button {
   width: 46px;
   height: 46px;
   place-items: center;
-  border: 1px solid rgba(215, 183, 111, 0.8);
+  border: 1px solid rgba(169, 130, 50, 0.7);
   border-radius: 50%;
-  color: #fff;
+  color: #191919;
   font-size: 17px;
   font-weight: 700;
 }
@@ -1385,20 +1375,20 @@ button {
   align-items: center;
   justify-content: center;
   gap: 12px;
-  border-top: 1px solid rgba(215, 183, 111, 0.38);
-  color: rgba(255, 255, 255, 0.92);
+  border-top: 1px solid rgba(169, 130, 50, 0.32);
+  color: #55514a;
   font-size: 11px;
 }
 
 .footer-legal {
   display: flex;
-  color: #d7b76f;
+  color: #967127;
   gap: 12px;
 }
 
 .footer-legal span + span {
   padding-left: 12px;
-  border-left: 1px solid rgba(215, 183, 111, 0.58);
+  border-left: 1px solid rgba(169, 130, 50, 0.5);
 }
 
 .footer-back-to-top {
@@ -1410,8 +1400,8 @@ button {
   height: 42px;
   place-items: center;
   border-radius: 50%;
-  background: #d7b76f;
-  color: #111;
+  background: #a98232;
+  color: #191919;
   font-size: 24px;
   line-height: 1;
 }
@@ -1423,8 +1413,8 @@ button {
   align-items: center;
   overflow: hidden;
   padding: 72px 24px;
-  background: #202020;
-  color: #fff;
+  background: #fff;
+  color: #191919;
   isolation: isolate;
 }
 
@@ -1432,7 +1422,7 @@ button {
   position: absolute;
   z-index: -1;
   inset: 0;
-  background: rgba(15, 15, 15, 0.72);
+  background: rgba(255, 255, 255, 0.82);
   content: "";
 }
 
@@ -1445,6 +1435,8 @@ button {
   object-fit: cover;
   object-position: center 48%;
   filter: grayscale(1);
+  opacity: 0.22;
+  mix-blend-mode: multiply;
 }
 
 .closing-story-content {
@@ -1457,7 +1449,7 @@ button {
 }
 
 .closing-story-title > span {
-  color: #d6b77c;
+  color: #967127;
   font-size: 11px;
   font-weight: 700;
   letter-spacing: 0.16em;
@@ -1471,7 +1463,7 @@ button {
 }
 
 .closing-story-title h2 em {
-  color: #f0c77e;
+  color: #a98232;
   font-style: normal;
 }
 
@@ -1481,7 +1473,7 @@ button {
 
 .closing-story-copy p {
   margin: 0 0 22px;
-  color: rgba(255, 255, 255, 0.88);
+  color: #4b4b4b;
   font-size: 15px;
   font-style: italic;
   line-height: 1.75;
@@ -1493,15 +1485,15 @@ button {
   align-items: center;
   gap: 10px;
   padding: 0 14px;
-  background: #d7b76f;
-  color: #111;
+  background: #a98232;
+  color: #fff;
   font-size: 12px;
   font-weight: 700;
   transition: background 180ms ease;
 }
 
 .closing-story-copy a:hover {
-  background: #b99a55;
+  background: #967127;
 }
 
 .preview-section {
@@ -1564,7 +1556,6 @@ button {
   }
 
   .desktop-nav,
-  .search-button,
   .mega-menu {
     display: none;
   }
@@ -1607,7 +1598,7 @@ button {
   }
 
   .mobile-nav a span {
-    color: #dd052b;
+    color: #a98232;
   }
 
   .page-preview {

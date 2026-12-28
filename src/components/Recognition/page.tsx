@@ -1,0 +1,609 @@
+import { useEffect, useState } from "react";
+
+const Blog_STYLES = `
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Manrope:wght@400;500;600;700;800&display=swap');
+
+html { scroll-behavior: smooth; }
+html, body { overflow-x: clip; }
+::selection { background: rgba(169, 130, 50, 0.25); }
+
+.Blog-page {
+  --gutter: clamp(20px, 5vw, 72px);
+  --serif: 'Cormorant Garamond', Georgia, serif;
+  --sans: 'Manrope', system-ui, sans-serif;
+  --night: #0f0e0c;
+  --gold-text: color-mix(in srgb, var(--gold) 80%, #000);
+  --gold-soft: color-mix(in srgb, var(--gold) 55%, #fff);
+  --line: color-mix(in srgb, var(--ink) 13%, transparent);
+  --muted: color-mix(in srgb, var(--ink) 64%, var(--paper));
+  --tint: color-mix(in srgb, var(--gold) 7%, var(--paper));
+  --ease: cubic-bezier(0.16, 1, 0.3, 1);
+  min-height: 100vh;
+  padding-top: 82px;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--sans);
+  -webkit-font-smoothing: antialiased;
+}
+.Blog-page *, .Blog-page *::before, .Blog-page *::after { box-sizing: border-box; }
+.Blog-page a { color: inherit; text-decoration: none; }
+.Blog-page :focus-visible { outline: 2px solid var(--gold); outline-offset: 4px; }
+.Blog-page h1, .Blog-page h2, .Blog-page h3 {
+  margin: 0;
+  font-family: var(--serif);
+  font-weight: 600;
+  line-height: 1.05;
+  letter-spacing: -0.015em;
+  text-wrap: balance;
+  overflow-wrap: break-word;
+}
+.Blog-page p { margin: 0; text-wrap: pretty; }
+.Blog-page img { display: block; max-width: 100%; }
+.Blog-page button, .Blog-page input { font: inherit; }
+.Blog-wrap { width: 100%; max-width: 1360px; margin-inline: auto; padding-inline: var(--gutter); }
+
+.Blog-kicker {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  color: var(--gold-text);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+}
+.Blog-kicker::before { content: ""; width: 36px; height: 1px; background: currentColor; }
+
+/* Hero */
+.Blog-hero {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  min-height: min(760px, calc(100svh - 82px));
+  overflow: hidden;
+  background: var(--night);
+  color: #fff;
+  isolation: isolate;
+}
+.Blog-hero > img {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 18%;
+  animation: Blog-zoom 2.4s var(--ease) both;
+}
+.Blog-hero::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    linear-gradient(to top, rgba(15,14,12,0.96) 0%, rgba(15,14,12,0.55) 45%, rgba(15,14,12,0.25) 100%),
+    linear-gradient(to right, rgba(15,14,12,0.6), transparent 70%);
+}
+.Blog-hero-inner { padding-top: 96px; padding-bottom: 56px; animation: Blog-rise 1s var(--ease) both; }
+.Blog-hero .Blog-kicker { color: var(--gold-soft); }
+.Blog-page .Blog-hero h1 {
+  max-width: 11ch;
+  margin-top: 20px;
+  font-size: clamp(64px, 11vw, 168px);
+  line-height: 0.9;
+}
+.Blog-hero-bottom {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 32px;
+  margin-top: 40px;
+  padding-top: 32px;
+  border-top: 1px solid rgba(255,255,255,0.22);
+}
+.Blog-lead { max-width: 42ch; color: rgba(255,255,255,0.82); font-size: clamp(16px, 1.5vw, 20px); line-height: 1.6; }
+.Blog-page .Blog-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  min-height: 52px;
+  padding: 0 28px;
+  border-radius: 999px;
+  background: var(--gold);
+  color: var(--night);
+  font-size: 13px;
+  font-weight: 800;
+  transition: transform 300ms var(--ease), box-shadow 300ms var(--ease);
+}
+.Blog-button:hover { transform: translateY(-2px); box-shadow: 0 14px 34px -12px var(--gold); }
+
+/* Featured */
+.Blog-feature { padding-top: clamp(64px, 9vw, 128px); }
+.Blog-feature-card {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  align-items: center;
+  margin-top: 32px;
+}
+.Blog-media { display: block; overflow: hidden; background: var(--tint); }
+.Blog-media img { width: 100%; height: 100%; object-fit: cover; transition: transform 900ms var(--ease); }
+a:hover .Blog-media img { transform: scale(1.045); }
+.Blog-feature-card .Blog-media { aspect-ratio: 5 / 4; border-radius: 4px; }
+.Blog-feature-copy {
+  position: relative;
+  margin-left: -72px;
+  padding: clamp(28px, 4vw, 56px);
+  background: var(--paper);
+  border-top: 3px solid var(--gold);
+  box-shadow: 0 32px 70px -40px rgba(20,16,8,0.4);
+}
+.Blog-feature-copy time { color: var(--muted); font-size: 13px; }
+.Blog-page .Blog-feature-copy h2 { margin: 16px 0 20px; font-size: clamp(36px, 4.4vw, 64px); }
+.Blog-feature-copy > p { color: var(--muted); font-size: 17px; line-height: 1.7; }
+.Blog-more {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 28px;
+  color: var(--gold-text);
+  font-size: 13px;
+  font-weight: 800;
+}
+.Blog-more span { transition: transform 300ms var(--ease); }
+a:hover .Blog-more span { transform: translateX(6px); }
+
+/* Archive */
+.Blog-archive { padding-top: clamp(72px, 10vw, 144px); padding-bottom: 128px; scroll-margin-top: 82px; }
+.Blog-archive-head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 24px; }
+.Blog-page .Blog-archive-head h2 { margin-top: 14px; font-size: clamp(44px, 6vw, 80px); }
+.Blog-search {
+  width: min(320px, 100%);
+  height: 48px;
+  padding: 0 20px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--ink);
+  font-size: 14px;
+}
+.Blog-search:focus { border-color: var(--gold); }
+.Blog-filter {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  margin-top: 32px;
+  padding: 16px 4px;
+  border-block: 1px solid var(--line);
+  scrollbar-width: none;
+}
+.Blog-filter button {
+  flex: none;
+  min-height: 40px;
+  padding: 0 20px;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 220ms, color 220ms, border-color 220ms;
+}
+.Blog-filter button:hover { border-color: var(--gold); color: var(--ink); }
+.Blog-filter button.is-active { background: var(--ink); color: var(--paper); }
+
+.Blog-list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 64px 32px; margin-top: 48px; }
+.Blog-card { display: flex; flex-direction: column; min-width: 0; animation: Blog-rise 700ms var(--ease) both; }
+.Blog-card .Blog-media { aspect-ratio: 4 / 5; border-radius: 4px; }
+.Blog-card-copy { display: flex; flex: 1; flex-direction: column; padding-top: 22px; }
+.Blog-meta { display: flex; flex-wrap: wrap; gap: 8px 16px; color: var(--muted); font-size: 12px; }
+.Blog-meta strong { color: var(--gold-text); font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; }
+.Blog-page .Blog-card h3 { margin: 14px 0 12px; font-size: 32px; transition: color 250ms; }
+.Blog-card:hover h3 { color: var(--gold-text); }
+.Blog-card-copy > p { color: var(--muted); font-size: 14px; line-height: 1.7; }
+.Blog-card .Blog-more { margin-top: auto; padding-top: 20px; }
+
+.Blog-layout-list .Blog-list { grid-template-columns: minmax(0, 1fr); gap: 0; margin-top: 16px; }
+.Blog-layout-list .Blog-card {
+  display: grid;
+  grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+  align-items: center;
+  gap: 40px;
+  padding: 32px 0;
+  border-bottom: 1px solid var(--line);
+}
+.Blog-layout-list .Blog-card .Blog-media { aspect-ratio: 16 / 10; }
+.Blog-layout-list .Blog-card-copy { padding: 0; }
+
+.Blog-empty { padding: 80px 20px; text-align: center; color: var(--muted); }
+.Blog-outline {
+  display: block;
+  min-height: 52px;
+  margin: 72px auto 0;
+  padding: 0 34px;
+  border: 1px solid var(--ink);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--ink);
+  font-size: 13px;
+  font-weight: 800;
+  cursor: pointer;
+}
+.Blog-outline:hover { background: var(--ink); color: var(--paper); }
+
+/* Article page */
+.Blog-progress { position: fixed; top: 0; left: 0; z-index: 9999; height: 3px; background: var(--gold); }
+.Blog-detail-head { max-width: 960px; padding-top: 64px; text-align: center; }
+.Blog-back { display: inline-block; margin-bottom: 48px; color: var(--muted); font-size: 13px; font-weight: 700; }
+.Blog-back:hover { color: var(--gold-text); }
+.Blog-detail-head .Blog-meta { justify-content: center; align-items: center; }
+.Blog-page .Blog-detail-head h1 { margin: 24px 0; font-size: clamp(44px, 7vw, 92px); line-height: 1; }
+.Blog-standfirst { max-width: 56ch; margin-inline: auto !important; color: var(--muted); font-family: var(--serif); font-size: clamp(22px, 2.4vw, 28px); font-style: italic; line-height: 1.45; }
+.Blog-cover { max-width: 1200px; margin-top: 56px; }
+.Blog-cover img { width: 100%; max-height: 640px; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 4px; }
+.Blog-body { max-width: 780px; padding-top: 64px; padding-bottom: 80px; }
+.Blog-content { font-size: 18px; line-height: 1.85; overflow-wrap: break-word; }
+.Blog-content > * + * { margin-top: 24px; }
+.Blog-content > p:first-of-type::first-letter { float: left; margin: 8px 12px 0 0; color: var(--gold-text); font-family: var(--serif); font-size: 84px; line-height: 0.75; }
+.Blog-content h2 { margin-top: 56px; font-size: 40px; }
+.Blog-content h3 { margin-top: 40px; font-size: 30px; }
+.Blog-content a { color: var(--gold-text); text-decoration: underline; }
+.Blog-content img { height: auto; border-radius: 4px; }
+.Blog-content blockquote { margin: 48px 0; padding: 8px 0 8px 28px; border-left: 3px solid var(--gold); font-family: var(--serif); font-size: 30px; font-style: italic; line-height: 1.35; }
+.Blog-share { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px; margin-top: 56px; padding-top: 28px; border-top: 1px solid var(--line); }
+.Blog-share .Blog-outline { min-height: 44px; margin: 0; padding: 0 22px; }
+.Blog-related { padding-top: 80px; padding-bottom: 112px; border-top: 1px solid var(--line); }
+.Blog-page .Blog-related h2 { margin-top: 14px; font-size: clamp(36px, 4vw, 56px); }
+
+/* Footer */
+.Blog-footer { padding: 88px 0 36px; background: var(--night); color: #fff; }
+.Blog-footer .Blog-kicker { color: var(--gold-soft); }
+.Blog-footer-name { margin-top: 20px !important; font-family: var(--serif); font-size: clamp(52px, 9vw, 128px); line-height: 0.95; }
+.Blog-footer-row { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; margin-top: 56px; padding-top: 24px; border-top: 1px solid rgba(255,255,255,0.18); color: rgba(255,255,255,0.65); font-size: 13px; }
+
+@keyframes Blog-rise { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: none; } }
+@keyframes Blog-zoom { from { transform: scale(1.08); } to { transform: scale(1); } }
+
+@media (max-width: 960px) {
+  .Blog-page { padding-top: 68px; }
+  .Blog-hero { min-height: min(680px, calc(100svh - 68px)); }
+  .Blog-feature-card { grid-template-columns: minmax(0, 1fr); }
+  .Blog-feature-copy { margin: -48px 16px 0; }
+  .Blog-list { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 48px 20px; }
+}
+@media (max-width: 640px) {
+  .Blog-list { grid-template-columns: minmax(0, 1fr); }
+  .Blog-card .Blog-media { aspect-ratio: 4 / 3; }
+  .Blog-layout-list .Blog-card { grid-template-columns: minmax(0, 1fr); gap: 20px; }
+  .Blog-search { width: 100%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .Blog-page *, .Blog-page *::before, .Blog-page *::after { animation: none !important; transition: none !important; }
+}
+`;
+
+const PAGE_SIZE = 6;
+
+const DEMO_ARTICLES = [
+  { id: "1", slug: "the-dna-of-a-global-empire", title: "The DNA of a Global Empire", category: "Insights", date: "May 10, 2026", excerpt: "Leadership, enterprise and the long view behind a global business ecosystem.", image: "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1200&q=85" },
+  { id: "2", slug: "real-estate-tokenization-the-2026-shift", title: "Real Estate Tokenization: The 2026 Shift", category: "Business", date: "May 12, 2026", excerpt: "How real assets are becoming more accessible to global investors.", image: "https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=1200&q=85" },
+  { id: "3", slug: "education-equity-the-academys-mission", title: "Education Equity: The Academy's Mission", category: "Academy", date: "May 15, 2026", excerpt: "Building learning opportunities that prepare the next generation.", image: "https://images.unsplash.com/photo-1523580494863-6f3031224c94?auto=format&fit=crop&w=1200&q=85" },
+  { id: "4", slug: "philanthropy-as-a-strategic-pillar", title: "Philanthropy as a Strategic Pillar", category: "Foundation", date: "May 18, 2026", excerpt: "A practical approach to creating measurable community impact.", image: "https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?auto=format&fit=crop&w=1200&q=85" },
+  { id: "5", slug: "strategic-consulting-in-emerging-hubs", title: "Strategic Consulting in Emerging Hubs", category: "Services", date: "May 20, 2026", excerpt: "The decisions and relationships that shape international expansion.", image: "https://images.unsplash.com/photo-1497366811353-6870744d04b2?auto=format&fit=crop&w=1200&q=85" },
+  { id: "6", slug: "the-art-of-visionary-patience", title: "The Art of Visionary Patience", category: "Leadership", date: "May 22, 2026", excerpt: "Why durable leadership values conviction, timing and perspective.", image: "https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1200&q=85" },
+];
+
+const DEFAULT_SETTINGS = {
+  eyebrow: "Global Insights",
+  title: "The Gazette",
+  subtitle: "Business insight and leadership from Dr. Nittin K.A.",
+  heroImage: "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1800&q=90",
+  featureTitle: "The DNA of a Global Empire",
+  featureText: "Leadership, enterprise and the long view behind a global business ecosystem.",
+  showHero: true,
+  showFeature: true,
+  showArchive: true,
+  paper: "#ffffff",
+  ink: "#191919",
+  gold: "#a98232",
+  layout: "grid",
+};
+
+function createSlug(title = "") {
+  return title
+    .toLowerCase()
+    .trim()
+    .replace(/['â€™]/g, "")
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-|-$/g, "");
+}
+
+function normalizeArticles(posts) {
+  return posts.map((article) => ({
+    ...article,
+    slug: article.slug || createSlug(article.title),
+  }));
+}
+
+function readingTime(html) {
+  if (!html) return null;
+  const words = html.replace(/<[^>]*>/g, " ").split(/\s+/).filter(Boolean).length;
+  return `${Math.max(1, Math.ceil(words / 220))} min read`;
+}
+
+function ArticleCard({ article, index = 0 }) {
+  return (
+    <a className="Blog-card" href={`${window.location.pathname.startsWith("/recognition") ? "/recognition" : "/blog"}/${article.slug}`} style={{ animationDelay: `${(index % 3) * 90}ms` }}>
+      <span className="Blog-media">
+        <img src={article.image} alt={article.title} loading={index < 3 ? "eager" : "lazy"} />
+      </span>
+      <div className="Blog-card-copy">
+        <div className="Blog-meta">
+          <strong>{article.category}</strong>
+          <time dateTime={article.date}>{article.date}</time>
+        </div>
+        <h3>{article.title}</h3>
+        <p>{article.excerpt}</p>
+        <span className="Blog-more">Read story <span aria-hidden="true">â†’</span></span>
+      </div>
+    </a>
+  );
+}
+
+function ReadingProgress() {
+  const [progress, setProgress] = useState(0);
+
+  useEffect(() => {
+    const update = () => {
+      const max = document.documentElement.scrollHeight - window.innerHeight;
+      setProgress(max > 0 ? Math.min(100, (window.scrollY / max) * 100) : 0);
+    };
+    update();
+    window.addEventListener("scroll", update, { passive: true });
+    window.addEventListener("resize", update);
+    return () => {
+      window.removeEventListener("scroll", update);
+      window.removeEventListener("resize", update);
+    };
+  }, []);
+
+  return <div className="Blog-progress" style={{ width: `${progress}%` }} aria-hidden="true" />;
+}
+
+function CopyLink() {
+  const [label, setLabel] = useState("Copy link");
+
+  const copy = async () => {
+    try {
+      await navigator.clipboard.writeText(window.location.href);
+      setLabel("Link copied");
+    } catch {
+      setLabel("Copy from the address bar");
+    }
+  };
+
+  return <button type="button" className="Blog-outline" onClick={copy}>{label}</button>;
+}
+
+function Footer() {
+  return (
+    <footer className="Blog-footer">
+      <div className="Blog-wrap">
+        <p className="Blog-kicker">Global Insights</p>
+        <p className="Blog-footer-name">Dr. Nittin K.A.</p>
+        <div className="Blog-footer-row">
+          <span>The Gazette</span>
+          <span>Â© 2026 Dr. Nittin K.A.</span>
+        </div>
+      </div>
+    </footer>
+  );
+}
+
+export default function RecognitionPage() {
+  const [category, setCategory] = useState("All");
+  const [query, setQuery] = useState("");
+  const [limit, setLimit] = useState(PAGE_SIZE);
+  const [settings, setSettings] = useState(DEFAULT_SETTINGS);
+  const [articles, setArticles] = useState(DEMO_ARTICLES);
+  const basePath = window.location.pathname.startsWith("/recognition") ? "/recognition" : "/blog";
+
+  useEffect(() => {
+    Promise.all([
+      fetch("/api/blog").then((response) => response.ok ? response.json() : DEMO_ARTICLES),
+      fetch("/api/blog/settings").then((response) => response.ok ? response.json() : DEFAULT_SETTINGS),
+    ]).then(([serverPosts, serverSettings]) => {
+      setArticles(serverPosts.length ? normalizeArticles(serverPosts) : DEMO_ARTICLES);
+      setSettings({ ...DEFAULT_SETTINGS, ...serverSettings });
+    }).catch(() => {
+      setArticles(DEMO_ARTICLES);
+      setSettings(DEFAULT_SETTINGS);
+    });
+  }, []);
+
+  const detailPath = window.location.pathname.match(/^\/(?:blog|recognition)\/([^/]+)\/?$/)?.[1];
+  const detailArticle = detailPath
+    ? articles.find((article) => article.slug === detailPath || article.id === detailPath)
+    : null;
+
+  useEffect(() => {
+    if (!detailArticle || detailArticle.slug === detailPath) return;
+    window.history.replaceState({}, "", `${basePath}/${detailArticle.slug}`);
+  }, [basePath, detailArticle, detailPath]);
+
+  const theme = { "--paper": settings.paper, "--ink": settings.ink, "--gold": settings.gold };
+
+  if (detailPath) {
+    const related = detailArticle
+      ? articles
+          .filter((article) => article.id !== detailArticle.id)
+          .sort((a, b) => (b.category === detailArticle.category) - (a.category === detailArticle.category))
+          .slice(0, 3)
+      : [];
+
+    return (
+      <main className="Blog-page" style={theme}>
+        <style>{Blog_STYLES}</style>
+        {detailArticle ? (
+          <>
+            <ReadingProgress />
+            <article>
+              <header className="Blog-wrap Blog-detail-head">
+                <a className="Blog-back" href={basePath}>← Back to The Gazette</a>
+                <div className="Blog-meta">
+                  <strong>{detailArticle.category}</strong>
+                  <time dateTime={detailArticle.date}>{detailArticle.date}</time>
+                  {detailArticle.author && <span>{detailArticle.author}</span>}
+                  {readingTime(detailArticle.content) && <span>{readingTime(detailArticle.content)}</span>}
+                </div>
+                <h1>{detailArticle.title}</h1>
+                <p className="Blog-standfirst">{detailArticle.excerpt}</p>
+              </header>
+              <div className="Blog-wrap Blog-cover">
+                <img src={detailArticle.image} alt={detailArticle.title} />
+              </div>
+              <div className="Blog-wrap Blog-body">
+                {detailArticle.content ? (
+                  <div className="Blog-content" dangerouslySetInnerHTML={{ __html: detailArticle.content }} />
+                ) : (
+                  <div className="Blog-content">
+                    <p>This article explores the ideas, opportunities and leadership perspectives shaping the future of global enterprise.</p>
+                  </div>
+                )}
+                <div className="Blog-share">
+                  <span className="Blog-kicker">Share this story</span>
+                  <CopyLink />
+                </div>
+              </div>
+            </article>
+            {related.length > 0 && (
+              <section className="Blog-wrap Blog-related">
+                <p className="Blog-kicker">Continue reading</p>
+                <h2>More from The Gazette</h2>
+                <div className="Blog-list">
+                  {related.map((article, index) => <ArticleCard article={article} index={index} key={article.id} />)}
+                </div>
+              </section>
+            )}
+          </>
+        ) : (
+          <div className="Blog-wrap Blog-detail-head" style={{ paddingBottom: 120 }}>
+            <h1>Story not found</h1>
+            <a className="Blog-back" href={basePath}>← Back to The Gazette</a>
+          </div>
+        )}
+        <Footer />
+      </main>
+    );
+  }
+
+  const categories = ["All", ...new Set(articles.map((article) => article.category))];
+  const search = query.trim().toLowerCase();
+  const matches = articles.filter(
+    (article) =>
+      (category === "All" || article.category === category) &&
+      `${article.title} ${article.excerpt}`.toLowerCase().includes(search)
+  );
+
+  const featured = articles.find((article) => article.title === settings.featureTitle);
+  const featureImage = (featured || articles[0])?.image;
+  const FeatureTag = featured ? "a" : "div";
+
+  return (
+    <main className={`Blog-page Blog-layout-${settings.layout}`} style={theme}>
+      <style>{Blog_STYLES}</style>
+
+      {settings.showHero && (
+        <section className="Blog-hero" aria-labelledby="Blog-title">
+          <img src={settings.heroImage} alt="" fetchPriority="high" />
+          <div className="Blog-wrap Blog-hero-inner">
+            <p className="Blog-kicker">{settings.eyebrow}</p>
+            <h1 id="Blog-title">{settings.title}</h1>
+            <div className="Blog-hero-bottom">
+              <p className="Blog-lead">{settings.subtitle}</p>
+              {settings.showArchive && (
+                <a className="Blog-button" href="#archive">Browse the archive <span aria-hidden="true">â†“</span></a>
+              )}
+            </div>
+          </div>
+        </section>
+      )}
+
+      {settings.showFeature && (
+        <section className="Blog-wrap Blog-feature" aria-labelledby="feature-title">
+          <p className="Blog-kicker">Featured story</p>
+          <FeatureTag className="Blog-feature-card" href={featured ? `${basePath}/${featured.slug}` : undefined}>
+            <span className="Blog-media">
+              <img src={featureImage} alt={settings.featureTitle} />
+            </span>
+            <div className="Blog-feature-copy">
+              {featured && <time dateTime={featured.date}>{featured.date}</time>}
+              <h2 id="feature-title">{settings.featureTitle}</h2>
+              <p>{settings.featureText}</p>
+              {featured && <span className="Blog-more">Read the feature <span aria-hidden="true">â†’</span></span>}
+            </div>
+          </FeatureTag>
+        </section>
+      )}
+
+      {settings.showArchive && (
+        <section className="Blog-wrap Blog-archive" id="archive" aria-labelledby="archive-title">
+          <div className="Blog-archive-head">
+            <div>
+              <p className="Blog-kicker">All stories</p>
+              <h2 id="archive-title">The archive</h2>
+            </div>
+            <input
+              className="Blog-search"
+              type="search"
+              placeholder="Search stories"
+              aria-label="Search stories"
+              value={query}
+              onChange={(event) => {
+                setQuery(event.target.value);
+                setLimit(PAGE_SIZE);
+              }}
+            />
+          </div>
+
+          <div className="Blog-filter" aria-label="Filter articles by topic">
+            {categories.map((item) => (
+              <button
+                type="button"
+                key={item}
+                className={category === item ? "is-active" : ""}
+                aria-pressed={category === item}
+                onClick={() => {
+                  setCategory(item);
+                  setLimit(PAGE_SIZE);
+                }}
+              >
+                {item}
+              </button>
+            ))}
+          </div>
+
+          {matches.length > 0 ? (
+            <div className="Blog-list">
+              {matches.slice(0, limit).map((article, index) => (
+                <ArticleCard article={article} index={index} key={article.id} />
+              ))}
+            </div>
+          ) : (
+            <p className="Blog-empty">No stories match your search.</p>
+          )}
+
+          {matches.length > limit && (
+            <button type="button" className="Blog-outline" onClick={() => setLimit(limit + PAGE_SIZE)}>
+              Load more stories
+            </button>
+          )}
+        </section>
+      )}
+
+      <Footer />
+    </main>
+  );
+}

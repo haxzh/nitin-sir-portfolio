@@ -46,21 +46,31 @@ const menus = [
   },
 ];
 
-function SearchIcon() {
-  return (
-    <svg viewBox="0 0 24 24" aria-hidden="true">
-      <circle cx="10.7" cy="10.7" r="6.2" />
-      <path d="m15.2 15.2 5 5" />
-    </svg>
-  );
-}
-
-export default function Navbar() {
+export default function Navbar({ isLagecyPage = false, isBlogPage = false, isRecognitionPage = false }) {
   const [activeMenu, setActiveMenu] = useState(null);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const isHomePage = window.location.pathname === "/";
-  const resolveHref = (href) => href.startsWith("#") && !isHomePage ? `/${href}` : href;
+  const resolveHref = (href) => {
+    if (!href.startsWith("#")) return href;
+    if (isBlogPage) {
+      if (href === "#home") return "/";
+      if (href === "#news") return "/blog";
+      if (href === "#impact") return "/lagecy#foundation";
+    }
+    if (isRecognitionPage) {
+      if (href === "#home") return "/";
+      if (href === "#news") return "/blog";
+      if (href === "#impact") return "/lagecy#foundation";
+    }
+    if (isLagecyPage) {
+      if (href === "#impact") return "#foundation";
+      if (href === "#news") return "/#news";
+      if (href === "#home") return "/#home";
+      return href;
+    }
+    return !isHomePage ? `/${href}` : href;
+  };
 
   useEffect(() => {
     const update = () => setScrolled(window.scrollY > 20);
@@ -102,15 +112,11 @@ export default function Navbar() {
             </div>
           ))}
           <a className="nav-item nav-link" href={resolveHref("#news")}>Latest News</a>
-          <a className="nav-item nav-link" href={resolveHref("#recognition")}>Recognition</a>
-          <a className="nav-item nav-link" href={resolveHref("#contact")}>Contact</a>
+          <a className="nav-item nav-link" href="/recognition">Recognition</a>
+          {/* <a className="nav-item nav-link" href={resolveHref("#contact")}>Contact</a> */}
         </nav>
 
         <div className="nav-actions">
-          <button className="search-button" type="button" aria-label="Search">
-            <SearchIcon />
-            <span>Search</span>
-          </button>
           <button
             className={`menu-button${mobileOpen ? " is-open" : ""}`}
             type="button"
@@ -152,8 +158,8 @@ export default function Navbar() {
           </a>
         ))}
         <a href={resolveHref("#news")} onClick={() => setMobileOpen(false)}>Latest News<span aria-hidden="true">›</span></a>
-        <a href={resolveHref("#recognition")} onClick={() => setMobileOpen(false)}>Recognition<span aria-hidden="true">›</span></a>
-        <a href={resolveHref("#contact")} onClick={() => setMobileOpen(false)}>Contact<span aria-hidden="true">›</span></a>
+        <a href="/recognition" onClick={() => setMobileOpen(false)}>Recognition<span aria-hidden="true">›</span></a>
+        {/* <a href={resolveHref("#contact")} onClick={() => setMobileOpen(false)}>Contact<span aria-hidden="true">›</span></a> */}
       </nav>
     </header>
   );
