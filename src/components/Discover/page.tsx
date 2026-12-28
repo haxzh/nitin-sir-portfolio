@@ -1,5 +1,6 @@
 import "./discover.css";
 import founderPortrait from "../Image/Confident Indian Professional at Desk.png";
+import fatherPortrait from "../Image/fatherimage.jpg";
 
 const discoverImages = {
   hero: "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=2400&q=90",
@@ -7,6 +8,7 @@ const discoverImages = {
   assets: "https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=1200&q=85",
   foundation: "https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?auto=format&fit=crop&w=1200&q=85",
   portrait: founderPortrait,
+  father: fatherPortrait,
 };
 
 // Replace with the real contact address before publishing
@@ -27,8 +29,6 @@ const stats = [
   ["₹400 Cr", "Reported valuation at PPU Group acquisition"],
   ["AED 500", "Entry point for fractional real estate"],
 ];
-
-const marquee = ["Real Estate", "Brokerage", "Education", "Fashion Manufacturing", "Hospitality", "Digital Assets"];
 
 const values = [
   ["Enterprise", "A Marwari business family background that shaped an early understanding of entrepreneurship."],
@@ -128,61 +128,57 @@ function Heading({ label, title, text }: { label: string; title: string; text?: 
 export default function Page() {
   return (
     <main className="discover-page overflow-x-clip bg-[#05070f] font-[family-name:var(--sans)] text-[#ece8df] antialiased">
-      {/* Header */}
-      <header className="fixed inset-x-0 top-0 z-50 border-b border-white/10 bg-[#05070f]/80 backdrop-blur-xl">
-        <div className="mx-auto flex h-20 max-w-7xl items-center justify-between px-6">
-          <a href="#top" className="text-2xl font-black italic text-white">
-            ONEX <span className="gold text-xs font-semibold not-italic tracking-[0.5em]">EMPIRE</span>
+      <header className="legacy-header">
+        <div className="legacy-header-inner">
+          <a href="#top" className="legacy-brand" aria-label="ONEX Empire home">
+            <span className="legacy-brand-mark">O</span>
+            <span>ONEX <small>EMPIRE</small></span>
           </a>
-          <nav className="hidden items-center gap-8 text-sm lg:flex">
-            {nav.map(([name, href]) => (
-              <a key={href} href={href} className="opacity-70 transition hover:text-[#e3c372] hover:opacity-100">{name}</a>
-            ))}
-            <a href="#contact" className="rounded-full border border-[#c9a24a] px-6 py-2 text-[#e3c372] transition hover:bg-[#c9a24a] hover:text-black">Connect</a>
-          </nav>
-          <details className="relative lg:hidden">
-            <summary className="cursor-pointer list-none rounded-full border border-white/20 px-4 py-2 text-sm">Menu</summary>
-            <div className="absolute right-0 mt-3 flex w-52 flex-col gap-4 rounded-2xl border border-white/10 bg-[#0b0f1f] p-6 text-sm">
+          <details className="legacy-menu">
+            <summary aria-label="Open page navigation">
+              <span />
+              <span />
+              <span />
+            </summary>
+            <nav aria-label="Discover page navigation">
               {nav.map(([name, href]) => (
-                <a key={href} href={href}>{name}</a>
+                <a key={href} href={href}>{name}<span aria-hidden="true">↗</span></a>
               ))}
-              <a href="#contact" className="text-[#e3c372]">Connect</a>
-            </div>
+            </nav>
           </details>
         </div>
       </header>
 
-      {/* Hero */}
-      <section id="top" className="relative flex min-h-screen items-end overflow-hidden">
-        <img src={discoverImages.hero} alt="Dr. Nittin K.A." className="absolute inset-0 h-full w-full object-cover object-[70%_top]" />
-        <div className="absolute inset-0 bg-gradient-to-r from-[#05070f] via-[#05070f]/70 to-transparent" />
-        <div className="absolute inset-0 bg-gradient-to-t from-[#05070f] via-transparent to-transparent" />
-        <div className="relative mx-auto w-full max-w-7xl px-6 pb-24 pt-32">
-          <p className="mb-6 text-xs font-semibold uppercase tracking-[0.45em] text-[#e3c372]">Co-Founder &amp; CEO · ONEX Empire</p>
-          <h1 className="font-[family-name:var(--serif)] text-7xl font-bold leading-[0.9] sm:text-8xl lg:text-[10rem]">
-            Dr. Nittin
-            <span className="gold block">K.A.</span>
-          </h1>
-          <p className="mt-8 max-w-xl text-lg leading-relaxed text-white/75">
-            Combining traditional business values with innovation, technology and an international outlook.
+      <section id="top" className="legacy-hero">
+        <img className="legacy-hero-background" src={discoverImages.hero} alt="" />
+        <div className="legacy-hero-shade" />
+        <img
+          className="legacy-hero-father"
+          src={discoverImages.father}
+          alt="Portrait of Dr. Nittin K.A.'s father"
+        />
+        <div className="legacy-hero-content">
+          <p className="legacy-eyebrow">A family story · ONEX Empire</p>
+          <h1>Growing<br /><em>Legacies</em></h1>
+          <p className="legacy-hero-copy">
+            The entrepreneurial journey of Dr. Nittin K.A. began with his father’s vision—a foundation that continues to shape the future.
           </p>
-          <div className="mt-10 flex flex-wrap gap-4">
-            <a href="#ventures" className="rounded-full bg-gradient-to-r from-[#f1dc9d] to-[#b38d37] px-8 py-4 font-semibold text-black transition hover:brightness-110">Explore the Ventures</a>
-            <a href="#journey" className="rounded-full border border-white/30 px-8 py-4 transition hover:border-[#c9a24a]">Discover the Journey</a>
-          </div>
+          <a className="legacy-down-link" href="#about" aria-label="Scroll to discover the story">
+            <span>Discover the story</span>
+            <span className="legacy-down-icon" aria-hidden="true">↓</span>
+          </a>
         </div>
+        <span className="legacy-hero-index" aria-hidden="true">01 / THE BEGINNING</span>
       </section>
 
-      {/* Marquee */}
-      <div className="overflow-hidden border-y border-[#c9a24a]/30 py-6" aria-hidden="true">
-        <div className="marquee flex w-max">
-          {[...marquee, ...marquee, ...marquee, ...marquee].map((item, i) => (
-            <span key={i} className="whitespace-nowrap px-8 font-[family-name:var(--serif)] text-3xl italic text-white/60">
-              {item} <span className="ml-14 text-[#c9a24a]">✦</span>
-            </span>
-          ))}
-        </div>
-      </div>
+      <section className="legacy-intro" id="about">
+        <p className="legacy-eyebrow">Honouring the past. Building what comes next.</p>
+        <h2>A legacy shaped by<br /><em>generations of enterprise.</em></h2>
+        <p>
+          A family business legacy, an early understanding of entrepreneurship and a vision to build across borders. Discover the milestones that shaped Dr. Nittin K.A.’s journey.
+        </p>
+        <a href="#journey" className="legacy-intro-link">Explore the timeline <span aria-hidden="true">↓</span></a>
+      </section>
 
       {/* Stats */}
       <section className="mx-auto grid max-w-7xl gap-px px-6 py-24 sm:grid-cols-2 lg:grid-cols-4">
@@ -194,8 +190,46 @@ export default function Page() {
         ))}
       </section>
 
-      {/* About */}
-      <section id="about" className="mx-auto grid max-w-7xl scroll-mt-24 items-start gap-16 px-6 py-28 lg:grid-cols-2">
+      {/* Journey */}
+      <section id="journey" className="scroll-mt-20 bg-[#f4efe4] py-32 text-[#141826]">
+        <div className="mx-auto max-w-6xl px-6">
+          <Heading label="The Journey" title="From Rajasthan to a global enterprise" />
+          <nav className="legacy-year-nav" aria-label="Jump to a year in the journey">
+            {journey.map(([year]) => (
+              <a key={year} href={`#year-${year}`}>{year}</a>
+            ))}
+          </nav>
+          <ol className="relative border-l border-[#c9a24a]/50">
+            {journey.map(([year, title, text]) => (
+              <li id={`year-${year}`} key={year} className="reveal relative grid gap-4 pb-20 pl-10 last:pb-0 md:grid-cols-[240px_1fr]">
+                <span className="absolute -left-[7px] top-5 h-3.5 w-3.5 rounded-full bg-[#c9a24a] ring-8 ring-[#f4efe4]" />
+                <p className="font-[family-name:var(--serif)] text-6xl font-bold text-[#8a6a22]">{year}</p>
+                <div>
+                  <h3 className="font-[family-name:var(--serif)] text-3xl font-semibold">{title}</h3>
+                  <p className="mt-4 text-lg leading-relaxed text-[#141826]/70">{text}</p>
+                </div>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </section>
+
+      <section className="legacy-founder">
+        <div className="legacy-founder-image-wrap">
+          <img src={discoverImages.father} alt="Portrait of Dr. Nittin K.A.'s father" loading="lazy" />
+          <span>THE FOUNDATION</span>
+        </div>
+        <div className="legacy-founder-copy">
+          <p className="legacy-eyebrow">The story begins with family</p>
+          <h2>A vision that became<br /><em>a lasting foundation.</em></h2>
+          <p>
+            The entrepreneurial journey began with the vision and initiative of Dr. Nittin K.A.’s father, who laid the foundation of the family’s business legacy. A joint venture with RAS Canada established early foundations that later contributed to ONEX Empire and ONEX Development across Canada and India.
+          </p>
+          <span className="legacy-founder-caption">A father’s vision. A family’s continuing journey.</span>
+        </div>
+      </section>
+
+      <section id="profile" className="mx-auto grid max-w-7xl scroll-mt-24 items-start gap-16 px-6 py-28 lg:grid-cols-2">
         <div className="reveal relative">
           <div className="absolute -bottom-5 -right-5 h-full w-full rounded-[2rem] border border-[#c9a24a]/50" />
           <img src={discoverImages.portrait} alt="Portrait of Dr. Nittin K.A." className="relative aspect-[4/5] w-full rounded-[2rem] object-cover object-top" />
@@ -214,25 +248,6 @@ export default function Page() {
               </div>
             ))}
           </div>
-        </div>
-      </section>
-
-      {/* Journey */}
-      <section id="journey" className="scroll-mt-20 bg-[#f4efe4] py-32 text-[#141826]">
-        <div className="mx-auto max-w-6xl px-6">
-          <Heading label="The Journey" title="From Rajasthan to a global enterprise" />
-          <ol className="relative border-l border-[#c9a24a]/50">
-            {journey.map(([year, title, text]) => (
-              <li key={year} className="reveal relative grid gap-4 pb-20 pl-10 last:pb-0 md:grid-cols-[240px_1fr]">
-                <span className="absolute -left-[7px] top-5 h-3.5 w-3.5 rounded-full bg-[#c9a24a] ring-8 ring-[#f4efe4]" />
-                <p className="font-[family-name:var(--serif)] text-6xl font-bold text-[#8a6a22]">{year}</p>
-                <div>
-                  <h3 className="font-[family-name:var(--serif)] text-3xl font-semibold">{title}</h3>
-                  <p className="mt-4 text-lg leading-relaxed text-[#141826]/70">{text}</p>
-                </div>
-              </li>
-            ))}
-          </ol>
         </div>
       </section>
 
