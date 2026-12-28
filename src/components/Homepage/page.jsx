@@ -16,17 +16,18 @@ const pillars = [
     icon: <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="1" /><path d="M9 7h1m4 0h1m-6 4h1m4 0h1m-6 4h1m4 0h1m-3 6v-3" /></svg>,
   },
 ];
-import banner1 from "../Image/banner1.png";
+// import banner1 from "../Image/banner1.png";
 
 const slides = [
-  {
-    eyebrow: "ONEX GROUP · GLOBAL ENTERPRISE",
-    title: "Purpose Led.",
-    titleAccent: "Performance Driven.",
-    description: "A global business ecosystem focused on excellence, innovation and creating lasting value.",
-    image: banner1,
-    alt: "Modern city towers rising against the sky",
-  },
+  // {
+  //   eyebrow: "ONEX GROUP · GLOBAL ENTERPRISE",
+  //   title: "Purpose Led.",
+  //   titleAccent: "Performance Driven.",
+  //   description: "A global business ecosystem focused on excellence, innovation and creating lasting value.",
+  //   // image:"https://images.unsplash.com/photo-1505236858219-8359eb29e329?auto=format&fit=crop&w=1100&q=85",
+  //   image: "https://images.unsplash.com/photo-1505373877841-8d25f7d46678?auto=format&fit=crop&w=1100&q=85",
+  //   alt: "Modern city towers rising against the sky",
+  // },
 
   {
     eyebrow: "DESIGNING WHAT COMES NEXT",
@@ -45,16 +46,21 @@ const slides = [
     alt: "Warm contemporary interior with a view outdoors",
   },
 ];
+import award3 from "../Image/award3.png";
 import award1 from "../Image/award1.png";
 import award2 from "../Image/award2.jpeg";
-import award3 from "../Image/award3.png";
+// import award3 from "../Image/award3.png";
 import award4 from "../Image/award4.png";
+import banner1 from "../Image/banner1.png"
 
 const awardImages = [
-  award1,
-  award2,
   award3,
+  award1,
   award4,
+  award2,
+  banner1
+
+  
   // "https://images.unsplash.com/photo-1505373877841-8d25f7d46678?auto=format&fit=crop&w=1100&q=85",
   // "https://images.unsplash.com/photo-1492684223066-81342ee5ff30?auto=format&fit=crop&w=1100&q=85",
   // "https://images.unsplash.com/photo-1511795409834-ef04bbd61622?auto=format&fit=crop&w=1100&q=85",
