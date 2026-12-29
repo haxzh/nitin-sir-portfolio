@@ -30,6 +30,25 @@ export const demoSettings = {
 let pool;
 let initialization;
 
+async function ensureDatabaseExists(config, database) {
+  try {
+    const connection = await mysql.createConnection({ ...config, database });
+    await connection.end();
+    return;
+  } catch (error) {
+    if (error.code !== "ER_BAD_DB_ERROR") throw error;
+  }
+
+  const bootstrap = await mysql.createConnection(config);
+  try {
+    await bootstrap.query(
+      `CREATE DATABASE IF NOT EXISTS \`${database}\` CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci`,
+    );
+  } finally {
+    await bootstrap.end();
+  }
+}
+
 async function initializeDatabase() {
   const database = process.env.DB_NAME || "nitin_sir_portfolio";
   if (!/^[A-Za-z0-9_]+$/.test(database)) {
@@ -42,11 +61,7 @@ async function initializeDatabase() {
     password: process.env.DB_PASSWORD || "",
     multipleStatements: false,
   };
-  const bootstrap = await mysql.createConnection(config);
-  await bootstrap.query(
-    `CREATE DATABASE IF NOT EXISTS \`${database}\` CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci`,
-  );
-  await bootstrap.end();
+  await ensureDatabaseExists(config, database);
 
   pool = mysql.createPool({ ...config, database, waitForConnections: true, connectionLimit: 10 });
   await pool.execute(`
