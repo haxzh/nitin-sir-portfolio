@@ -1,3 +1,5 @@
+"use client";
+
 // import "./discover.css";
 // import founderPortrait from "../Image/Confident Indian Professional at Desk.png";
 // import fatherPortrait from "../Image/fatherimage.jpg";
@@ -971,7 +973,6 @@
 
 
 import { useEffect, useState, type CSSProperties, type ReactNode, type SyntheticEvent } from "react";
-import sirHero from "../Image/nittin-hero.jpg";
 import sirPortrait from "../Image/nittin-portrait.jpg";
 import assetsCard from "../Image/onex-assets-card.jpg";
 import partnersImage from "../Image/onex-partners.jpg";
@@ -1049,7 +1050,7 @@ const ventures = [
   {
     name: "ONEX Partners",
     tag: "Real Estate Affiliate Network",
-    image: partnersImage,
+    image: partnersImage.src,
     fit: "whole",
     text: "A technology-driven affiliate network that enables agents, brokers and independent referrers worldwide to earn by directing international buyers toward high-ticket Dubai property developments.",
     points: ["Extension of the ONEX Properties global brokerage", "No need to relocate or hold local licensing", "ONEX Partnerships Portal manages the referral ecosystem", "13,000+ active broker network partners"],
@@ -1057,7 +1058,7 @@ const ventures = [
   {
     name: "ONEX Assets",
     tag: "Digital Asset Platform",
-    image: assetsCard,
+    image: assetsCard.src,
     fit: "whole card-white",
     text: "A VARA-licensed digital asset platform headquartered in Dubai, with a presence extending to India and Canada.",
     points: ["Asset trading and tokenized gold", "Fractional real estate ownership", "Blockchain technology, including the XDC Network", "Premium real estate investment from as little as AED 500"],
@@ -1393,7 +1394,7 @@ export default function Page() {
             </div>
           </div>
           {/* <div className="hero-person">
-            <img src={sirHero} alt="Dr. Nittin K.A. standing beside a car in Dubai" />
+            <img src={sirHero.src} alt="Dr. Nittin K.A. standing beside a car in Dubai" />
           </div> */}
         </div>
       </section>
@@ -1453,7 +1454,7 @@ export default function Page() {
       <section className="light section">
         <div className="wrap split">
           <div className="framed reveal">
-            <Media src={fatherPortrait} alt="Portrait of Dr. Nittin K.A.'s father" className="mono" />
+            <Media src={fatherPortrait.src} alt="Portrait of Dr. Nittin K.A.'s father" className="mono" />
           </div>
           <div className="reveal">
             <p className="kicker">The story begins with family</p>
@@ -1474,7 +1475,7 @@ export default function Page() {
               <p className="body">His entrepreneurial journey spans multiple industries, including real estate development and brokerage, education, fashion manufacturing, hospitality and emerging digital asset solutions.</p>
             </div>
             <div className="framed reveal">
-              <Media src={sirPortrait} alt="Portrait of Dr. Nittin K.A." className="whole" />
+              <Media src={sirPortrait.src} alt="Portrait of Dr. Nittin K.A." className="whole" />
             </div>
           </div>
           <ul className="values">
@@ -1570,7 +1571,7 @@ export default function Page() {
             </ul>
           </div>
           <div className="framed reveal">
-            <Media src={foundationPoster} alt="ONEX Foundation: 6 causes, 10,000+ lives changed" className="whole" />
+            <Media src={foundationPoster.src} alt="ONEX Foundation: 6 causes, 10,000+ lives changed" className="whole" />
           </div>
         </div>
       </section>

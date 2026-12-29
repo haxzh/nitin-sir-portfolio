@@ -1,5 +1,6 @@
+"use client";
+
 import { useEffect, useState } from "react";
-import "./admin.css";
 
 const DEFAULT_SETTINGS = {
   eyebrow: "Global Insights",
@@ -17,6 +18,8 @@ const DEFAULT_SETTINGS = {
   layout: "grid",
 };
 
+const POST_SECTIONS = ["Blog", "Article", "News", "Gallery", "Reward"];
+
 const DEFAULT_ARTICLES = [
   { id: "1", slug: "the-dna-of-a-global-empire", title: "The DNA of a Global Empire", category: "Insights", date: "May 10, 2026", excerpt: "Leadership, enterprise and the long view behind a global business ecosystem.", image: "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1200&q=85" },
   { id: "2", slug: "real-estate-tokenization-the-2026-shift", title: "Real Estate Tokenization: The 2026 Shift", category: "Business", date: "May 12, 2026", excerpt: "How real assets are becoming more accessible to global investors.", image: "https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=1200&q=85" },
@@ -30,8 +33,11 @@ const EMPTY_POST = {
   title: "",
   slug: "",
   category: "Insights",
+  section: "Blog",
+  sections: ["Blog"],
   date: "",
   excerpt: "",
+  recognitionText: "",
   image: "",
   content: "",
   author: "ONEXNEWS Desk",
@@ -39,6 +45,12 @@ const EMPTY_POST = {
   featured: false,
   status: "Draft",
 };
+
+function getPostSections(post) {
+  return Array.isArray(post.sections)
+    ? post.sections
+    : [post.section || "Blog"];
+}
 
 function createSlug(title) {
   return title
@@ -50,10 +62,8 @@ function createSlug(title) {
 }
 
 export default function AdminPage() {
-  const [authenticated, setAuthenticated] = useState(
-    Boolean(sessionStorage.getItem("onex-admin-token")),
-  );
-  const [adminToken, setAdminToken] = useState(sessionStorage.getItem("onex-admin-token") || "");
+  const [authenticated, setAuthenticated] = useState(false);
+  const [adminToken, setAdminToken] = useState("");
   const [password, setPassword] = useState("");
   const [loginError, setLoginError] = useState("");
   const [activeTab, setActiveTab] = useState("posts");
@@ -62,6 +72,14 @@ export default function AdminPage() {
   const [draft, setDraft] = useState(EMPTY_POST);
   const [editingId, setEditingId] = useState(null);
   const [saved, setSaved] = useState(false);
+  const [postListSection, setPostListSection] = useState("All");
+  const [editorError, setEditorError] = useState("");
+
+  useEffect(() => {
+    const token = sessionStorage.getItem("onex-admin-token") || "";
+    setAdminToken(token);
+    setAuthenticated(Boolean(token));
+  }, []);
 
   useEffect(() => {
     if (!authenticated) return;
@@ -115,7 +133,7 @@ export default function AdminPage() {
           />
           {loginError && <p className="admin-login-error" role="alert">{loginError}</p>}
           <button type="submit">Open admin panel</button>
-          <a href="/blog">Return to Latest News</a>
+          <a href="/latest-news">Return to Latest News</a>
         </form>
       </main>
     );
@@ -137,36 +155,65 @@ export default function AdminPage() {
 
   const submitPost = async (event) => {
     event.preventDefault();
-    if (!draft.title.trim()) return;
+    const action = event.nativeEvent.submitter?.value;
+    const status = action === "draft" ? "Draft" : action === "publish" ? "Published" : draft.status;
+    const sections = getPostSections(draft);
+    if (!draft.title.trim()) {
+      setEditorError("Add a headline before saving this content.");
+      return;
+    }
+    if (!sections.length) {
+      setEditorError("Select at least one content section.");
+      return;
+    }
+    if (sections.includes("Reward") && status === "Published" && !draft.image) {
+      setEditorError("Add a reward image before saving this item.");
+      return;
+    }
 
     const normalizedDraft = {
       ...draft,
+      section: sections[0],
+      sections,
+      status,
       slug: createSlug(draft.slug || draft.title),
     };
 
-    if (editingId) {
-      const response = await fetch(`/api/admin/posts/${editingId}`, {
-        method: "PUT",
-        headers: { "Content-Type": "application/json", "x-admin-token": adminToken },
-        body: JSON.stringify(normalizedDraft),
-      });
-      if (response.ok) {
+    try {
+      if (editingId) {
+        const response = await fetch(`/api/admin/posts/${editingId}`, {
+          method: "PUT",
+          headers: { "Content-Type": "application/json", "x-admin-token": adminToken },
+          body: JSON.stringify(normalizedDraft),
+        });
+        if (!response.ok) {
+          const result = await response.json();
+          setEditorError(result.error || "Could not update this post.");
+          return;
+        }
         const updated = await response.json();
         savePosts(posts.map((post) => post.id === editingId ? updated : post));
       }
-    } else if (posts.length < 6) {
-      const response = await fetch("/api/admin/posts", {
-        method: "POST",
-        headers: { "Content-Type": "application/json", "x-admin-token": adminToken },
-        body: JSON.stringify(normalizedDraft),
-      });
-      if (response.ok) {
+      else {
+        const response = await fetch("/api/admin/posts", {
+          method: "POST",
+          headers: { "Content-Type": "application/json", "x-admin-token": adminToken },
+          body: JSON.stringify(normalizedDraft),
+        });
+        if (!response.ok) {
+          const result = await response.json();
+          setEditorError(result.error || "Could not create this post.");
+          return;
+        }
         const created = await response.json();
         savePosts([...posts, created]);
       }
+      setEditorError("");
+      setDraft({ ...EMPTY_POST });
+      setEditingId(null);
+    } catch {
+      setEditorError("Could not connect to the content API.");
     }
-    setDraft(EMPTY_POST);
-    setEditingId(null);
   };
 
   const editPost = (post) => {
@@ -175,8 +222,11 @@ export default function AdminPage() {
       title: post.title,
       slug: post.slug || createSlug(post.title),
       category: post.category,
+      section: post.section || "Blog",
+      sections: getPostSections(post),
       date: post.date,
       excerpt: post.excerpt,
+      recognitionText: post.recognitionText || "",
       image: post.image,
       content: post.content || "",
       author: post.author || "ONEXNEWS Desk",
@@ -241,14 +291,14 @@ export default function AdminPage() {
           <button type="button" className={activeTab === "sections" ? "is-active" : ""} onClick={() => setActiveTab("sections")}>Page sections</button>
           <button type="button" className={activeTab === "appearance" ? "is-active" : ""} onClick={() => setActiveTab("appearance")}>Appearance</button>
         </nav>
-        <a className="admin-view-site" href="/blog" target="_blank" rel="noreferrer">View Latest News</a>
+        <a className="admin-view-site" href="/latest-news" target="_blank" rel="noreferrer">View Latest News</a>
       </aside>
 
       <section className="admin-content">
         <header className="admin-header">
           <div>
             <p>Website content</p>
-            <h1>Latest News administration</h1>
+            <h1>Content administration</h1>
           </div>
           <div className="admin-actions">
             <button type="button" className="admin-secondary" onClick={resetDemo}>Reset demo</button>
@@ -263,13 +313,14 @@ export default function AdminPage() {
               <div className="admin-editor-heading">
                 <div>
                   <p>Editorial workspace</p>
-                  <h2>{editingId ? "Edit story" : "Write a new story"}</h2>
+                  <h2>{editingId ? "Edit content" : "Create content"}</h2>
                 </div>
                 <div className="admin-editor-actions">
-                  <button type="button" className="admin-secondary" onClick={() => setDraft({ ...draft, status: "Draft" })}>Save draft</button>
-                  <button type="submit" className="admin-primary" disabled={!draft.title.trim() || (!editingId && posts.length >= 6)}>Publish story</button>
+                  <button type="submit" name="postAction" value="draft" className="admin-secondary" disabled={!draft.title.trim()}>Save draft</button>
+                  <button type="submit" name="postAction" value="publish" className="admin-primary" disabled={!draft.title.trim() || (draft.section === "Reward" && !draft.image)}>Publish</button>
                 </div>
               </div>
+              {editorError && <p className="admin-form-error" role="alert">{editorError}</p>}
 
               <section className="admin-story-section">
                 <h3>Story content</h3>
@@ -317,6 +368,51 @@ export default function AdminPage() {
             <aside className="admin-editor-sidebar">
               <section>
                 <h3>Publishing</h3>
+                <fieldset className="admin-section-picker">
+                  <legend>Content sections</legend>
+                  <label>
+                    <input
+                      type="checkbox"
+                      checked={POST_SECTIONS.every((section) => draft.sections.includes(section))}
+                      onChange={(event) => {
+                        const sections = event.target.checked ? [...POST_SECTIONS] : [];
+                        setDraft({ ...draft, sections, section: sections[0] || "" });
+                        setEditorError("");
+                      }}
+                    />
+                    <span>Select all</span>
+                  </label>
+                  {POST_SECTIONS.map((section) => (
+                    <label key={section}>
+                      <input
+                        type="checkbox"
+                        checked={draft.sections.includes(section)}
+                        onChange={(event) => {
+                          const sections = event.target.checked
+                            ? [...draft.sections, section]
+                            : draft.sections.filter((selected) => selected !== section);
+                          setDraft({ ...draft, sections, section: sections[0] || "" });
+                          setEditorError("");
+                        }}
+                      />
+                      <span>{section}</span>
+                    </label>
+                  ))}
+                </fieldset>
+                {draft.sections.includes("Reward") && (
+                  <>
+                    <p className="admin-reward-help">Reward posts with an image appear in Recognition and Gallery.</p>
+                    <label>
+                      <span>Recognition text (shown below the image)</span>
+                      <textarea
+                        rows="3"
+                        value={draft.recognitionText}
+                        onChange={(event) => setDraft({ ...draft, recognitionText: event.target.value })}
+                        placeholder="Write the text to display over this image"
+                      />
+                    </label>
+                  </>
+                )}
                 <label><span>Category</span><input value={draft.category} onChange={(event) => setDraft({ ...draft, category: event.target.value })} /></label>
                 <label><span>Publish date</span><input value={draft.date} onChange={(event) => setDraft({ ...draft, date: event.target.value })} placeholder="June 12, 2026" /></label>
                 <label><span>Author</span><input value={draft.author} onChange={(event) => setDraft({ ...draft, author: event.target.value })} /></label>
@@ -335,11 +431,21 @@ export default function AdminPage() {
             </aside>
           </div>
           <div className="admin-post-list">
-            {posts.map((post) => (
+            <div className="admin-post-list-toolbar">
+              <h2>All content</h2>
+              <label>
+                <span>Show</span>
+                <select value={postListSection} onChange={(event) => setPostListSection(event.target.value)}>
+                  <option value="All">All sections</option>
+                  {POST_SECTIONS.map((section) => <option key={section}>{section}</option>)}
+                </select>
+              </label>
+            </div>
+            {posts.filter((post) => postListSection === "All" || getPostSections(post).includes(postListSection)).map((post) => (
               <article className="admin-post-row" key={post.id}>
                 <img src={post.image} alt="" />
                 <div>
-                  <p>{post.category}</p>
+                  <p>{getPostSections(post).join(", ")} · {post.category}</p>
                   <h3>{post.title}</h3>
                   <time>{post.date}</time>
                 </div>
@@ -347,6 +453,9 @@ export default function AdminPage() {
                 <button type="button" className="admin-delete" onClick={() => deletePost(post.id)}>Delete</button>
               </article>
             ))}
+            {posts.filter((post) => postListSection === "All" || getPostSections(post).includes(postListSection)).length === 0 && (
+              <p className="admin-empty-posts">No content in this section yet.</p>
+            )}
           </div>
           </>
         )}

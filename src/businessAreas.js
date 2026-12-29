@@ -12,48 +12,48 @@ const businessAreas = [
   {
     title: "Development",
     href: "https://www.onexdevelopment.com/",
-    image: development,
+    image: development.src,
   },
 
   {
     title: "Education",
     href: "http://campusseat.com/",
-    image: campusSeat,
+    image: campusSeat.src,
   },
   {
     title: "Hospitality",
     href: "https://www.sevenseashotel.ae/",
-    image: sevenSeasHotel,
+    image: sevenSeasHotel.src,
   },
   {
     title: "Financial",
     href: "https://onestockacademy.com/",
-    image: financial,
+    image: financial.src,
   },
   {
     title: "Property Management",
     href: "https://www.onexproperty.com/",
-    image: propertyManagement,
+    image: propertyManagement.src,
   },
   {
     title: "Asset",
     href: "https://onexassets.com/",
-    image: assestmanagement,
+    image: assestmanagement.src,
   },
   {
     title: "Events & Experiences",
     href: "https://onexeventz.com/",
-    image: event,
+    image: event.src,
   },
   {
     title: "Consulting",
     href: "https://www.onexholding.com/",
-    image: consulting,
+    image: consulting.src,
   },
   {
     title: "Empire",
     href: "https://www.onexempire.com/",
-    image: empire,
+    image: empire.src,
   },
 ];
 

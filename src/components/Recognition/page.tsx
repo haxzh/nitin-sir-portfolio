@@ -1,4 +1,6 @@
-import { useEffect, useState } from "react";
+"use client";
+
+import { useEffect, useState, type CSSProperties } from "react";
 
 const Blog_STYLES = `
 @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Manrope:wght@400;500;600;700;800&display=swap');
@@ -153,6 +155,64 @@ a:hover .Blog-media img { transform: scale(1.045); }
 .Blog-more span { transition: transform 300ms var(--ease); }
 a:hover .Blog-more span { transform: translateX(6px); }
 
+/* Content sections and gallery */
+.Blog-section-switch {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  margin-top: 32px;
+  padding: 14px 0;
+  border-block: 1px solid var(--line);
+  scrollbar-width: none;
+}
+.Blog-section-switch button {
+  flex: none;
+  min-height: 42px;
+  padding: 0 20px;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.Blog-section-switch button:hover { border-color: var(--gold); color: var(--ink); }
+.Blog-section-switch button.is-active { background: var(--ink); color: var(--paper); }
+.Blog-gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+  margin-top: 48px;
+}
+.Blog-gallery-card { display: block; aspect-ratio: 4 / 3; overflow: hidden; border-radius: 5px; background: var(--tint); }
+.Blog-gallery-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 650ms var(--ease);
+}
+.Blog-gallery-card:hover img { transform: scale(1.04); }
+
+/* Recognition reward gallery */
+.Recognition-gallery { padding-top: 64px; padding-bottom: 112px; }
+.Recognition-gallery-heading { max-width: 720px; margin-bottom: 40px; }
+.Blog-page .Recognition-gallery-heading h1 { margin-top: 16px; font-size: clamp(44px, 7vw, 82px); }
+.Recognition-gallery-heading > p:last-child { margin-top: 14px; color: var(--muted); font-size: 16px; line-height: 1.7; }
+.Recognition-gallery-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
+.Recognition-card {
+  min-width: 0;
+  overflow: hidden;
+  border-radius: 10px;
+  background: var(--paper);
+  color: var(--ink);
+  box-shadow: 0 16px 38px -28px rgba(20,16,8,0.42);
+}
+.Recognition-card img { width: 100%; aspect-ratio: 2.08 / 1; object-fit: cover; transition: transform 700ms var(--ease); }
+.Recognition-card:hover img { transform: scale(1.035); }
+.Recognition-card-copy { padding: 18px 22px 22px; }
+.Recognition-card-copy p { color: var(--ink); font-size: 15px; line-height: 1.6; white-space: pre-line; }
+
 /* Archive */
 .Blog-archive { padding-top: clamp(72px, 10vw, 144px); padding-bottom: 128px; scroll-margin-top: 82px; }
 .Blog-archive-head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 24px; }
@@ -168,41 +228,27 @@ a:hover .Blog-more span { transform: translateX(6px); }
   font-size: 14px;
 }
 .Blog-search:focus { border-color: var(--gold); }
-.Blog-filter {
-  display: flex;
-  gap: 8px;
-  overflow-x: auto;
-  margin-top: 32px;
-  padding: 16px 4px;
-  border-block: 1px solid var(--line);
-  scrollbar-width: none;
-}
-.Blog-filter button {
-  flex: none;
-  min-height: 40px;
-  padding: 0 20px;
-  border: 1px solid transparent;
-  border-radius: 999px;
-  background: transparent;
-  color: var(--muted);
-  font-size: 13px;
-  font-weight: 700;
-  cursor: pointer;
-  transition: background-color 220ms, color 220ms, border-color 220ms;
-}
-.Blog-filter button:hover { border-color: var(--gold); color: var(--ink); }
-.Blog-filter button.is-active { background: var(--ink); color: var(--paper); }
-
 .Blog-list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 64px 32px; margin-top: 48px; }
 .Blog-card { display: flex; flex-direction: column; min-width: 0; animation: Blog-rise 700ms var(--ease) both; }
-.Blog-card .Blog-media { aspect-ratio: 4 / 5; border-radius: 4px; }
+.Blog-card .Blog-media { aspect-ratio: 4 / 3; border-radius: 4px; }
+.Blog-card .Blog-media img { height: 100%; object-fit: cover; }
+.Blog-card:hover .Blog-media img { transform: none; }
 .Blog-card-copy { display: flex; flex: 1; flex-direction: column; padding-top: 22px; }
 .Blog-meta { display: flex; flex-wrap: wrap; gap: 8px 16px; color: var(--muted); font-size: 12px; }
 .Blog-meta strong { color: var(--gold-text); font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; }
 .Blog-page .Blog-card h3 { margin: 14px 0 12px; font-size: 32px; transition: color 250ms; }
 .Blog-card:hover h3 { color: var(--gold-text); }
 .Blog-card-copy > p { color: var(--muted); font-size: 14px; line-height: 1.7; }
-.Blog-card .Blog-more { margin-top: auto; padding-top: 20px; }
+.Blog-card .Blog-more {
+  align-self: flex-start;
+  margin-top: auto;
+  padding: 12px 18px;
+  border-radius: 3px;
+  background: var(--gold);
+  color: #fff;
+  transition: background-color 250ms;
+}
+.Blog-card:hover .Blog-more { background: var(--gold-text); }
 
 .Blog-layout-list .Blog-list { grid-template-columns: minmax(0, 1fr); gap: 0; margin-top: 16px; }
 .Blog-layout-list .Blog-card {
@@ -213,7 +259,6 @@ a:hover .Blog-more span { transform: translateX(6px); }
   padding: 32px 0;
   border-bottom: 1px solid var(--line);
 }
-.Blog-layout-list .Blog-card .Blog-media { aspect-ratio: 16 / 10; }
 .Blog-layout-list .Blog-card-copy { padding: 0; }
 
 .Blog-empty { padding: 80px 20px; text-align: center; color: var(--muted); }
@@ -271,12 +316,14 @@ a:hover .Blog-more span { transform: translateX(6px); }
   .Blog-feature-card { grid-template-columns: minmax(0, 1fr); }
   .Blog-feature-copy { margin: -48px 16px 0; }
   .Blog-list { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 48px 20px; }
+  .Blog-gallery-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (max-width: 640px) {
   .Blog-list { grid-template-columns: minmax(0, 1fr); }
-  .Blog-card .Blog-media { aspect-ratio: 4 / 3; }
+  .Blog-gallery-grid, .Recognition-gallery-grid { grid-template-columns: minmax(0, 1fr); }
   .Blog-layout-list .Blog-card { grid-template-columns: minmax(0, 1fr); gap: 20px; }
   .Blog-search { width: 100%; }
+  .Recognition-card img { aspect-ratio: 1.5 / 1; }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
@@ -286,13 +333,31 @@ a:hover .Blog-more span { transform: translateX(6px); }
 
 const PAGE_SIZE = 6;
 
-const DEMO_ARTICLES = [
-  { id: "1", slug: "the-dna-of-a-global-empire", title: "The DNA of a Global Empire", category: "Insights", date: "May 10, 2026", excerpt: "Leadership, enterprise and the long view behind a global business ecosystem.", image: "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1200&q=85" },
-  { id: "2", slug: "real-estate-tokenization-the-2026-shift", title: "Real Estate Tokenization: The 2026 Shift", category: "Business", date: "May 12, 2026", excerpt: "How real assets are becoming more accessible to global investors.", image: "https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=1200&q=85" },
-  { id: "3", slug: "education-equity-the-academys-mission", title: "Education Equity: The Academy's Mission", category: "Academy", date: "May 15, 2026", excerpt: "Building learning opportunities that prepare the next generation.", image: "https://images.unsplash.com/photo-1523580494863-6f3031224c94?auto=format&fit=crop&w=1200&q=85" },
-  { id: "4", slug: "philanthropy-as-a-strategic-pillar", title: "Philanthropy as a Strategic Pillar", category: "Foundation", date: "May 18, 2026", excerpt: "A practical approach to creating measurable community impact.", image: "https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?auto=format&fit=crop&w=1200&q=85" },
-  { id: "5", slug: "strategic-consulting-in-emerging-hubs", title: "Strategic Consulting in Emerging Hubs", category: "Services", date: "May 20, 2026", excerpt: "The decisions and relationships that shape international expansion.", image: "https://images.unsplash.com/photo-1497366811353-6870744d04b2?auto=format&fit=crop&w=1200&q=85" },
-  { id: "6", slug: "the-art-of-visionary-patience", title: "The Art of Visionary Patience", category: "Leadership", date: "May 22, 2026", excerpt: "Why durable leadership values conviction, timing and perspective.", image: "https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1200&q=85" },
+type Article = {
+  id: string;
+  slug: string;
+  title: string;
+  category: string;
+  section?: string;
+  sections?: string[];
+  date: string;
+  excerpt: string;
+  recognitionText?: string;
+  image: string;
+  content?: string;
+  author?: string;
+  tags?: string;
+  featured?: boolean;
+  status?: string;
+};
+
+const DEMO_ARTICLES: Article[] = [
+  { id: "1", slug: "the-dna-of-a-global-empire", title: "The DNA of a Global Empire", category: "Insights", section: "Blog", date: "May 10, 2026", excerpt: "Leadership, enterprise and the long view behind a global business ecosystem.", image: "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1200&q=85" },
+  { id: "2", slug: "real-estate-tokenization-the-2026-shift", title: "Real Estate Tokenization: The 2026 Shift", category: "Business", section: "Blog", date: "May 12, 2026", excerpt: "How real assets are becoming more accessible to global investors.", image: "https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=1200&q=85" },
+  { id: "3", slug: "education-equity-the-academys-mission", title: "Education Equity: The Academy's Mission", category: "Academy", section: "Blog", date: "May 15, 2026", excerpt: "Building learning opportunities that prepare the next generation.", image: "https://images.unsplash.com/photo-1523580494863-6f3031224c94?auto=format&fit=crop&w=1200&q=85" },
+  { id: "4", slug: "philanthropy-as-a-strategic-pillar", title: "Philanthropy as a Strategic Pillar", category: "Foundation", section: "Blog", date: "May 18, 2026", excerpt: "A practical approach to creating measurable community impact.", image: "https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?auto=format&fit=crop&w=1200&q=85" },
+  { id: "5", slug: "strategic-consulting-in-emerging-hubs", title: "Strategic Consulting in Emerging Hubs", category: "Services", section: "Blog", date: "May 20, 2026", excerpt: "The decisions and relationships that shape international expansion.", image: "https://images.unsplash.com/photo-1497366811353-6870744d04b2?auto=format&fit=crop&w=1200&q=85" },
+  { id: "6", slug: "the-art-of-visionary-patience", title: "The Art of Visionary Patience", category: "Leadership", section: "Blog", date: "May 22, 2026", excerpt: "Why durable leadership values conviction, timing and perspective.", image: "https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1200&q=85" },
 ];
 
 const DEFAULT_SETTINGS = {
@@ -324,7 +389,15 @@ function normalizeArticles(posts) {
   return posts.map((article) => ({
     ...article,
     slug: article.slug || createSlug(article.title),
+    section: article.section || "Blog",
+    sections: Array.isArray(article.sections) && article.sections.length
+      ? article.sections
+      : [article.section || "Blog"],
   }));
+}
+
+function getArticleSections(article: Article) {
+  return article.sections?.length ? article.sections : [article.section || "Blog"];
 }
 
 function readingTime(html) {
@@ -333,9 +406,13 @@ function readingTime(html) {
   return `${Math.max(1, Math.ceil(words / 220))} min read`;
 }
 
-function ArticleCard({ article, index = 0 }) {
+function ArticleCard({ article, index = 0, basePath = "/latest-news" }) {
   return (
-    <a className="Blog-card" href={`${window.location.pathname.startsWith("/recognition") ? "/recognition" : "/blog"}/${article.slug}`} style={{ animationDelay: `${(index % 3) * 90}ms` }}>
+    <a
+      className="Blog-card"
+      href={`${basePath}/${article.slug}`}
+      style={{ animationDelay: `${(index % 3) * 90}ms` }}
+    >
       <span className="Blog-media">
         <img src={article.image} alt={article.title} loading={index < 3 ? "eager" : "lazy"} />
       </span>
@@ -346,7 +423,7 @@ function ArticleCard({ article, index = 0 }) {
         </div>
         <h3>{article.title}</h3>
         <p>{article.excerpt}</p>
-        <span className="Blog-more">Read story <span aria-hidden="true">â†’</span></span>
+        <span className="Blog-more">Read story <span aria-hidden="true">&rarr;</span></span>
       </div>
     </a>
   );
@@ -402,13 +479,12 @@ function Footer() {
   );
 }
 
-export default function RecognitionPage() {
-  const [category, setCategory] = useState("All");
+export default function RecognitionPage({ basePath = "/latest-news", detailSlug = null }) {
+  const [activeSection, setActiveSection] = useState("Blog");
   const [query, setQuery] = useState("");
   const [limit, setLimit] = useState(PAGE_SIZE);
   const [settings, setSettings] = useState(DEFAULT_SETTINGS);
-  const [articles, setArticles] = useState(DEMO_ARTICLES);
-  const basePath = window.location.pathname.startsWith("/recognition") ? "/recognition" : "/blog";
+  const [articles, setArticles] = useState<Article[]>(DEMO_ARTICLES);
 
   useEffect(() => {
     Promise.all([
@@ -423,23 +499,55 @@ export default function RecognitionPage() {
     });
   }, []);
 
-  const detailPath = window.location.pathname.match(/^\/(?:blog|recognition)\/([^/]+)\/?$/)?.[1];
-  const detailArticle = detailPath
-    ? articles.find((article) => article.slug === detailPath || article.id === detailPath)
+  const detailArticle = detailSlug
+    ? articles.find((article) => article.slug === detailSlug || article.id === detailSlug)
     : null;
 
-  useEffect(() => {
-    if (!detailArticle || detailArticle.slug === detailPath) return;
-    window.history.replaceState({}, "", `${basePath}/${detailArticle.slug}`);
-  }, [basePath, detailArticle, detailPath]);
+  const theme: CSSProperties & Record<"--paper" | "--ink" | "--gold", string> = {
+    "--paper": settings.paper,
+    "--ink": settings.ink,
+    "--gold": settings.gold,
+  };
 
-  const theme = { "--paper": settings.paper, "--ink": settings.ink, "--gold": settings.gold };
+  if (basePath === "/recognition") {
+    const rewards = articles.filter((article) => getArticleSections(article).includes("Reward") && article.image);
 
-  if (detailPath) {
+    return (
+      <main className="Blog-page" style={theme}>
+        <style>{Blog_STYLES}</style>
+        <section className="Blog-wrap Recognition-gallery">
+          <div className="Recognition-gallery-heading">
+            <p className="Blog-kicker">Recognition &amp; impact</p>
+            <h1>Rewards that reflect our journey</h1>
+            <p>Milestones and recognition made possible by the people and communities we work with.</p>
+          </div>
+          {rewards.length ? (
+            <div className="Recognition-gallery-grid">
+              {rewards.map((reward) => (
+                <article className="Recognition-card" key={reward.id}>
+                  <img src={reward.image} alt={reward.title} loading="lazy" />
+                  {reward.recognitionText && (
+                    <div className="Recognition-card-copy">
+                      <p>{reward.recognitionText}</p>
+                    </div>
+                  )}
+                </article>
+              ))}
+            </div>
+          ) : (
+            <p className="Blog-empty">Recognition images will appear here when Reward content is published in the admin panel.</p>
+          )}
+        </section>
+        <Footer />
+      </main>
+    );
+  }
+
+  if (detailSlug) {
     const related = detailArticle
       ? articles
           .filter((article) => article.id !== detailArticle.id)
-          .sort((a, b) => (b.category === detailArticle.category) - (a.category === detailArticle.category))
+          .sort((a, b) => Number(b.category === detailArticle.category) - Number(a.category === detailArticle.category))
           .slice(0, 3)
       : [];
 
@@ -483,7 +591,7 @@ export default function RecognitionPage() {
                 <p className="Blog-kicker">Continue reading</p>
                 <h2>More from The Gazette</h2>
                 <div className="Blog-list">
-                  {related.map((article, index) => <ArticleCard article={article} index={index} key={article.id} />)}
+                  {related.map((article, index) => <ArticleCard article={article} index={index} basePath={basePath} key={article.id} />)}
                 </div>
               </section>
             )}
@@ -499,16 +607,22 @@ export default function RecognitionPage() {
     );
   }
 
-  const categories = ["All", ...new Set(articles.map((article) => article.category))];
+  const blogArticles = articles.filter((article) => getArticleSections(article).includes("Blog"));
+  const sectionArticles = activeSection === "Gallery"
+    ? articles.filter((article) => {
+        const sections = getArticleSections(article);
+        return sections.includes("Gallery") || sections.includes("Reward");
+      })
+    : activeSection === "All"
+      ? articles
+      : articles.filter((article) => getArticleSections(article).includes(activeSection));
   const search = query.trim().toLowerCase();
-  const matches = articles.filter(
-    (article) =>
-      (category === "All" || article.category === category) &&
-      `${article.title} ${article.excerpt}`.toLowerCase().includes(search)
+  const matches = sectionArticles.filter((article) =>
+    `${article.title} ${article.excerpt}`.toLowerCase().includes(search)
   );
 
-  const featured = articles.find((article) => article.title === settings.featureTitle);
-  const featureImage = (featured || articles[0])?.image;
+  const featured = blogArticles.find((article) => article.title === settings.featureTitle);
+  const featureImage = (featured || blogArticles[0])?.image;
   const FeatureTag = featured ? "a" : "div";
 
   return (
@@ -531,7 +645,7 @@ export default function RecognitionPage() {
         </section>
       )}
 
-      {settings.showFeature && (
+      {activeSection === "Blog" && settings.showFeature && featureImage && (
         <section className="Blog-wrap Blog-feature" aria-labelledby="feature-title">
           <p className="Blog-kicker">Featured story</p>
           <FeatureTag className="Blog-feature-card" href={featured ? `${basePath}/${featured.slug}` : undefined}>
@@ -552,8 +666,10 @@ export default function RecognitionPage() {
         <section className="Blog-wrap Blog-archive" id="archive" aria-labelledby="archive-title">
           <div className="Blog-archive-head">
             <div>
-              <p className="Blog-kicker">All stories</p>
-              <h2 id="archive-title">The archive</h2>
+              <p className="Blog-kicker">Explore our content</p>
+              <h2 id="archive-title">
+                {activeSection === "All" ? "All content" : activeSection === "Blog" ? "The blog" : `${activeSection} archive`}
+              </h2>
             </div>
             <input
               className="Blog-search"
@@ -568,31 +684,51 @@ export default function RecognitionPage() {
             />
           </div>
 
-          <div className="Blog-filter" aria-label="Filter articles by topic">
-            {categories.map((item) => (
+          <div className="Blog-section-switch" role="tablist" aria-label="Content section">
+            {["All", "Blog", "Article", "News", "Gallery"].map((section) => (
               <button
                 type="button"
-                key={item}
-                className={category === item ? "is-active" : ""}
-                aria-pressed={category === item}
+                role="tab"
+                key={section}
+                aria-selected={activeSection === section}
+                className={activeSection === section ? "is-active" : ""}
                 onClick={() => {
-                  setCategory(item);
+                  setActiveSection(section);
                   setLimit(PAGE_SIZE);
                 }}
               >
-                {item}
+                {section}
               </button>
             ))}
           </div>
 
           {matches.length > 0 ? (
-            <div className="Blog-list">
-              {matches.slice(0, limit).map((article, index) => (
-                <ArticleCard article={article} index={index} key={article.id} />
-              ))}
-            </div>
+            activeSection === "Gallery" ? (
+              <div className="Blog-gallery-grid">
+                {matches.slice(0, limit).map((article) => (
+                  <a
+                    className="Blog-gallery-card"
+                    href={`${basePath}/${article.slug}`}
+                    aria-label={`Read ${article.title}`}
+                    key={article.id}
+                  >
+                    <img src={article.image} alt={article.title} loading="lazy" />
+                  </a>
+                ))}
+              </div>
+            ) : (
+              <div className="Blog-list">
+                {matches.slice(0, limit).map((article, index) => (
+                  <ArticleCard article={article} index={index} basePath={basePath} key={article.id} />
+                ))}
+              </div>
+            )
           ) : (
-            <p className="Blog-empty">No stories match your search.</p>
+            <p className="Blog-empty">
+              {activeSection === "All"
+                ? "No content matches your search."
+                : `No ${activeSection.toLowerCase()} content matches your search.`}
+            </p>
           )}
 
           {matches.length > limit && (

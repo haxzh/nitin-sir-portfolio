@@ -1,3 +1,5 @@
+"use client";
+
 import { useEffect, useRef, useState } from "react";
 import founderPortrait from "../Image/Confident Indian Professional at Desk.png";
 import businessAreas from "../../businessAreas";
@@ -54,11 +56,11 @@ import award4 from "../Image/award4.png";
 import banner1 from "../Image/banner1.png"
 
 const awardImages = [
-  award3,
-  award1,
-  award4,
-  award2,
-  banner1
+  award3.src,
+  award1.src,
+  award4.src,
+  award2.src,
+  banner1.src
 
   
   // "https://images.unsplash.com/photo-1505373877841-8d25f7d46678?auto=format&fit=crop&w=1100&q=85",
@@ -295,7 +297,7 @@ export default function Hero() {
           </div>
         </div>
         <div className="chairman-photo">
-          <img src={founderPortrait} alt="Dr. Nittin K.A. seated at his desk" loading="lazy" />
+          <img src={founderPortrait.src} alt="Dr. Nittin K.A. seated at his desk" loading="lazy" />
           <div className="chairman-nameplate">
             <strong>Dr. Nittin K.A.</strong>
             <small>COFOUNDER &amp; CEO</small>
@@ -393,7 +395,7 @@ export default function Hero() {
               {latestNewsPosts.map((post) => (
                 <a
                   className="news-social-card scroll-reveal-card"
-                  href="/blog"
+                  href="/latest-news"
                   aria-label={`Read group update from ${post.date}`}
                   key={post.dateTime}
                 >
@@ -413,7 +415,7 @@ export default function Hero() {
               {latestNewsStories.map((story) => (
                 <a
                   className="news-feature-card scroll-reveal-card"
-                  href="/blog"
+                  href="/latest-news"
                   aria-label={`Read more: ${story.title}`}
                   key={story.title}
                 >
