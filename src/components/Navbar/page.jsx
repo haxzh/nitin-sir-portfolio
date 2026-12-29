@@ -53,12 +53,12 @@
 //   },
 //   {
 //     label: "Our Legacy",
-//     href: "/lagecy",
+//     href: "/legacy",
 //   },
 // ];
 
 // export default function Navbar({
-//   isLagecyPage = false,
+//   islegacyPage = false,
 //   isBlogPage = false,
 //   isRecognitionPage = false,
 // }) {
@@ -73,9 +73,9 @@
 //     if (isBlogPage || isRecognitionPage) {
 //       if (href === "#home") return "/";
 //       if (href === "#news") return "/latest-news";
-//       if (href === "#impact") return "/lagecy#foundation";
+//       if (href === "#impact") return "/legacy#foundation";
 //     }
-//     if (isLagecyPage) {
+//     if (islegacyPage) {
 //       if (href === "#impact") return "#foundation";
 //       if (href === "#news") return "/#news";
 //       if (href === "#home") return "/#home";
@@ -325,7 +325,7 @@ const menus = [
     },
     columns: [
       [
-        { label: "Leadership", href: "#leadership" },
+        { label: "Leadership", href: "/leadership" },
         { label: "Legacy", href: "/lagacy" },
         // { label: "Future Ready", href: "#profile" },
       ],
@@ -371,12 +371,12 @@ const menus = [
   },
   {
     label: "Our Legacy",
-    href: "/lagecy",
+    href: "/legacy",
   },
 ];
 
 export default function Navbar({
-  isLagecyPage = false,
+  islegacyPage = false,
   isBlogPage = false,
   isRecognitionPage = false,
 }) {
@@ -392,9 +392,9 @@ export default function Navbar({
     if (isBlogPage || isRecognitionPage) {
       if (href === "#home") return "/";
       if (href === "#news") return "/latest-news";
-      if (href === "#impact") return "/lagecy#foundation";
+      if (href === "#impact") return "/legacy#foundation";
     }
-    if (isLagecyPage) {
+    if (islegacyPage) {
       if (href === "#impact") return "#foundation";
       if (href === "#news") return "/#news";
       if (href === "#home") return "/#home";

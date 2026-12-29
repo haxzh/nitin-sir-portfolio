@@ -346,6 +346,12 @@ button {
   background: #fff;
 }
 
+.leadership-page {
+  min-height: 100vh;
+  padding-top: 82px;
+  background: #fff;
+}
+
 .chairman-copy {
   max-width: 670px;
 }

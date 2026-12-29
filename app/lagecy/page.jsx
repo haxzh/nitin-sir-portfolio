@@ -1,11 +1,5 @@
-import Navbar from "../../src/components/Navbar/page";
-import LagecyPage from "../../src/components/lagecy/page";
+import { redirect } from "next/navigation";
 
-export default function LegacyRoute() {
-  return (
-    <>
-      <Navbar isLagecyPage />
-      <LagecyPage />
-    </>
-  );
+export default function MisspelledLegacyRoute() {
+  redirect("/legacy");
 }

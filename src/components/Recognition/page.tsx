@@ -185,7 +185,18 @@ a:hover .Blog-more span { transform: translateX(6px); }
   gap: 24px;
   margin-top: 48px;
 }
-.Blog-gallery-card { display: block; aspect-ratio: 4 / 3; overflow: hidden; border-radius: 5px; background: var(--tint); }
+.Blog-gallery-card {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  padding: 0;
+  border: 0;
+  border-radius: 5px;
+  background: var(--tint);
+  cursor: pointer;
+  text-align: left;
+}
 .Blog-gallery-card img {
   width: 100%;
   height: 100%;
@@ -193,6 +204,60 @@ a:hover .Blog-more span { transform: translateX(6px); }
   transition: transform 650ms var(--ease);
 }
 .Blog-gallery-card:hover img { transform: scale(1.04); }
+.Blog-gallery-dialog-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 10000;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  background: rgba(8, 8, 8, 0.78);
+}
+.Blog-gallery-dialog {
+  width: min(1120px, 100%);
+  max-height: calc(100vh - 48px);
+  overflow: auto;
+  padding: clamp(20px, 4vw, 36px);
+  border-radius: 8px;
+  background: var(--paper);
+  color: var(--ink);
+  box-shadow: 0 30px 90px rgba(0,0,0,0.35);
+}
+.Blog-gallery-dialog-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 20px;
+  margin-bottom: 24px;
+}
+.Blog-page .Blog-gallery-dialog-header h2 { margin-top: 12px; font-size: clamp(30px, 4vw, 50px); }
+.Blog-gallery-dialog-close {
+  flex: none;
+  min-height: 42px;
+  padding: 0 16px;
+  border: 1px solid var(--line);
+  background: transparent;
+  color: var(--ink);
+  cursor: pointer;
+}
+.Blog-gallery-dialog-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.Blog-gallery-dialog-grid img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: contain;
+  background: var(--tint);
+}
+.Blog-gallery-read {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  margin-top: 24px;
+  padding: 0 18px;
+  background: var(--gold);
+  color: #fff !important;
+  font-size: 13px;
+  font-weight: 800;
+}
 
 /* Recognition reward gallery */
 .Recognition-gallery { padding-top: 64px; padding-bottom: 112px; }
@@ -321,6 +386,9 @@ a:hover .Blog-more span { transform: translateX(6px); }
 @media (max-width: 640px) {
   .Blog-list { grid-template-columns: minmax(0, 1fr); }
   .Blog-gallery-grid, .Recognition-gallery-grid { grid-template-columns: minmax(0, 1fr); }
+  .Blog-gallery-dialog-backdrop { padding: 12px; }
+  .Blog-gallery-dialog { max-height: calc(100vh - 24px); }
+  .Blog-gallery-dialog-grid { grid-template-columns: minmax(0, 1fr); }
   .Blog-layout-list .Blog-card { grid-template-columns: minmax(0, 1fr); gap: 20px; }
   .Blog-search { width: 100%; }
   .Recognition-card img { aspect-ratio: 1.5 / 1; }
@@ -343,6 +411,7 @@ type Article = {
   date: string;
   excerpt: string;
   recognitionText?: string;
+  galleryImages?: string[];
   image: string;
   content?: string;
   author?: string;
@@ -386,14 +455,23 @@ function createSlug(title = "") {
 }
 
 function normalizeArticles(posts) {
-  return posts.map((article) => ({
-    ...article,
-    slug: article.slug || createSlug(article.title),
-    section: article.section || "Blog",
-    sections: Array.isArray(article.sections) && article.sections.length
+  return posts.map((article) => {
+    const sections = Array.isArray(article.sections) && article.sections.length
       ? article.sections
-      : [article.section || "Blog"],
-  }));
+      : [article.section || "Blog"];
+    const galleryImages = Array.isArray(article.galleryImages) && article.galleryImages.length
+      ? article.galleryImages
+      : sections.some((section) => section === "Gallery" || section === "Reward") && article.image
+        ? [article.image]
+        : [];
+    return {
+      ...article,
+      slug: article.slug || createSlug(article.title),
+      section: article.section || "Blog",
+      sections,
+      galleryImages,
+    };
+  });
 }
 
 function getArticleSections(article: Article) {
@@ -472,7 +550,7 @@ function Footer() {
         <p className="Blog-footer-name">Dr. Nittin K.A.</p>
         <div className="Blog-footer-row">
           <span>The Gazette</span>
-          <span>Â© 2026 Dr. Nittin K.A.</span>
+          <span>All Right Reserved @ 2026 Dr. Nittin K.A.</span>
         </div>
       </div>
     </footer>
@@ -483,6 +561,7 @@ export default function RecognitionPage({ basePath = "/latest-news", detailSlug 
   const [activeSection, setActiveSection] = useState("Blog");
   const [query, setQuery] = useState("");
   const [limit, setLimit] = useState(PAGE_SIZE);
+  const [openGallery, setOpenGallery] = useState<Article | null>(null);
   const [settings, setSettings] = useState(DEFAULT_SETTINGS);
   const [articles, setArticles] = useState<Article[]>(DEMO_ARTICLES);
 
@@ -498,6 +577,20 @@ export default function RecognitionPage({ basePath = "/latest-news", detailSlug 
       setSettings(DEFAULT_SETTINGS);
     });
   }, []);
+
+  useEffect(() => {
+    if (!openGallery) return undefined;
+    const previousOverflow = document.body.style.overflow;
+    const closeOnEscape = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setOpenGallery(null);
+    };
+    document.body.style.overflow = "hidden";
+    window.addEventListener("keydown", closeOnEscape);
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      window.removeEventListener("keydown", closeOnEscape);
+    };
+  }, [openGallery]);
 
   const detailArticle = detailSlug
     ? articles.find((article) => article.slug === detailSlug || article.id === detailSlug)
@@ -706,14 +799,15 @@ export default function RecognitionPage({ basePath = "/latest-news", detailSlug 
             activeSection === "Gallery" ? (
               <div className="Blog-gallery-grid">
                 {matches.slice(0, limit).map((article) => (
-                  <a
+                  <button
+                    type="button"
                     className="Blog-gallery-card"
-                    href={`${basePath}/${article.slug}`}
-                    aria-label={`Read ${article.title}`}
+                    aria-label={`Open ${article.title} photo album`}
+                    onClick={() => setOpenGallery(article)}
                     key={article.id}
                   >
-                    <img src={article.image} alt={article.title} loading="lazy" />
-                  </a>
+                    <img src={article.galleryImages?.[0] || article.image} alt="" loading="lazy" />
+                  </button>
                 ))}
               </div>
             ) : (
@@ -737,6 +831,43 @@ export default function RecognitionPage({ basePath = "/latest-news", detailSlug 
             </button>
           )}
         </section>
+      )}
+
+      {openGallery && (
+        <div
+          className="Blog-gallery-dialog-backdrop"
+          role="presentation"
+          onClick={(event) => {
+            if (event.target === event.currentTarget) setOpenGallery(null);
+          }}
+        >
+          <section
+            className="Blog-gallery-dialog"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="gallery-dialog-title"
+          >
+            <div className="Blog-gallery-dialog-header">
+              <div>
+                <p className="Blog-kicker">Photo album</p>
+                <h2 id="gallery-dialog-title">{openGallery.title}</h2>
+              </div>
+              <button type="button" className="Blog-gallery-dialog-close" onClick={() => setOpenGallery(null)}>
+                Close album
+              </button>
+            </div>
+            <div className="Blog-gallery-dialog-grid">
+              {(openGallery.galleryImages?.length ? openGallery.galleryImages : [openGallery.image])
+                .filter(Boolean)
+                .map((image, index) => (
+                  <img src={image} alt={`${openGallery.title}, photo ${index + 1}`} loading="lazy" key={`${index}-${image.length}`} />
+                ))}
+            </div>
+            <a className="Blog-gallery-read" href={`${basePath}/${openGallery.slug}`}>
+              Read article
+            </a>
+          </section>
+        </div>
       )}
 
       <Footer />

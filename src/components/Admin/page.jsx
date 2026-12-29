@@ -38,6 +38,7 @@ const EMPTY_POST = {
   date: "",
   excerpt: "",
   recognitionText: "",
+  galleryImages: [],
   image: "",
   content: "",
   author: "ONEXNEWS Desk",
@@ -170,11 +171,18 @@ export default function AdminPage() {
       setEditorError("Add a reward image before saving this item.");
       return;
     }
+    if (sections.includes("Gallery") && status === "Published" && !draft.image && !draft.galleryImages.length) {
+      setEditorError("Add at least one image to this gallery before publishing.");
+      return;
+    }
 
     const normalizedDraft = {
       ...draft,
       section: sections[0],
       sections,
+      galleryImages: sections.includes("Gallery") && !draft.galleryImages.length && draft.image
+        ? [draft.image]
+        : draft.galleryImages,
       status,
       slug: createSlug(draft.slug || draft.title),
     };
@@ -227,6 +235,7 @@ export default function AdminPage() {
       date: post.date,
       excerpt: post.excerpt,
       recognitionText: post.recognitionText || "",
+      galleryImages: Array.isArray(post.galleryImages) ? post.galleryImages : [],
       image: post.image,
       content: post.content || "",
       author: post.author || "ONEXNEWS Desk",
@@ -250,6 +259,32 @@ export default function AdminPage() {
     const reader = new FileReader();
     reader.onload = () => setDraft((current) => ({ ...current, [field]: String(reader.result) }));
     reader.readAsDataURL(file);
+  };
+
+  const uploadGalleryImages = (event) => {
+    const input = event.currentTarget;
+    const files = Array.from(input.files || []);
+    input.value = "";
+    if (!files.length) return;
+
+    Promise.all(files.map((file) => new Promise((resolve, reject) => {
+      const reader = new FileReader();
+      reader.onload = () => {
+        if (typeof reader.result === "string") resolve(reader.result);
+        else reject(new Error("Could not read gallery image."));
+      };
+      reader.onerror = () => reject(reader.error || new Error("Could not read gallery image."));
+      reader.readAsDataURL(file);
+    }))).then((images) => {
+      setDraft((current) => ({
+        ...current,
+        galleryImages: [...current.galleryImages, ...images],
+        image: current.image || images[0],
+      }));
+      setEditorError("");
+    }).catch(() => {
+      setEditorError("Could not read one or more gallery images. Try different image files.");
+    });
   };
 
   const formatText = (command, value = null) => {
@@ -428,6 +463,33 @@ export default function AdminPage() {
                 <input className="admin-file" type="file" accept="image/*" onChange={(event) => uploadImage(event, "image")} />
                 <input value={draft.image} onChange={(event) => setDraft({ ...draft, image: event.target.value })} placeholder="Cover image URL" />
               </section>
+              {draft.sections.includes("Gallery") && (
+                <section>
+                  <h3>Gallery album images</h3>
+                  <p className="admin-reward-help">Upload multiple photos. Visitors can open this album to browse them.</p>
+                  <input className="admin-file" type="file" accept="image/*" multiple onChange={uploadGalleryImages} />
+                  {draft.galleryImages.length > 0 && (
+                    <div className="admin-gallery-images">
+                      {draft.galleryImages.map((image, index) => (
+                        <div className="admin-gallery-image" key={`${index}-${image.length}`}>
+                          <img src={image} alt={`Gallery photo ${index + 1}`} />
+                          <button
+                            type="button"
+                            className="admin-gallery-image-remove"
+                            aria-label={`Remove gallery photo ${index + 1}`}
+                            onClick={() => setDraft((current) => ({
+                              ...current,
+                              galleryImages: current.galleryImages.filter((_, imageIndex) => imageIndex !== index),
+                            }))}
+                          >
+                            Remove
+                          </button>
+                        </div>
+                      ))}
+                    </div>
+                  )}
+                </section>
+              )}
             </aside>
           </div>
           <div className="admin-post-list">

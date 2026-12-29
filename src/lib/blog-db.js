@@ -75,6 +75,7 @@ async function initializeDatabase() {
       publish_date VARCHAR(100) NOT NULL DEFAULT '',
       excerpt TEXT,
       recognition_text TEXT,
+      gallery_images MEDIUMTEXT,
       image MEDIUMTEXT,
       content MEDIUMTEXT,
       author VARCHAR(255) NOT NULL DEFAULT 'ONEXNEWS Desk',
@@ -98,7 +99,7 @@ async function initializeDatabase() {
     `SELECT COLUMN_NAME, DATA_TYPE
      FROM INFORMATION_SCHEMA.COLUMNS
      WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = 'blog_posts'
-       AND COLUMN_NAME IN ('section', 'sections', 'image', 'recognition_text')`,
+       AND COLUMN_NAME IN ('section', 'sections', 'image', 'recognition_text', 'gallery_images')`,
   );
   if (!columns.some((column) => column.COLUMN_NAME === "section")) {
     await pool.execute(
@@ -113,6 +114,11 @@ async function initializeDatabase() {
   if (!columns.some((column) => column.COLUMN_NAME === "sections")) {
     await pool.execute(
       "ALTER TABLE blog_posts ADD COLUMN sections TEXT AFTER section",
+    );
+  }
+  if (!columns.some((column) => column.COLUMN_NAME === "gallery_images")) {
+    await pool.execute(
+      "ALTER TABLE blog_posts ADD COLUMN gallery_images MEDIUMTEXT AFTER recognition_text",
     );
   }
   const imageColumn = columns.find((column) => column.COLUMN_NAME === "image");
@@ -160,6 +166,19 @@ export function mapPost(row) {
     sections = [row.section || "Blog"];
   }
 
+  let galleryImages;
+  try {
+    galleryImages = typeof row.gallery_images === "string" ? JSON.parse(row.gallery_images) : row.gallery_images;
+  } catch {
+    galleryImages = null;
+  }
+  if (!Array.isArray(galleryImages) || galleryImages.some((image) => typeof image !== "string")) {
+    galleryImages = [];
+  }
+  if (galleryImages.length === 0 && sections.some((section) => section === "Gallery" || section === "Reward") && row.image) {
+    galleryImages = [row.image];
+  }
+
   return {
     id: row.id,
     slug: row.slug,
@@ -170,6 +189,7 @@ export function mapPost(row) {
     date: row.publish_date,
     excerpt: row.excerpt || "",
     recognitionText: row.recognition_text || "",
+    galleryImages,
     image: row.image || "",
     content: row.content || "",
     author: row.author || "ONEXNEWS Desk",
