@@ -326,7 +326,7 @@ const menus = [
     columns: [
       [
         { label: "Leadership", href: "/leadership" },
-        { label: "Legacy", href: "/lagacy" },
+        { label: "Legacy", href: "/legacy" },
         // { label: "Future Ready", href: "#profile" },
       ],
       // [
@@ -360,11 +360,11 @@ const menus = [
         },
         {
           label: "Our Brands",
-          href: "https://onestockacademy.com/",
+          href: "/our-brands",
         },
         {
           label: "Global Presence",
-          href: "https://www.onexempire.com/",
+          href: "/global-presence",
         }
       ],
     ],

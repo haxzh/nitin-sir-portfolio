@@ -1,7 +1,8 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import LeadershipProfile from "../LeadershipProfile/page";
+import Image from "next/image";
+import founderPortrait from "../Image/Confident Indian Professional at Desk.png";
 import businessAreas from "../../businessAreas";
 
 // import banner1 from "../Image/banner1.png";
@@ -267,7 +268,63 @@ export default function Hero() {
         <span className="hero-scroll" aria-hidden="true">SCROLL TO EXPLORE <i /></span>
       </section>
 
-      <LeadershipProfile />
+      <section className="chairman-message" id="profile" aria-labelledby="chairman-heading">
+        <div className="chairman-copy">
+          <span className="chairman-kicker">A MESSAGE FROM THE CHAIRMAN</span>
+          <h2 id="chairman-heading">Visionary<br /><em>Leadership</em></h2>
+          <p>
+            ONEX Group was founded in Canada with a vision to create a globally trusted
+            enterprise built on excellence, innovation, and long-term value. Today, we
+            proudly operate in more than 10 countries, with a major presence in Canada,
+            India, and the UAE.
+          </p>
+          <div className="chairman-pillars-note">
+            Our three core pillars — Real Estate, Education, and Hospitality
+          </div>
+          <div className="chairman-pillars" aria-label="Our core business pillars">
+            <div className="chairman-pillar">
+              <span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                  <path d="m3 10 9-7 9 7" />
+                  <path d="M5 9.5V21h14V9.5" />
+                  <path d="M9 21v-6h6v6" />
+                </svg>
+              </span>
+              <small>REAL ESTATE</small>
+            </div>
+            <div className="chairman-pillar">
+              <span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                  <path d="m2 9 10-5 10 5-10 5L2 9Z" />
+                  <path d="M6 11v5c3.5 2.7 8.5 2.7 12 0v-5" />
+                  <path d="M22 9v6" />
+                </svg>
+              </span>
+              <small>EDUCATION</small>
+            </div>
+            <div className="chairman-pillar">
+              <span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                  <rect x="5" y="3" width="14" height="18" rx="1" />
+                  <path d="M9 7h1m4 0h1m-6 4h1m4 0h1m-6 4h1m4 0h1m-3 6v-3" />
+                </svg>
+              </span>
+              <small>HOSPITALITY</small>
+            </div>
+          </div>
+        </div>
+        <div className="chairman-photo">
+          <Image
+            src={founderPortrait}
+            alt="Dr. Nittin K.A. seated at his desk"
+            sizes="(max-width: 860px) 100vw, 40vw"
+          />
+          <div className="chairman-nameplate">
+            <strong>Dr. Nittin K.A.</strong>
+            <small>COFOUNDER &amp; CEO</small>
+          </div>
+        </div>
+      </section>
 
       <section className="what-we-do" id="ventures" aria-labelledby="what-we-do-heading">
         <div className="what-we-do-heading">

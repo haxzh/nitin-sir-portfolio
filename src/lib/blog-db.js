@@ -15,7 +15,7 @@ export const demoSettings = {
   eyebrow: "Global Insights",
   title: "The Gazette",
   subtitle: "Business insight and leadership from Dr. Nittin K.A.",
-  heroImage: "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1800&q=90",
+  heroImage: "/videos/videolatest.mp4",
   featureTitle: "The DNA of a Global Empire",
   featureText: "Leadership, enterprise and the long view behind a global business ecosystem.",
   showHero: true,
@@ -75,7 +75,7 @@ async function initializeDatabase() {
       publish_date VARCHAR(100) NOT NULL DEFAULT '',
       excerpt TEXT,
       recognition_text TEXT,
-      gallery_images MEDIUMTEXT,
+      gallery_images LONGTEXT,
       image MEDIUMTEXT,
       content MEDIUMTEXT,
       author VARCHAR(255) NOT NULL DEFAULT 'ONEXNEWS Desk',
@@ -118,8 +118,13 @@ async function initializeDatabase() {
   }
   if (!columns.some((column) => column.COLUMN_NAME === "gallery_images")) {
     await pool.execute(
-      "ALTER TABLE blog_posts ADD COLUMN gallery_images MEDIUMTEXT AFTER recognition_text",
+      "ALTER TABLE blog_posts ADD COLUMN gallery_images LONGTEXT AFTER recognition_text",
     );
+  } else {
+    const galleryImagesColumn = columns.find((column) => column.COLUMN_NAME === "gallery_images");
+    if (galleryImagesColumn?.DATA_TYPE !== "longtext") {
+      await pool.execute("ALTER TABLE blog_posts MODIFY gallery_images LONGTEXT");
+    }
   }
   const imageColumn = columns.find((column) => column.COLUMN_NAME === "image");
   if (imageColumn?.DATA_TYPE === "text") {

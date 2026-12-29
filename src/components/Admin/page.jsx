@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 const DEFAULT_SETTINGS = {
   eyebrow: "Global Insights",
@@ -75,6 +75,7 @@ export default function AdminPage() {
   const [saved, setSaved] = useState(false);
   const [postListSection, setPostListSection] = useState("All");
   const [editorError, setEditorError] = useState("");
+  const contentEditorRef = useRef(null);
 
   useEffect(() => {
     const token = sessionStorage.getItem("onex-admin-token") || "";
@@ -178,6 +179,7 @@ export default function AdminPage() {
 
     const normalizedDraft = {
       ...draft,
+      content: contentEditorRef.current?.innerHTML ?? draft.content,
       section: sections[0],
       sections,
       galleryImages: sections.includes("Gallery") && !draft.galleryImages.length && draft.image
@@ -336,7 +338,7 @@ export default function AdminPage() {
             <h1>Content administration</h1>
           </div>
           <div className="admin-actions">
-            <button type="button" className="admin-secondary" onClick={resetDemo}>Reset demo</button>
+            {/* <button type="button" className="admin-secondary" onClick={resetDemo}>Reset demo</button> */}
             <button type="button" className="admin-primary" onClick={saveAll}>{saved ? "Saved" : "Save changes"}</button>
           </div>
         </header>
@@ -379,7 +381,11 @@ export default function AdminPage() {
                 </div>
                 <div className="admin-field admin-field-wide">
                   <label>Article content</label>
-                  <div className="admin-rich-toolbar" aria-label="Article formatting toolbar">
+                  <div
+                    className="admin-rich-toolbar"
+                    aria-label="Article formatting toolbar"
+                    onMouseDown={(event) => event.preventDefault()}
+                  >
                     <button type="button" onClick={() => formatText("bold")} aria-label="Bold"><strong>B</strong></button>
                     <button type="button" onClick={() => formatText("italic")} aria-label="Italic"><em>I</em></button>
                     <button type="button" onClick={() => formatText("formatBlock", "h2")} aria-label="Heading">H2</button>
@@ -389,11 +395,12 @@ export default function AdminPage() {
                     <button type="button" onClick={() => formatText("createLink", window.prompt("Link URL"))} aria-label="Link">Link</button>
                   </div>
                   <div
+                    key={editingId || "new"}
+                    ref={contentEditorRef}
                     className="admin-rich-editor"
                     contentEditable
                     suppressContentEditableWarning
                     data-placeholder="Start writing your article..."
-                    onInput={(event) => setDraft({ ...draft, content: event.currentTarget.innerHTML })}
                     dangerouslySetInnerHTML={{ __html: draft.content }}
                   />
                 </div>

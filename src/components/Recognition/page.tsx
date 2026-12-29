@@ -67,7 +67,7 @@ html, body { overflow-x: clip; }
   color: #fff;
   isolation: isolate;
 }
-.Blog-hero > img {
+.Blog-hero > img, .Blog-hero > video {
   position: absolute;
   inset: 0;
   z-index: -2;
@@ -186,6 +186,7 @@ a:hover .Blog-more span { transform: translateX(6px); }
   margin-top: 48px;
 }
 .Blog-gallery-card {
+  position: relative;
   display: block;
   width: 100%;
   aspect-ratio: 4 / 3;
@@ -197,6 +198,12 @@ a:hover .Blog-more span { transform: translateX(6px); }
   cursor: pointer;
   text-align: left;
 }
+.Blog-gallery-card::after {
+  position: absolute;
+  inset: 35% 0 0;
+  background: linear-gradient(transparent, rgba(0, 0, 0, 0.78));
+  content: "";
+}
 .Blog-gallery-card img {
   width: 100%;
   height: 100%;
@@ -204,6 +211,18 @@ a:hover .Blog-more span { transform: translateX(6px); }
   transition: transform 650ms var(--ease);
 }
 .Blog-gallery-card:hover img { transform: scale(1.04); }
+.Blog-gallery-card-title {
+  position: absolute;
+  z-index: 1;
+  right: 18px;
+  bottom: 16px;
+  left: 18px;
+  color: #fff;
+  font-size: clamp(15px, 1.5vw, 20px);
+  font-weight: 700;
+  line-height: 1.3;
+  overflow-wrap: break-word;
+}
 .Blog-gallery-dialog-backdrop {
   position: fixed;
   inset: 0;
@@ -240,12 +259,35 @@ a:hover .Blog-more span { transform: translateX(6px); }
   color: var(--ink);
   cursor: pointer;
 }
-.Blog-gallery-dialog-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
-.Blog-gallery-dialog-grid img {
+.Blog-gallery-viewer {
+  display: grid;
+  grid-template-columns: 48px minmax(0, 1fr) 48px;
+  align-items: center;
+  gap: 16px;
+}
+.Blog-gallery-viewer img {
   width: 100%;
-  aspect-ratio: 4 / 3;
+  height: min(58vh, 620px);
   object-fit: contain;
   background: var(--tint);
+}
+.Blog-gallery-viewer-control {
+  width: 48px;
+  height: 48px;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  background: var(--paper);
+  color: var(--ink);
+  font-size: 24px;
+  cursor: pointer;
+}
+.Blog-gallery-viewer-control:hover { border-color: var(--gold); color: var(--gold-text); }
+.Blog-gallery-viewer-control:disabled { opacity: 0.4; cursor: not-allowed; }
+.Blog-gallery-counter {
+  margin-top: 12px !important;
+  color: var(--muted);
+  font-size: 13px;
+  text-align: center;
 }
 .Blog-gallery-read {
   display: inline-flex;
@@ -388,7 +430,11 @@ a:hover .Blog-more span { transform: translateX(6px); }
   .Blog-gallery-grid, .Recognition-gallery-grid { grid-template-columns: minmax(0, 1fr); }
   .Blog-gallery-dialog-backdrop { padding: 12px; }
   .Blog-gallery-dialog { max-height: calc(100vh - 24px); }
-  .Blog-gallery-dialog-grid { grid-template-columns: minmax(0, 1fr); }
+  .Blog-gallery-dialog-header { gap: 12px; }
+  .Blog-gallery-dialog-close { min-height: 38px; padding-inline: 10px; }
+  .Blog-gallery-viewer { grid-template-columns: 36px minmax(0, 1fr) 36px; gap: 8px; }
+  .Blog-gallery-viewer img { height: min(52vh, 480px); }
+  .Blog-gallery-viewer-control { width: 36px; height: 36px; font-size: 20px; }
   .Blog-layout-list .Blog-card { grid-template-columns: minmax(0, 1fr); gap: 20px; }
   .Blog-search { width: 100%; }
   .Recognition-card img { aspect-ratio: 1.5 / 1; }
@@ -428,12 +474,11 @@ const DEMO_ARTICLES: Article[] = [
   { id: "5", slug: "strategic-consulting-in-emerging-hubs", title: "Strategic Consulting in Emerging Hubs", category: "Services", section: "Blog", date: "May 20, 2026", excerpt: "The decisions and relationships that shape international expansion.", image: "https://images.unsplash.com/photo-1497366811353-6870744d04b2?auto=format&fit=crop&w=1200&q=85" },
   { id: "6", slug: "the-art-of-visionary-patience", title: "The Art of Visionary Patience", category: "Leadership", section: "Blog", date: "May 22, 2026", excerpt: "Why durable leadership values conviction, timing and perspective.", image: "https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1200&q=85" },
 ];
-
 const DEFAULT_SETTINGS = {
   eyebrow: "Global Insights",
   title: "The Gazette",
   subtitle: "Business insight and leadership from Dr. Nittin K.A.",
-  heroImage: "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1800&q=90",
+  heroImage: "/videos/videolatest.mp4",
   featureTitle: "The DNA of a Global Empire",
   featureText: "Leadership, enterprise and the long view behind a global business ecosystem.",
   showHero: true,
@@ -562,6 +607,7 @@ export default function RecognitionPage({ basePath = "/latest-news", detailSlug 
   const [query, setQuery] = useState("");
   const [limit, setLimit] = useState(PAGE_SIZE);
   const [openGallery, setOpenGallery] = useState<Article | null>(null);
+  const [galleryImageIndex, setGalleryImageIndex] = useState(0);
   const [settings, setSettings] = useState(DEFAULT_SETTINGS);
   const [articles, setArticles] = useState<Article[]>(DEMO_ARTICLES);
 
@@ -580,9 +626,16 @@ export default function RecognitionPage({ basePath = "/latest-news", detailSlug 
 
   useEffect(() => {
     if (!openGallery) return undefined;
+    const imageCount = (openGallery.galleryImages?.length ? openGallery.galleryImages : [openGallery.image]).filter(Boolean).length;
     const previousOverflow = document.body.style.overflow;
     const closeOnEscape = (event: KeyboardEvent) => {
       if (event.key === "Escape") setOpenGallery(null);
+      if (event.key === "ArrowRight" && imageCount > 1) {
+        setGalleryImageIndex((index) => (index + 1) % imageCount);
+      }
+      if (event.key === "ArrowLeft" && imageCount > 1) {
+        setGalleryImageIndex((index) => (index - 1 + imageCount) % imageCount);
+      }
     };
     document.body.style.overflow = "hidden";
     window.addEventListener("keydown", closeOnEscape);
@@ -713,10 +766,15 @@ export default function RecognitionPage({ basePath = "/latest-news", detailSlug 
   const matches = sectionArticles.filter((article) =>
     `${article.title} ${article.excerpt}`.toLowerCase().includes(search)
   );
+  const openGalleryImages = openGallery
+    ? (openGallery.galleryImages?.length ? openGallery.galleryImages : [openGallery.image])
+        .filter((image): image is string => Boolean(image))
+    : [];
 
   const featured = blogArticles.find((article) => article.title === settings.featureTitle);
   const featureImage = (featured || blogArticles[0])?.image;
   const FeatureTag = featured ? "a" : "div";
+  const heroIsVideo = /\.mp4(?:$|[?#])/i.test(settings.heroImage);
 
   return (
     <main className={`Blog-page Blog-layout-${settings.layout}`} style={theme}>
@@ -724,21 +782,27 @@ export default function RecognitionPage({ basePath = "/latest-news", detailSlug 
 
       {settings.showHero && (
         <section className="Blog-hero" aria-labelledby="Blog-title">
-          <img src={settings.heroImage} alt="" fetchPriority="high" />
+          {heroIsVideo ? (
+            <video autoPlay loop muted playsInline preload="metadata" aria-hidden="true">
+              <source src={settings.heroImage} type="video/mp4" />
+            </video>
+          ) : (
+            <img src={settings.heroImage} alt="" fetchPriority="high" />
+          )}
           <div className="Blog-wrap Blog-hero-inner">
             <p className="Blog-kicker">{settings.eyebrow}</p>
             <h1 id="Blog-title">{settings.title}</h1>
             <div className="Blog-hero-bottom">
               <p className="Blog-lead">{settings.subtitle}</p>
               {settings.showArchive && (
-                <a className="Blog-button" href="#archive">Browse the archive <span aria-hidden="true">â†“</span></a>
+                <a className="Blog-button" href="#archive">Browse the archive <span aria-hidden="true"></span></a>
               )}
             </div>
           </div>
         </section>
       )}
 
-      {activeSection === "Blog" && settings.showFeature && featureImage && (
+      {/* {activeSection === "Blog" && settings.showFeature && featureImage && (
         <section className="Blog-wrap Blog-feature" aria-labelledby="feature-title">
           <p className="Blog-kicker">Featured story</p>
           <FeatureTag className="Blog-feature-card" href={featured ? `${basePath}/${featured.slug}` : undefined}>
@@ -753,7 +817,7 @@ export default function RecognitionPage({ basePath = "/latest-news", detailSlug 
             </div>
           </FeatureTag>
         </section>
-      )}
+      )} */}
 
       {settings.showArchive && (
         <section className="Blog-wrap Blog-archive" id="archive" aria-labelledby="archive-title">
@@ -803,10 +867,14 @@ export default function RecognitionPage({ basePath = "/latest-news", detailSlug 
                     type="button"
                     className="Blog-gallery-card"
                     aria-label={`Open ${article.title} photo album`}
-                    onClick={() => setOpenGallery(article)}
+                    onClick={() => {
+                      setGalleryImageIndex(0);
+                      setOpenGallery(article);
+                    }}
                     key={article.id}
                   >
                     <img src={article.galleryImages?.[0] || article.image} alt="" loading="lazy" />
+                    <span className="Blog-gallery-card-title">{article.title}</span>
                   </button>
                 ))}
               </div>
@@ -856,13 +924,39 @@ export default function RecognitionPage({ basePath = "/latest-news", detailSlug 
                 Close album
               </button>
             </div>
-            <div className="Blog-gallery-dialog-grid">
-              {(openGallery.galleryImages?.length ? openGallery.galleryImages : [openGallery.image])
-                .filter(Boolean)
-                .map((image, index) => (
-                  <img src={image} alt={`${openGallery.title}, photo ${index + 1}`} loading="lazy" key={`${index}-${image.length}`} />
-                ))}
+            <div className="Blog-gallery-viewer">
+              {openGalleryImages.length > 1 && (
+                <button
+                  type="button"
+                  className="Blog-gallery-viewer-control"
+                  aria-label="Previous photo"
+                  onClick={() => setGalleryImageIndex((index) => (index - 1 + openGalleryImages.length) % openGalleryImages.length)}
+                >
+                  <span aria-hidden="true">‹</span>
+                </button>
+              )}
+              {openGalleryImages[galleryImageIndex] && (
+                <img
+                  src={openGalleryImages[galleryImageIndex]}
+                  alt={`${openGallery.title}, photo ${galleryImageIndex + 1} of ${openGalleryImages.length}`}
+                />
+              )}
+              {openGalleryImages.length > 1 && (
+                <button
+                  type="button"
+                  className="Blog-gallery-viewer-control"
+                  aria-label="Next photo"
+                  onClick={() => setGalleryImageIndex((index) => (index + 1) % openGalleryImages.length)}
+                >
+                  <span aria-hidden="true">›</span>
+                </button>
+              )}
             </div>
+            {openGalleryImages.length > 1 && (
+              <p className="Blog-gallery-counter" aria-live="polite">
+                Photo {galleryImageIndex + 1} of {openGalleryImages.length}
+              </p>
+            )}
             <a className="Blog-gallery-read" href={`${basePath}/${openGallery.slug}`}>
               Read article
             </a>
