@@ -1,5 +1,5 @@
+import Link from "next/link";
 const currentYear = new Date().getFullYear();
-
 export default function Footer() {
   return (
     <footer className="site-footer">
@@ -49,7 +49,10 @@ export default function Footer() {
           <span>© {currentYear} ONEX Group. All rights reserved.</span>
           <div className="footer-legal">
             <span>Disclaimer</span>
+
+            <Link href="/privacy-policy" className="your-existing-class">
             <span>Privacy Policy</span>
+            </Link>
           </div>
         </div>
       </div>

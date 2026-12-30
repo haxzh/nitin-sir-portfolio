@@ -1,3 +1,4 @@
+// "use client";
 
 // import { useEffect, useState, type CSSProperties, type ReactNode, type SyntheticEvent } from "react";
 // import sirPortrait from "../../_assets/Image/nittin-portrait.jpg";
@@ -37,13 +38,6 @@
 //   ["Global", "#global"],
 //   ["Foundation", "#foundation"],
 // ];
-
-// // const stats = [
-// //   ["2000", "Family business legacy begins"],
-// //   ["13,000+", "Active broker network partners"],
-// //   ["₹400 Cr", "Reported valuation at PPU Group acquisition"],
-// //   ["AED 500", "Entry point for fractional real estate"],
-// // ];
 
 // const values = [
 //   ["Enterprise", "A Marwari business family background that shaped an early understanding of entrepreneurship."],
@@ -122,17 +116,17 @@
 
 // .lg {
 //   --header: 82px; /* height of your fixed site header */
-//   --black: #090806;
-//   --panel: #13110d;
-//   --ivory: #f5f0e6;
-//   --ink: #1b1813;
+//   --black: #000;
+//   --white: #fff;
+//   --ivory: #fff;
+//   --ink: #000;
 //   --gold: #c9a45c;
 //   --gold-dark: #85651f;
 //   --serif: 'Cormorant Garamond', Georgia, serif;
 //   --ease: cubic-bezier(0.16, 1, 0.3, 1);
 //   padding-top: var(--header);
 //   overflow-x: clip;
-//   background: var(--black);
+//   background: #fff;
 //   color: var(--ink);
 //   font-family: 'Manrope', system-ui, sans-serif;
 //   line-height: 1.7;
@@ -149,7 +143,7 @@
 // .lg .wrap { width: min(1240px, 100% - 40px); margin-inline: auto; }
 // .lg .section { padding-block: clamp(80px, 10vw, 150px); }
 // .lg .light { background: var(--ivory); color: var(--ink); }
-// .lg .dark { background: var(--black); color: var(--ivory); }
+// .lg .dark { background: #fff; color: #000; }
 
 // .lg .media { overflow: hidden; background: linear-gradient(135deg, #2b2416, #0f0d09 60%, #3a2f18); }
 // .lg .media img { width: 100%; height: 100%; object-fit: cover; transition: transform 1.2s var(--ease); }
@@ -157,7 +151,6 @@
 
 // .lg .kicker { display: flex; align-items: center; gap: 14px; font-size: 11px; font-weight: 800; letter-spacing: 0.3em; text-transform: uppercase; color: var(--gold-dark); }
 // .lg .kicker::before { content: ""; width: 40px; height: 1px; background: currentColor; }
-// .lg .dark .kicker { color: var(--gold); }
 // .lg .heading { max-width: 800px; margin-bottom: 64px; }
 // .lg .heading h2 { margin-top: 22px; font-size: clamp(42px, 6vw, 80px); letter-spacing: -0.02em; }
 // .lg .heading > p:not(.kicker) { max-width: 620px; margin-top: 22px; opacity: 0.72; font-size: 17px; }
@@ -168,44 +161,29 @@
 // .lg .btn-gold { background: linear-gradient(110deg, #ecd69b, #b8903f); border-color: transparent; color: #14100a; }
 // .lg .btn-line:hover { background: var(--gold); color: #14100a; }
 
-// /* Hero */
-// .lg .hero { position: relative; isolation: isolate; display: flex; align-items: center; min-height: calc(100svh - var(--header)); padding-block: 72px 112px; }
-// .lg .hero-bg { position: absolute; inset: 0; z-index: -2; }
-// .lg .hero-bg img { animation: lg-zoom 14s var(--ease) both; }
-// .lg .hero::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, rgba(9,8,6,.96), rgba(9,8,6,.78) 50%, rgba(9,8,6,.4)), linear-gradient(0deg, var(--black), transparent 45%); }
-// .lg .hero-grid { display: grid; grid-template-columns: 1.15fr .85fr; align-items: center; gap: 64px; }
-// .lg .hero h1 { margin-block: 28px; font-size: clamp(68px, 10vw, 148px); line-height: .88; letter-spacing: -0.035em; }
-// .lg .hero h1 em { display: block; padding-left: .5em; }
-// .lg .hero-copy { max-width: 500px; color: rgba(245,240,230,.76); font-size: 17px; }
+// /* Hero and portraits */
+// .lg .hero { padding-block: clamp(56px, 7vw, 104px); }
+// .lg .hero h1 { margin-block: 24px 28px; font-size: clamp(60px, 8vw, 118px); line-height: .92; letter-spacing: -0.03em; }
+// .lg .hero h1 em { display: block; }
+// .lg .hero .body { max-width: 540px; font-size: 17px; }
 // .lg .actions { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 40px; }
-
-// /* Stats */
-// .lg .hero { padding-block: 40px 0; align-items: stretch; }
-// .lg .hero-grid { grid-template-columns: 1fr 1fr; gap: 32px; align-items: end; }
-// .lg .hero-text { align-self: center; padding-bottom: 56px; }
-// .lg .hero h1 { font-size: clamp(64px, 8.4vw, 132px); }
-// .lg .hero h1 em { padding-left: 0; }
-// .lg .hero-line { margin-bottom: 16px !important; font-family: var(--serif); font-size: clamp(26px, 2.6vw, 38px); font-style: italic; }
-// .lg .hero-person { justify-self: end; }
-// .lg .hero-person img { width: auto; height: auto; max-height: calc(100svh - var(--header) - 40px); -webkit-mask-image: linear-gradient(90deg, transparent, #000 14%, #000 86%, transparent); mask-image: linear-gradient(90deg, transparent, #000 14%, #000 86%, transparent); animation: lg-rise 1.2s var(--ease) both; }
-// @keyframes lg-rise { from { opacity: 0; transform: translateY(40px); } to { opacity: 1; transform: none; } }
-// .lg .industries { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 14px 32px; padding-block: 26px !important; border-top: 1px solid rgba(201,164,92,.4); font-family: var(--serif); font-size: 22px; font-style: italic; color: var(--gold); }
+// .lg .split.flip { grid-template-columns: .9fr 1.1fr; }
+// .lg .portrait { width: min(460px, 100% - 24px); margin: 0; justify-self: center; }
+// .lg .portrait .media { background: #fff; }
+// .lg figcaption { position: relative; margin-top: 52px; text-align: center; font-family: var(--serif); font-size: 28px; line-height: 1.2; }
+// .lg figcaption small { display: block; margin-top: 6px; font-family: 'Manrope', sans-serif; font-size: 11px; font-weight: 800; letter-spacing: .22em; text-transform: uppercase; color: var(--gold-dark); }
+// .lg .ruled { border-top: 1px solid rgba(201,164,92,.4); }
+// .lg .industries { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 14px 32px; padding-block: 26px !important; border-block: 1px solid rgba(201,164,92,.4); font-family: var(--serif); font-size: 22px; font-style: italic; color: var(--gold-dark); }
 // .lg .media.whole img { height: auto; }
 // .lg .framed .media.whole, .lg .venture .media.whole { aspect-ratio: auto; }
 // .lg .venture .media.card-white { background: #fff; }
-
-// .lg .stats { display: grid; grid-template-columns: repeat(4, 1fr); border-block: 1px solid rgba(201,164,92,.28); }
-// .lg .stats li { padding: 44px 28px; border-left: 1px solid rgba(201,164,92,.18); }
-// .lg .stats li:first-child { border-left: 0; }
-// .lg .stats strong { display: block; font-family: var(--serif); font-size: clamp(40px, 4.4vw, 62px); font-weight: 500; line-height: 1; color: var(--gold); }
-// .lg .stats span { display: block; margin-top: 12px; font-size: 13px; opacity: .7; }
 
 // /* Intro */
 // .lg .intro { text-align: center; }
 // .lg .intro .kicker { justify-content: center; }
 // .lg .intro h2 { margin-block: 30px; font-size: clamp(44px, 6.6vw, 96px); }
 // .lg .intro em, .lg .light h2 em { color: var(--gold-dark); }
-// .lg .intro > div > p:not(.kicker) { max-width: 640px; margin: 0 auto 40px; font-size: 18px; color: #5d564a; }
+// .lg .intro > div > p:not(.kicker) { max-width: 640px; margin: 0 auto 40px; font-size: 18px; color: #000; }
 
 // /* Journey */
 // .lg .years { display: flex; overflow-x: auto; margin-bottom: 72px; border-block: 1px solid rgba(201,164,92,.25); scrollbar-width: none; }
@@ -234,7 +212,7 @@
 // .lg .framed .mono img { height: auto; }
 // .lg .framed:has(.mono) { width: min(420px, 100%); justify-self: center; }
 // .lg .split h2 { margin-block: 26px; font-size: clamp(40px, 5.2vw, 72px); }
-// .lg .split .body { margin-bottom: 18px; color: #5d564a; font-size: 17px; }
+// .lg .split .body { margin-bottom: 18px; color: #000; font-size: 17px; }
 // .lg blockquote { margin: 32px 0 0; padding-top: 24px; border-top: 1px solid rgba(133,101,31,.35); font-family: var(--serif); font-size: 28px; font-style: italic; line-height: 1.3; color: var(--gold-dark); }
 
 // /* Values */
@@ -242,7 +220,7 @@
 // .lg .values li { padding: 36px 26px 0; border-left: 1px solid rgba(27,24,19,.12); }
 // .lg .values li:first-child { border-left: 0; padding-left: 0; }
 // .lg .values h3 { margin-bottom: 14px; font-size: 32px; }
-// .lg .values p { font-size: 14px; color: #635c50; }
+// .lg .values p { font-size: 14px; color: #000; }
 
 // /* Education */
 // .lg .edu { position: relative; isolation: isolate; text-align: center; }
@@ -260,7 +238,7 @@
 // .lg .venture:nth-of-type(even) { grid-template-columns: .9fr 1.1fr; }
 // .lg .venture:nth-of-type(even) > .media { order: 2; }
 // .lg .venture h3 { margin-block: 14px 18px; font-size: clamp(40px, 4.6vw, 66px); }
-// .lg .venture .body { color: #5d564a; }
+// .lg .venture .body { color: #000; }
 // .lg .venture ul { margin-top: 30px; border-top: 1px solid rgba(27,24,19,.14); }
 // .lg .venture li { display: flex; gap: 16px; padding-block: 15px; border-bottom: 1px solid rgba(27,24,19,.14); font-size: 14px; font-weight: 500; }
 // .lg .venture li::before { content: "◆"; font-size: 9px; color: var(--gold-dark); padding-top: 3px; }
@@ -314,26 +292,33 @@
 // .lg .card.reveal.in:hover { transform: translateY(-10px); }
 // @keyframes lg-zoom { from { transform: scale(1.14); } to { transform: scale(1); } }
 
+// /* White, gold and black */
+// .lg .media { background: #fff; }
+// .lg .stage .media img, .lg .chapter .media img, .lg .place .media img, .lg .venture .media:not(.whole) img { filter: grayscale(1); }
+// .lg .stage::after, .lg .place::after { display: none; }
+// .lg .stage b { left: 0; bottom: 0; padding: 0 28px; background: #fff; color: var(--gold); }
+// .lg .chapter p { color: #000; }
+// .lg .card { background: #fff; border-color: var(--gold); }
+// .lg .card p { color: #000; }
+// .lg .chips li { background: #fff; }
+// .lg .place { display: block; min-height: 0; color: #000; border: 1px solid rgba(201,164,92,.5); }
+// .lg .place > .media { position: relative; aspect-ratio: 4 / 3; }
+// .lg .edu, .lg .contact, .lg footer { border-top: 1px solid rgba(201,164,92,.4); }
+
 // @media (max-width: 960px) {
 //   .lg { --header: 68px; }
-//   .lg .hero-grid, .lg .split, .lg .venture, .lg .venture:nth-of-type(even) { grid-template-columns: 1fr; }
+//   .lg .split, .lg .split.flip, .lg .venture, .lg .venture:nth-of-type(even) { grid-template-columns: 1fr; }
 //   .lg .venture:nth-of-type(even) > .media { order: 0; }
-//   .lg .hero-text { padding-bottom: 0; }
-//   .lg .hero-person { justify-self: center; }
-//   .lg .hero-person img { width: min(440px, 100%); max-height: none; }
-//   .lg .stats, .lg .values, .lg .flow { grid-template-columns: repeat(2, 1fr); }
-//   .lg .stats li:nth-child(odd) { border-left: 0; }
+//   .lg .values, .lg .flow { grid-template-columns: repeat(2, 1fr); }
 //   .lg .values li:nth-child(odd) { border-left: 0; padding-left: 0; }
 //   .lg .values li:nth-child(n+3) { margin-top: 36px; }
 //   .lg .story, .lg .cards, .lg .places { grid-template-columns: 1fr; }
 //   .lg .stage { display: none; }
 //   .lg .chapter { min-height: 0; margin-bottom: 64px; opacity: 1; }
 //   .lg .chapter .media { display: block; aspect-ratio: 4 / 3; margin-bottom: 22px; }
-//   .lg .place { min-height: 420px; }
 // }
 // @media (max-width: 560px) {
-//   .lg .hero h1 { font-size: clamp(58px, 19vw, 90px); }
-//   .lg .stats li { padding: 28px 14px; }
+//   .lg .hero h1 { font-size: clamp(54px, 17vw, 84px); }
 //   .lg .values, .lg .flow, .lg .causes { grid-template-columns: 1fr; }
 //   .lg .values li { padding-left: 0; border-left: 0; }
 //   .lg .values li:nth-child(n+2) { margin-top: 32px; }
@@ -347,7 +332,7 @@
 
 // /* ───────────────────────── Components ───────────────────────── */
 
-// // A broken photo leaves the dark gold gradient instead of a broken-image icon
+// // A broken photo leaves a blank white area instead of a broken-image icon
 // const hideBroken = (event: SyntheticEvent<HTMLImageElement>) => {
 //   event.currentTarget.style.visibility = "hidden";
 // };
@@ -407,22 +392,44 @@
 //     <main className="lg">
 //       <style>{STYLES}</style>
 
-//       <section id="top" className="hero dark">
-//         <Media src={images.hero} className="hero-bg" eager />
-//         <div className="wrap hero-grid">
-//           <div className="hero-text">
-//             <p className="kicker">Co-Founder &amp; CEO · ONEX Empire</p>
-//             <h1>Dr. Nittin <em>K.A.</em></h1>
-//             <p className="hero-line">Growing Legacies</p>
-//             <p className="hero-copy">From a Marwari business family in Rajasthan to a global enterprise across real estate, education and digital assets.</p>
+//       <section id="top" className="hero">
+//         <div className="wrap split">
+//           <div>
+//             <p className="kicker">The story begins with family</p>
+//             <h1>Growing <em>Legacies</em></h1>
+//             <p className="body">The entrepreneurial journey began with the vision and initiative of Dr. Nittin K.A.’s father, who laid the foundation of the family’s business legacy. A joint venture with RAS Canada established early foundations that later contributed to ONEX Empire and ONEX Development across Canada and India.</p>
+//             <blockquote>A father’s vision. A family’s continuing journey.</blockquote>
 //             <div className="actions">
-//               <a className="btn btn-gold" href="#about">Discover the story <span aria-hidden="true">↓</span></a>
+//               <a className="btn btn-gold" href="#profile">Discover the story <span aria-hidden="true">↓</span></a>
 //               <a className="btn btn-line" href="#ventures">Our ventures</a>
 //             </div>
 //           </div>
-//           {/* <div className="hero-person">
-//             <img src={sirHero.src} alt="Dr. Nittin K.A. standing beside a car in Dubai" />
-//           </div> */}
+//           <figure className="framed portrait">
+//             <Media src={fatherPortrait.src} alt="Portrait of Dr. Nittin K.A.'s father" eager />
+//             <figcaption>The Founder of the Legacy<small>Father of Dr. Nittin K.A.</small></figcaption>
+//           </figure>
+//         </div>
+//       </section>
+
+//       <section id="profile" className="section ruled">
+//         <div className="wrap">
+//           <div className="split flip">
+//             <figure className="framed portrait reveal">
+//               <Media src={sirPortrait.src} alt="Portrait of Dr. Nittin K.A." />
+//               <figcaption>Dr. Nittin K.A.<small>Co-Founder &amp; CEO, ONEX Empire</small></figcaption>
+//             </figure>
+//             <div className="reveal">
+//               <p className="kicker">Carrying it forward</p>
+//               <h2>A new generation of <em>global entrepreneur</em></h2>
+//               <p className="body">Dr. Nittin K.A. represents leaders who combine traditional business values with innovation, technology and an international outlook.</p>
+//               <p className="body">His entrepreneurial journey spans multiple industries, including real estate development and brokerage, education, fashion manufacturing, hospitality and emerging digital asset solutions.</p>
+//             </div>
+//           </div>
+//           <ul className="values">
+//             {values.map(([title, text], i) => (
+//               <li key={title} className="reveal" style={delay(i)}><h3>{title}</h3><p>{text}</p></li>
+//             ))}
+//           </ul>
 //         </div>
 //       </section>
 
@@ -472,43 +479,7 @@
 //         </div>
 //       </section>
 
-//       <section className="light section">
-//         <div className="wrap split">
-//           <div className="framed reveal">
-//             <Media src={fatherPortrait.src} alt="Portrait of Dr. Nittin K.A.'s father" className="mono" />
-//           </div>
-//           <div className="reveal">
-//             <p className="kicker">The story begins with family</p>
-//             <h2>A vision that became <em>a lasting foundation.</em></h2>
-//             <p className="body">The entrepreneurial journey began with the vision and initiative of Dr. Nittin K.A.’s father, who laid the foundation of the family’s business legacy. A joint venture with RAS Canada established early foundations that later contributed to ONEX Empire and ONEX Development across Canada and India.</p>
-//             <blockquote>A father’s vision. A family’s continuing journey.</blockquote>
-//           </div>
-//         </div>
-//       </section>
-
-//       <section id="profile" className="light section" style={{ paddingTop: 0 }}>
-//         <div className="wrap">
-//           <div className="split">
-//             <div className="reveal">
-//               <p className="kicker">About</p>
-//               <h2>A new generation of <em>global entrepreneur</em></h2>
-//               <p className="body">Dr. Nittin K.A. represents leaders who combine traditional business values with innovation, technology and an international outlook.</p>
-//               <p className="body">His entrepreneurial journey spans multiple industries, including real estate development and brokerage, education, fashion manufacturing, hospitality and emerging digital asset solutions.</p>
-//             </div>
-//             <div className="framed reveal">
-//               <Media src={sirPortrait.src} alt="Portrait of Dr. Nittin K.A." className="whole" />
-//             </div>
-//           </div>
-//           <ul className="values">
-//             {values.map(([title, text], i) => (
-//               <li key={title} className="reveal" style={delay(i)}><h3>{title}</h3><p>{text}</p></li>
-//             ))}
-//           </ul>
-//         </div>
-//       </section>
-
 //       <section className="edu dark section">
-//         <Media src={images.education} />
 //         <div className="wrap reveal">
 //           <p className="kicker">PPU Group of Colleges · 2008–2015</p>
 //           <h2>Building future generations</h2>
@@ -598,11 +569,10 @@
 //       </section>
 
 //       <section id="contact" className="contact dark section">
-//         <Media src={images.dubai} />
 //         <div className="wrap reveal">
 //           <h2>Build Locally. <em>Scale Globally.</em></h2>
 //           <p>Connect with the ONEX Empire team about partnerships and opportunities.</p>
-//           <a className="btn btn-gold" href={`mailto:${CONTACT_EMAIL}`}>Get in Touch</a>
+//           {/* <a className="btn btn-gold" href={`mailto:${CONTACT_EMAIL}`}>Get in Touch</a> */}
 //         </div>
 //       </section>
 
@@ -742,6 +712,7 @@ html { scroll-behavior: smooth; }
 
 .lg {
   --header: 82px; /* height of your fixed site header */
+  --years: 76px; /* height of the pinned year bar */
   --black: #000;
   --white: #fff;
   --ivory: #fff;
@@ -812,11 +783,12 @@ html { scroll-behavior: smooth; }
 .lg .intro > div > p:not(.kicker) { max-width: 640px; margin: 0 auto 40px; font-size: 18px; color: #000; }
 
 /* Journey */
-.lg .years { display: flex; overflow-x: auto; margin-bottom: 72px; border-block: 1px solid rgba(201,164,92,.25); scrollbar-width: none; }
-.lg .years a { flex: 1 0 96px; padding: 18px; text-align: center; font-family: var(--serif); font-size: 23px; opacity: .55; transition: opacity .3s, color .3s, box-shadow .3s; }
-.lg .years a.on, .lg .years a:hover { opacity: 1; color: var(--gold); box-shadow: inset 0 -2px var(--gold); }
+.lg .years { position: sticky; top: var(--header); z-index: 5; background: #fff; display: flex; overflow-x: auto; margin-bottom: 72px; border-block: 1px solid rgba(201,164,92,.25); scrollbar-width: none; }
+.lg .years a { font-variant-numeric: lining-nums; flex: 1 0 96px; padding: 18px; text-align: center; font-family: var(--serif); font-size: 23px; opacity: .55; transition: opacity .3s, color .3s, box-shadow .3s; }
+.lg .years a:hover { opacity: 1; color: var(--gold); }
+.lg .years a.on { opacity: 1; color: var(--gold); box-shadow: inset 0 -2px var(--gold); }
 .lg .story { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(40px, 7vw, 100px); }
-.lg .stage { position: sticky; top: calc(var(--header) + 32px); align-self: start; height: min(620px, calc(100vh - var(--header) - 64px)); }
+.lg .stage { position: sticky; top: calc(var(--header) + var(--years) + 24px); align-self: start; height: min(620px, calc(100vh - var(--header) - var(--years) - 48px)); }
 .lg .stage .media { position: absolute; inset: 0; opacity: 0; transition: opacity .9s; }
 .lg .stage .media.on { opacity: 1; }
 .lg .stage::after { content: ""; position: absolute; inset: 0; background: linear-gradient(0deg, rgba(9,8,6,.85), transparent 55%); }
@@ -922,7 +894,7 @@ html { scroll-behavior: smooth; }
 .lg .media { background: #fff; }
 .lg .stage .media img, .lg .chapter .media img, .lg .place .media img, .lg .venture .media:not(.whole) img { filter: grayscale(1); }
 .lg .stage::after, .lg .place::after { display: none; }
-.lg .stage b { left: 0; bottom: 0; padding: 0 28px; background: #fff; color: var(--gold); }
+.lg .stage b { left: 16px; bottom: 16px; padding: 10px 24px; background: #fff; color: var(--gold); font-size: clamp(44px, 5vw, 72px); font-variant-numeric: lining-nums; }
 .lg .chapter p { color: #000; }
 .lg .card { background: #fff; border-color: var(--gold); }
 .lg .card p { color: #000; }
@@ -1014,6 +986,13 @@ export default function Page() {
     };
   }, []);
 
+  useEffect(() => {
+    const bar = document.querySelector<HTMLElement>(".lg .years");
+    const link = bar?.children[active] as HTMLElement | undefined;
+    if (!bar || !link) return;
+    bar.scrollTo({ left: link.offsetLeft - (bar.clientWidth - link.clientWidth) / 2, behavior: "smooth" });
+  }, [active]);
+
   return (
     <main className="lg">
       <style>{STYLES}</style>
@@ -1093,7 +1072,7 @@ export default function Page() {
             </div>
             <ol>
               {journey.map((item, i) => (
-                <li key={item.year} id={`year-${item.year}`} data-index={i} className={`chapter ${active === i ? "on" : ""}`} style={{ scrollMarginTop: "30vh" }}>
+                <li key={item.year} id={`year-${item.year}`} data-index={i} className={`chapter ${active === i ? "on" : ""}`} style={{ scrollMarginTop: "calc(var(--header) + var(--years) + 24px)" }}>
                   <Media src={item.image} alt={item.title} />
                   <span>{item.year}</span>
                   <h3>{item.title}</h3>

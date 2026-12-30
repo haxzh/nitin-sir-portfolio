@@ -603,7 +603,7 @@ function Footer() {
 }
 
 export default function RecognitionPage({ basePath = "/latest-news", detailSlug = null }) {
-  const [activeSection, setActiveSection] = useState("Blog");
+  const [activeSection, setActiveSection] = useState("All");
   const [query, setQuery] = useState("");
   const [limit, setLimit] = useState(PAGE_SIZE);
   const [openGallery, setOpenGallery] = useState<Article | null>(null);

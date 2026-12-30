@@ -357,6 +357,7 @@ const menus = [
             { label: "Hospitality", href: "https://sevenseashotel.com/" },
             { label: "Financial Services", href: "https://onestockacademy.com/" },
             { label: "Consulting", href: "https://www.onexholding.com/" },
+            { label: "Events & Experiences", href: "https://onexeventz.com/" },
           ],
         },
         {
