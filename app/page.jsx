@@ -1,11 +1,10 @@
 import Navbar from "./_components/Navbar/page";
 import Footer from "./_components/Footer";
 import Hero from "./_components/Homepage/page";
-import LenisProvider from "./_components/LenisProvider";
 
 export default function HomePage() {
   return (
-    <LenisProvider>
+    <>
       <Navbar />
       <div className="page-preview" id="home">
         <Hero />
@@ -29,6 +28,6 @@ export default function HomePage() {
         </section>
       </div>
       <Footer />
-    </LenisProvider>
+    </>
   );
 }

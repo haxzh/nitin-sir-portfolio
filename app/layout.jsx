@@ -1,6 +1,7 @@
 import "lenis/dist/lenis.css";
 import "./_styles/index.css";
 import "./_components/Admin/admin.css";
+import LenisProvider from "./_components/LenisProvider";
 
 export const metadata = {
   title: "Dr. Nittin K.A. | Building Global Legacies",
@@ -10,7 +11,9 @@ export const metadata = {
 export default function RootLayout({ children }) {
   return (
     <html lang="en">
-      <body>{children}</body>
+      <body>
+        <LenisProvider>{children}</LenisProvider>
+      </body>
     </html>
   );
 }
