@@ -51,11 +51,11 @@ const milestones = [
 ];
 
 const css = `
-.gp { background: #fff; color: #000; line-height: 1.65; }
+.gp { --nav-height: 82px; --section-space: clamp(48px, 6vw, 80px); padding-top: var(--nav-height); background: #fff; color: #000; line-height: 1.65; }
 .gp * { box-sizing: border-box; }
 .gp h1, .gp h2, .gp h3, .gp p { margin: 0; color: inherit; }
 .gp-wrap { width: min(1200px, calc(100% - 40px)); margin: 0 auto; }
-.gp-hero { padding: 140px 0 72px; text-align: center; }
+.gp-hero { padding-block: var(--section-space); text-align: center; }
 .gp .gp-eyebrow { color: #b8934a; font-size: 0.75rem; font-weight: 700; letter-spacing: 0.24em; text-transform: uppercase; }
 .gp h1 { font-size: clamp(2.6rem, 7vw, 5.4rem); line-height: 1.05; margin: 18px 0 24px; }
 .gp em { color: #b8934a; }
@@ -63,7 +63,8 @@ const css = `
 .gp-stats { display: grid; grid-template-columns: repeat(3, 1fr); border-block: 1px solid #b8934a; text-align: center; }
 .gp-stats div { padding: 34px 16px; }
 .gp-stats strong { display: block; font-size: 2.6rem; line-height: 1.2; color: #b8934a; }
-.gp-section { padding: 88px 0; }
+.gp-section { padding-block: var(--section-space); }
+.gp-section + .gp-section { padding-top: 0; }
 .gp h2 { font-size: clamp(2rem, 4vw, 3rem); line-height: 1.15; margin: 10px 0 40px; }
 .gp-hubs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
 .gp-hub { overflow: hidden; border: 1px solid #b8934a; }
@@ -77,15 +78,14 @@ const css = `
 .gp-markets li { border: 1px solid #b8934a; padding: 24px 16px; text-align: center; font-weight: 700; }
 .gp-row { display: grid; grid-template-columns: 140px 1fr; gap: 24px; padding: 26px 0; border-top: 1px solid rgba(184,147,74,.4); }
 .gp-row strong { color: #b8934a; font-size: 1.6rem; line-height: 1.2; }
-.gp-cta { text-align: center; padding: 80px 20px 96px; border-top: 1px solid #b8934a; }
+.gp-cta { text-align: center; padding: var(--section-space) 20px; border-top: 1px solid #b8934a; }
 .gp-cta a { display: inline-block; background: #b8934a; color: #000; padding: 15px 34px; font-weight: 700; text-decoration: none; }
 @media (max-width: 900px) {
   .gp-hubs { grid-template-columns: 1fr; }
   .gp-markets { grid-template-columns: repeat(2, 1fr); }
   .gp-stats { grid-template-columns: 1fr; }
-  .gp-hero { padding-top: 110px; }
-  .gp-section { padding: 60px 0; }
 }
+@media (max-width: 860px) { .gp { --nav-height: 68px; } }
 @media (max-width: 500px) { .gp-row { grid-template-columns: 1fr; gap: 8px; } }
 `;
 
@@ -136,7 +136,7 @@ export default function GlobalPresencePage() {
         </div>
       </section>
 
-      <section className="gp-section" style={{ paddingTop: 0 }}>
+      <section className="gp-section">
         <div className="gp-wrap">
           <p className="gp-eyebrow">International Reach</p>
           <h2>Markets we serve</h2>
@@ -146,7 +146,7 @@ export default function GlobalPresencePage() {
         </div>
       </section>
 
-      <section className="gp-section" style={{ paddingTop: 0 }}>
+      <section className="gp-section">
         <div className="gp-wrap">
           <p className="gp-eyebrow">Expansion</p>
           <h2>How the footprint grew</h2>

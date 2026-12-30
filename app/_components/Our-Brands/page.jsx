@@ -27,7 +27,7 @@ const brands = [
 ];
 
 const css = `
-.ob { background: #fff; color: #000; min-height: 100vh; padding: 140px 0 96px; line-height: 1.65; }
+.ob { --nav-height: 82px; --section-space: clamp(48px, 6vw, 80px); background: #fff; color: #000; padding: calc(var(--nav-height) + var(--section-space)) 0 var(--section-space); line-height: 1.65; }
 .ob * { box-sizing: border-box; }
 .ob h1, .ob h2, .ob p { margin: 0; }
 .ob-wrap { width: min(1200px, calc(100% - 40px)); margin: 0 auto; }
@@ -43,7 +43,8 @@ const css = `
 .ob h2 { font-size: 1.5rem; color: #000; }
 .ob-link { margin-top: auto; padding-top: 12px; font-weight: 700; }
 @media (max-width: 900px) { .ob-grid { grid-template-columns: repeat(2, 1fr); } }
-@media (max-width: 600px) { .ob-grid { grid-template-columns: 1fr; } .ob { padding-top: 110px; } }
+@media (max-width: 600px) { .ob-grid { grid-template-columns: 1fr; } }
+@media (max-width: 860px) { .ob { --nav-height: 68px; } }
 `;
 
 export default function OurBrandPage() {

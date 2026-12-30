@@ -597,10 +597,6 @@
 "use client";
 
 import { useEffect, useState, type CSSProperties, type ReactNode, type SyntheticEvent } from "react";
-import sirPortrait from "../../_assets/Image/nittin-portrait.jpg";
-import assetsCard from "../../_assets/Image/onex-assets-card.jpg";
-import partnersImage from "../../_assets/Image/onex-partners.jpg";
-import foundationPoster from "../../_assets/Image/onex-foundation.jpg";
 import fatherPortrait from "../../_assets/Image/fatherimage.jpg";
 
 /* ───────────────────────── Images ───────────────────────── */
@@ -616,7 +612,6 @@ const images = {
   toronto: unsplash("1517935706615-2717063c2225"), // Toronto
   boardroom: unsplash("1556761175-b413da4baf72"), // Business meeting
   digital: unsplash("1639762681485-074b7f938ba0"), // Digital network
-  property: unsplash("1600596542815-ffad4c1539a9"), // Luxury property
   dubai: unsplash("1518684079-3c830dcef090"), // Dubai
   india: unsplash("1524492412937-b28074a5d7da"), // India
 };
@@ -635,13 +630,6 @@ const nav = [
   ["Foundation", "#foundation"],
 ];
 
-const values = [
-  ["Enterprise", "A Marwari business family background that shaped an early understanding of entrepreneurship."],
-  ["Relationships", "Trust and international collaboration at the heart of a long-term family business journey."],
-  ["Resilience", "A journey that has evolved across industries, institutions and countries."],
-  ["Long-term Value", "Build, create value, and strategically move forward toward the next opportunity."],
-];
-
 const journey = [
   { year: "1981", title: "Traditional Roots", image: images.rajasthan, text: "Born and raised in Rajasthan, India, into a Marwari business family deeply rooted in enterprise, relationships, resilience and long-term value creation. His early exposure to the family's traditional business environment gave him an understanding of entrepreneurship from an early age." },
   { year: "2000", title: "Building the Next Chapter", image: images.enterprise, text: "The entrepreneurial journey began with the vision and initiative of Dr. Nittin K.A.'s father, who laid the foundation of the family's business legacy. A joint venture with RAS Canada established early foundations that later contributed to the growth of ONEX Empire and ONEX Development across Canada and India." },
@@ -651,57 +639,13 @@ const journey = [
   { year: "2025", title: "Digital Assets", image: images.digital, text: "OneX Assets: a VARA-licensed digital asset platform based in Dubai, covering asset trading, tokenized gold and fractional real estate ownership." },
 ];
 
-const industries = ["Real Estate", "Brokerage", "Education", "Fashion Manufacturing", "Hospitality", "Digital Assets"];
-
 const colleges = ["PPIMT", "PPIPS", "PPIFT", "PPCE", "Parnami Global School"];
-
-const ventures = [
-  {
-    name: "ONEX Properties",
-    tag: "Global Real Estate Brokerage",
-    image: images.property,
-    fit: "",
-    text: "A technology-driven global real estate brokerage founded to connect property opportunities, investors and real estate professionals across international markets.",
-    points: ["Technology-first approach with deep market expertise", "Built to operate seamlessly across borders", "Access to opportunities once fragmented across regions, languages and regulatory systems", "Global HQ in Canada, operational hub in Dubai"],
-  },
-  {
-    name: "ONEX Partners",
-    tag: "Real Estate Affiliate Network",
-    image: partnersImage.src,
-    fit: "whole",
-    text: "A technology-driven affiliate network that enables agents, brokers and independent referrers worldwide to earn by directing international buyers toward high-ticket Dubai property developments.",
-    points: ["Extension of the ONEX Properties global brokerage", "No need to relocate or hold local licensing", "ONEX Partnerships Portal manages the referral ecosystem", "13,000+ active broker network partners"],
-  },
-  {
-    name: "ONEX Assets",
-    tag: "Digital Asset Platform",
-    image: assetsCard.src,
-    fit: "whole card-white",
-    text: "A VARA-licensed digital asset platform headquartered in Dubai, with a presence extending to India and Canada.",
-    points: ["Asset trading and tokenized gold", "Fractional real estate ownership", "Blockchain technology, including the XDC Network", "Premium real estate investment from as little as AED 500"],
-  },
-];
-
-const pillars = [
-  ["Build Locally, Scale Globally", "Build your business your way with the support of a global brand, a collaborative community and scalable systems tailored for success in any market."],
-  ["More Than Commission", "Grow your income and impact through equity opportunities and performance-based rewards that recognize leadership, collaboration and long-term value creation."],
-  ["Elevate Through Innovation", "An AI-powered platform simplifies onboarding, marketing, transactions and payouts, so you can focus on clients, growth and your brand."],
-];
-
-const pipeline = [
-  ["Referral", "Partners direct international buyers to Dubai developments."],
-  ["Lead", "The dedicated CRM application tracks every lead."],
-  ["Transaction", "Partners get full visibility into their pipeline."],
-  ["Payout", "Payouts are tracked through to the closed deal."],
-];
 
 const locations = [
   { country: "Canada", role: "Global Headquarters", image: images.toronto, text: "A stable, internationally trusted base anchoring corporate governance, operations and international strategy." },
   { country: "Dubai, UAE", role: "Operational Hub", image: images.dubai, text: "Major operational hub and global brand launch centre, driving regional growth and expansion into the wider Middle East." },
   { country: "India", role: "Roots & Presence", image: images.india, text: "Where the journey began, with a continuing presence through ONEX Development and ONEX Assets." },
 ];
-
-const causes = ["Community Welfare", "Rural Computer Education", "Environmental Activities", "Raktdaan", "Sight", "Pride of Athletes"];
 
 /* ───────────────────────── Styles ───────────────────────── */
 
@@ -713,6 +657,7 @@ html { scroll-behavior: smooth; }
 .lg {
   --header: 82px; /* height of your fixed site header */
   --years: 76px; /* height of the pinned year bar */
+  --section-space: clamp(48px, 6vw, 80px);
   --black: #000;
   --white: #fff;
   --ivory: #fff;
@@ -738,7 +683,10 @@ html { scroll-behavior: smooth; }
 .lg :focus-visible { outline: 2px solid var(--gold); outline-offset: 4px; }
 .lg section[id] { scroll-margin-top: var(--header); }
 .lg .wrap { width: min(1240px, 100% - 40px); margin-inline: auto; }
-.lg .section { padding-block: clamp(80px, 10vw, 150px); }
+.lg .section { padding-block: var(--section-space); }
+.lg .hero { padding-block: var(--section-space); }
+.lg .hero + .section,
+.lg .section + .section:not(.edu):not(.contact) { padding-top: 0; }
 .lg .light { background: var(--ivory); color: var(--ink); }
 .lg .dark { background: #fff; color: #000; }
 
@@ -759,7 +707,6 @@ html { scroll-behavior: smooth; }
 .lg .btn-line:hover { background: var(--gold); color: #14100a; }
 
 /* Hero and portraits */
-.lg .hero { padding-block: clamp(56px, 7vw, 104px); }
 .lg .hero h1 { margin-block: 24px 28px; font-size: clamp(60px, 8vw, 118px); line-height: .92; letter-spacing: -0.03em; }
 .lg .hero h1 em { display: block; }
 .lg .hero .body { max-width: 540px; font-size: 17px; }
@@ -858,7 +805,7 @@ html { scroll-behavior: smooth; }
 
 /* Global */
 .lg .places { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
-.lg .place { position: relative; display: flex; align-items: flex-end; min-height: 540px; color: var(--ivory); }
+.lg .place { position: relative; display: flex; align-items: flex-end; color: var(--ivory); }
 .lg .place > .media { position: absolute; inset: 0; }
 .lg .place::after { content: ""; position: absolute; inset: 0; background: linear-gradient(0deg, rgba(9,8,6,.95), rgba(9,8,6,.35) 55%, transparent); }
 .lg .place > div:last-child { position: relative; z-index: 1; padding: 34px; }
@@ -904,7 +851,6 @@ html { scroll-behavior: smooth; }
 .lg .edu, .lg .contact, .lg footer { border-top: 1px solid rgba(201,164,92,.4); }
 
 @media (max-width: 960px) {
-  .lg { --header: 68px; }
   .lg .split, .lg .split.flip, .lg .venture, .lg .venture:nth-of-type(even) { grid-template-columns: 1fr; }
   .lg .venture:nth-of-type(even) > .media { order: 0; }
   .lg .values, .lg .flow { grid-template-columns: repeat(2, 1fr); }
@@ -914,6 +860,9 @@ html { scroll-behavior: smooth; }
   .lg .stage { display: none; }
   .lg .chapter { min-height: 0; margin-bottom: 64px; opacity: 1; }
   .lg .chapter .media { display: block; aspect-ratio: 4 / 3; margin-bottom: 22px; }
+}
+@media (max-width: 860px) {
+  .lg { --header: 68px; }
 }
 @media (max-width: 560px) {
   .lg .hero h1 { font-size: clamp(54px, 17vw, 84px); }
@@ -1016,36 +965,6 @@ export default function Page() {
         </div>
       </section>
 
-      <section id="profile" className="section ruled">
-        <div className="wrap">
-          <div className="split flip">
-            <figure className="framed portrait reveal">
-              <Media src={sirPortrait.src} alt="Portrait of Dr. Nittin K.A." />
-              <figcaption>Dr. Nittin K.A.<small>Co-Founder &amp; CEO, ONEX Empire</small></figcaption>
-            </figure>
-            <div className="reveal">
-              <p className="kicker">Carrying it forward</p>
-              <h2>A new generation of <em>global entrepreneur</em></h2>
-              <p className="body">Dr. Nittin K.A. represents leaders who combine traditional business values with innovation, technology and an international outlook.</p>
-              <p className="body">His entrepreneurial journey spans multiple industries, including real estate development and brokerage, education, fashion manufacturing, hospitality and emerging digital asset solutions.</p>
-            </div>
-          </div>
-          <ul className="values">
-            {values.map(([title, text], i) => (
-              <li key={title} className="reveal" style={delay(i)}><h3>{title}</h3><p>{text}</p></li>
-            ))}
-          </ul>
-        </div>
-      </section>
-
-      <div className="dark">
-        <ul className="wrap industries" aria-label="Industries">
-          {industries.map((industry) => <li key={industry}>{industry}</li>)}
-        </ul>
-      </div>
-
-
-
       <section id="about" className="intro light section">
         <div className="wrap reveal">
           <p className="kicker">Honouring the past. Building what comes next.</p>
@@ -1095,50 +1014,6 @@ export default function Page() {
         </div>
       </section>
 
-      <section id="ventures" className="light section">
-        <div className="wrap">
-          <Heading label="Ventures" title={<>The ONEX <em>ecosystem</em></>} text="Real estate, partnerships and digital assets, connected across international markets." />
-          {ventures.map((venture, i) => (
-            <article key={venture.name} className="venture zoom reveal">
-              <Media src={venture.image} alt={venture.name} className={venture.fit} />
-              <div>
-                <p className="kicker">0{i + 1} · {venture.tag}</p>
-                <h3>{venture.name}</h3>
-                <p className="body">{venture.text}</p>
-                <ul>
-                  {venture.points.map((point) => <li key={point}>{point}</li>)}
-                </ul>
-              </div>
-            </article>
-          ))}
-        </div>
-      </section>
-
-      <section id="programme" className="dark section">
-        <div className="wrap">
-          <Heading label="ONEX Partners Programme" title={<>Your Future, <em>Unlocked with ONEX</em></>} text="A borderless model built for agents. With global reach, multiple income streams and powerful virtual tools, ONEX gives you the freedom to grow your business your way, anywhere." />
-          <div className="cards">
-            {pillars.map(([title, text], i) => (
-              <div key={title} className="card reveal">
-                <span>0{i + 1}</span>
-                <h3>{title}</h3>
-                <p>{text}</p>
-              </div>
-            ))}
-          </div>
-          <h3 className="flow-title reveal">From first referral to closed deal</h3>
-          <ol className="flow">
-            {pipeline.map(([title, text], i) => (
-              <li key={title} className="reveal" style={delay(i)}>
-                <small>STEP {i + 1}</small>
-                <h4>{title}</h4>
-                <p>{text}</p>
-              </li>
-            ))}
-          </ol>
-        </div>
-      </section>
-
       <section id="global" className="light section">
         <div className="wrap">
           <Heading label="Global Structure" title={<>Three countries, <em>one vision</em></>} />
@@ -1153,22 +1028,6 @@ export default function Page() {
                 </div>
               </article>
             ))}
-          </div>
-        </div>
-      </section>
-
-      <section id="foundation" className="light section" style={{ paddingTop: 0 }}>
-        <div className="wrap split">
-          <div>
-            <Heading label="ONEX Foundation" title={<>6 Causes. <em>10,000+ Lives Changed.</em></>} text="Established to address pressing gaps facing underserved communities: limited access to digital skills, inadequate community support systems and the growing need for environmental stewardship." />
-            <ul className="causes">
-              {causes.map((cause, i) => (
-                <li key={cause} className="reveal"><small>0{i + 1}</small>{cause}</li>
-              ))}
-            </ul>
-          </div>
-          <div className="framed reveal">
-            <Media src={foundationPoster.src} alt="ONEX Foundation: 6 causes, 10,000+ lives changed" className="whole" />
           </div>
         </div>
       </section>

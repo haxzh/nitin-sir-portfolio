@@ -198,7 +198,7 @@ const awards = [
 const css = `
 @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Manrope:wght@400;500;700&display=swap');
 
-.fd { --gold: #b8934a; --line: rgba(184,147,74,.38); --serif: 'Cormorant Garamond', Georgia, serif; background: #fff; color: #000; font-family: 'Manrope', system-ui, sans-serif; line-height: 1.75; overflow-x: clip; }
+.fd { --gold: #b8934a; --line: rgba(184,147,74,.38); --serif: 'Cormorant Garamond', Georgia, serif; --nav-height: 82px; --section-space: clamp(48px, 6vw, 80px); padding-top: var(--nav-height); background: #fff; color: #000; font-family: 'Manrope', system-ui, sans-serif; line-height: 1.75; overflow-x: clip; }
 .fd * { box-sizing: border-box; }
 .fd h1, .fd h2, .fd h3, .fd p, .fd blockquote { margin: 0; color: inherit; }
 .fd h1, .fd h2, .fd h3 { font-family: var(--serif); font-weight: 500; text-wrap: balance; }
@@ -208,7 +208,7 @@ const css = `
 .fd .fd-eyebrow { display: inline-flex; align-items: center; gap: 14px; color: var(--gold); font-size: .7rem; font-weight: 700; letter-spacing: .32em; text-transform: uppercase; }
 .fd-eyebrow::before { content: ""; width: 36px; height: 1px; background: currentColor; }
 
-.fd-hero { display: grid; grid-template-columns: 1.05fr .95fr; gap: clamp(40px, 6vw, 96px); align-items: center; padding: 150px 0 110px; }
+.fd-hero { display: grid; grid-template-columns: 1.05fr .95fr; gap: clamp(40px, 6vw, 96px); align-items: center; padding-block: var(--section-space); }
 .fd h1 { font-size: clamp(3.8rem, 9vw, 8rem); line-height: .92; letter-spacing: -.025em; margin: 28px 0 32px; }
 .fd h1 em { display: block; }
 .fd-lead { max-width: 500px; font-size: 1.08rem; }
@@ -224,7 +224,8 @@ const css = `
 .fd-stats strong { display: block; font-family: var(--serif); font-size: clamp(2.8rem, 5vw, 4.4rem); font-weight: 500; line-height: 1; color: var(--gold); }
 .fd-stats span { display: block; margin-top: 10px; font-size: .72rem; letter-spacing: .2em; text-transform: uppercase; }
 
-.fd-section { padding: clamp(80px, 10vw, 140px) 0; }
+.fd-section { padding-block: var(--section-space); }
+.fd-section:not(.fd-yatra-section) + .fd-section:not(.fd-yatra-section) { padding-top: 0; }
 .fd-head { text-align: center; margin-bottom: 72px; }
 .fd h2 { font-size: clamp(2.8rem, 5.6vw, 5rem); line-height: 1.02; margin-top: 20px; }
 
@@ -276,7 +277,9 @@ const css = `
 @media (max-width: 1000px) {
   .fd-hero, .fd-causes, .fd-yatra, .fd-card:first-child { grid-template-columns: 1fr; }
   .fd-grid, .fd-awards { grid-template-columns: repeat(2, 1fr); }
-  .fd-hero { padding: 120px 0 80px; }
+}
+@media (max-width: 860px) {
+  .fd { --nav-height: 68px; }
 }
 @media (max-width: 600px) {
   .fd-causes ol { grid-template-columns: 1fr; }

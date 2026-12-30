@@ -371,10 +371,10 @@ const menus = [
       ],
     ],
   },
-  {
-    label: "Our Legacy",
-    href: "/legacy",
-  },
+  // {
+  //   label: "Our Legacy",
+  //   href: "/legacy",
+  // },
 ];
 
 export default function Navbar({
