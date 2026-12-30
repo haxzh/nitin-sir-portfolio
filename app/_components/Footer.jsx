@@ -21,17 +21,6 @@ export default function Footer() {
             <div className="footer-social-icons" aria-label="Social media links">
               <a
                 className="footer-social-icon"
-                href="https://x.com/nitin5512"
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="Dr. Nittin K.A. on X"
-              >
-                <svg viewBox="0 0 24 24" aria-hidden="true">
-                  <path d="M18.901 1.153h3.68l-8.04 9.19 9.457 12.504h-7.406l-5.8-7.584-6.64 7.584H.467l8.6-9.83L0 1.153h7.594l5.243 6.93zm-1.29 19.494h2.039L6.486 3.238H4.298z" />
-                </svg>
-              </a>
-              <a
-                className="footer-social-icon"
                 href="https://www.linkedin.com/in/nittinka"
                 target="_blank"
                 rel="noopener noreferrer"

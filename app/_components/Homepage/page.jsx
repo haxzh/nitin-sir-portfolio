@@ -77,23 +77,6 @@ const newsStories = [
   },
 ];
 
-const latestNewsPosts = [
-  {
-    date: "December 18, 2026",
-    dateTime: "2026-12-18",
-    text: "Building a more connected future through purposeful partnerships and ideas that create lasting value.",
-    image: "https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&fit=crop&w=1000&q=85",
-    alt: "People connecting outdoors",
-  },
-  {
-    date: "December 12, 2026",
-    dateTime: "2026-12-12",
-    text: "A milestone is made meaningful by the people and communities who make it possible.",
-    image: "https://images.unsplash.com/photo-1511632765486-a01980e01a18?auto=format&fit=crop&w=1000&q=85",
-    alt: "Community members gathered together",
-  },
-];
-
 const latestNewsStories = [
   {
     category: "INNOVATION",
@@ -413,25 +396,15 @@ export default function Hero() {
             <h2 id="news-heading">Latest News</h2>
           </div>
           <div className="latest-news-feed-grid" ref={latestNewsGridRef}>
-            <div className="news-social-feed" aria-label="Recent group updates">
-              {latestNewsPosts.map((post) => (
-                <a
-                  className="news-social-card scroll-reveal-card"
-                  href="/latest-news"
-                  aria-label={`Read group update from ${post.date}`}
-                  key={post.dateTime}
-                >
-                  <div className="news-social-byline">
-                    <span className="news-social-avatar" aria-hidden="true">O</span>
-                    <span>
-                      <strong>ONEX Group</strong>
-                      <time dateTime={post.dateTime}>{post.date}</time>
-                    </span>
-                  </div>
-                  <p>{post.text}</p>
-                  <img src={post.image} alt={post.alt} loading="lazy" />
-                </a>
-              ))}
+            <div className="news-social-feed" aria-label="LinkedIn posts from Dr. Nittin K.A.">
+              <iframe
+                className="news-linkedin-post"
+                src="https://www.linkedin.com/embed/feed/update/urn:li:activity:7521827953622609921"
+                title="Dr. Nittin K.A. LinkedIn post about consistency and leadership"
+                loading="lazy"
+                allowFullScreen
+                scrolling="no"
+              />
             </div>
             <div className="news-featured-feed" aria-label="Featured news stories">
               {latestNewsStories.map((story) => (
