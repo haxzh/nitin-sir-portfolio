@@ -77,6 +77,29 @@ const newsStories = [
   },
 ];
 
+const linkedinPosts = [
+  {
+    activityId: "7521827953622609921",
+    title: "Dr. Nittin K.A. LinkedIn post about consistency and leadership",
+  },
+  {
+    activityId: "7521188535580725248",
+    title: "Dr. Nittin K.A. LinkedIn post about networking in Dubai",
+  },
+  {
+    activityId: "7519375467330678784",
+    title: "Dr. Nittin K.A. LinkedIn post about Dubai founders and taxation",
+  },
+  {
+    activityId: "7518289865415925760",
+    title: "Dr. Nittin K.A. LinkedIn post about the Dubai 2040 urban plan",
+  },
+  {
+    activityId: "7516846709021470721",
+    title: "Dr. Nittin K.A. LinkedIn post about business growth in Dubai",
+  },
+];
+
 const latestNewsStories = [
   {
     category: "INNOVATION",
@@ -397,14 +420,17 @@ export default function Hero() {
           </div>
           <div className="latest-news-feed-grid" ref={latestNewsGridRef}>
             <div className="news-social-feed" aria-label="LinkedIn posts from Dr. Nittin K.A.">
-              <iframe
-                className="news-linkedin-post"
-                src="https://www.linkedin.com/embed/feed/update/urn:li:activity:7521827953622609921"
-                title="Dr. Nittin K.A. LinkedIn post about consistency and leadership"
-                loading="lazy"
-                allowFullScreen
-                scrolling="no"
-              />
+              {linkedinPosts.map((post) => (
+                <iframe
+                  className="news-linkedin-post"
+                  src={`https://www.linkedin.com/embed/feed/update/urn:li:activity:${post.activityId}`}
+                  title={post.title}
+                  loading="lazy"
+                  allowFullScreen
+                  scrolling="no"
+                  key={post.activityId}
+                />
+              ))}
             </div>
             <div className="news-featured-feed" aria-label="Featured news stories">
               {latestNewsStories.map((story) => (
