@@ -597,6 +597,7 @@
 "use client";
 
 import { useEffect, useState, type CSSProperties, type ReactNode, type SyntheticEvent } from "react";
+import Footer from "../Footer";
 import fatherPortrait from "../../_assets/Image/fatherimage.jpg";
 
 /* ───────────────────────── Images ───────────────────────── */
@@ -621,14 +622,14 @@ const images = {
 // Replace with the real contact address before publishing
 const CONTACT_EMAIL = "your-email@example.com";
 
-const nav = [
-  ["About", "#about"],
-  ["Journey", "#journey"],
-  ["Ventures", "#ventures"],
-  ["Partners", "#programme"],
-  ["Global", "#global"],
-  ["Foundation", "#foundation"],
-];
+// const nav = [
+//   ["About", "#about"],
+//   ["Journey", "#journey"],
+//   ["Ventures", "#ventures"],
+//   ["Partners", "#programme"],
+//   ["Global", "#global"],
+//   ["Foundation", "#foundation"],
+// ];
 
 const journey = [
   { year: "1981", title: "Traditional Roots", image: images.rajasthan, text: "Born and raised in Rajasthan, India, into a Marwari business family deeply rooted in enterprise, relationships, resilience and long-term value creation. His early exposure to the family's traditional business environment gave him an understanding of entrepreneurship from an early age." },
@@ -723,7 +724,7 @@ html { scroll-behavior: smooth; }
 .lg .venture .media.card-white { background: #fff; }
 
 /* Intro */
-.lg .intro { text-align: center; }
+.lg .intro { padding-bottom: 0; text-align: center; }
 .lg .intro .kicker { justify-content: center; }
 .lg .intro h2 { margin-block: 30px; font-size: clamp(44px, 6.6vw, 96px); }
 .lg .intro em, .lg .light h2 em { color: var(--gold-dark); }
@@ -943,7 +944,8 @@ export default function Page() {
   }, [active]);
 
   return (
-    <main className="lg">
+    <>
+    <main className="lg" id="home">
       <style>{STYLES}</style>
 
       <section id="top" className="hero">
@@ -965,23 +967,23 @@ export default function Page() {
         </div>
       </section>
 
-      <section id="about" className="intro light section">
+      {/* <section id="about" className="intro light section">
         <div className="wrap reveal">
           <p className="kicker">Honouring the past. Building what comes next.</p>
           <h2>A legacy shaped by <br /><em>generations of enterprise.</em></h2>
           <p>A family business legacy, an early understanding of entrepreneurship and a vision to build across borders. Discover the milestones that shaped Dr. Nittin K.A.’s journey.</p>
           <a className="btn btn-line" href="#journey">Explore the timeline <span aria-hidden="true">↓</span></a>
         </div>
-      </section>
+      </section> */}
 
       <section id="journey" className="dark section">
         <div className="wrap">
           <Heading label="The Journey" title={<>From Rajasthan to a <em>global enterprise</em></>} />
-          <nav className="years" aria-label="Jump to a year in the journey">
+          {/* <nav className="years" aria-label="Jump to a year in the journey">
             {journey.map(({ year }, i) => (
               <a key={year} href={`#year-${year}`} className={active === i ? "on" : ""}>{year}</a>
             ))}
-          </nav>
+          </nav> */}
           <div className="story">
             <div className="stage" aria-hidden="true">
               {journey.map((item, i) => (
@@ -1003,7 +1005,7 @@ export default function Page() {
         </div>
       </section>
 
-      <section className="edu dark section">
+      {/* <section className="edu dark section">
         <div className="wrap reveal">
           <p className="kicker">PPU Group of Colleges · 2008–2015</p>
           <h2>Building future generations</h2>
@@ -1012,9 +1014,9 @@ export default function Page() {
             {colleges.map((college) => <li key={college}>{college}</li>)}
           </ul>
         </div>
-      </section>
+      </section> */}
 
-      <section id="global" className="light section">
+      {/* <section id="global" className="light section">
         <div className="wrap">
           <Heading label="Global Structure" title={<>Three countries, <em>one vision</em></>} />
           <div className="places">
@@ -1030,7 +1032,7 @@ export default function Page() {
             ))}
           </div>
         </div>
-      </section>
+      </section> */}
 
       <section id="contact" className="contact dark section">
         <div className="wrap reveal">
@@ -1040,20 +1042,11 @@ export default function Page() {
         </div>
       </section>
 
-      <footer className="dark">
-        <div className="wrap">
-          <div className="foot">
-            <div>
-              <strong>Dr. Nittin K.A.</strong>
-              <span>Co-Founder &amp; CEO, ONEX Empire</span>
-            </div>
-            <nav>
+      {/* <nav>
               {nav.map(([name, href]) => <a key={href} href={href}>{name}</a>)}
-            </nav>
-          </div>
-          <p className="copy">© 2026 ONEX Empire. All rights reserved.</p>
-        </div>
-      </footer>
+            </nav> */}
     </main>
+    <Footer />
+    </>
   );
 }
