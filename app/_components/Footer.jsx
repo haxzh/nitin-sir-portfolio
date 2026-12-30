@@ -32,7 +32,7 @@ export default function Footer() {
               </a>
               <a
                 className="footer-social-icon"
-                href="https://www.linkedin.com/in/haxzh"
+                href="https://www.linkedin.com/in/nittinka"
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="Dr. Nittin K.A. on LinkedIn"

@@ -164,9 +164,35 @@
 import Footer from "../_components/Footer";
 import Navbar from "../_components/Navbar/page";
 
-import foundationPoster from "../_assets/Image/onex-foundation.jpg";
+import foundationPoster from "./images/onex-foundation.2682mlqywbpvf.jpg";
+import foundationHero from "./images/foundation.png";
+import a5Image from "./images/a5.png";
+import a6Image from "./images/a6.png";
+import a7Image from "./images/a7.png";
+import a8Image from "./images/a8.png";
+import a9Image from "./images/a9.png";
+import a11Image from "./images/a11.png";
+import a12Image from "./images/a12.png";
+import a16Image from "./images/a16.png";
+import a17Image from "./images/a17.png";
+import a18Image from "./images/a18.png";
+import a19Image from "./images/a19.png";
 
-const site = (name) => `https://www.nittinka.com/images/${name}.png`;
+const localImages = {
+  foundation: foundationHero.src,
+  a5: a5Image.src,
+  a6: a6Image.src,
+  a7: a7Image.src,
+  a8: a8Image.src,
+  a9: a9Image.src,
+  a11: a11Image.src,
+  a12: a12Image.src,
+  a16: a16Image.src,
+  a17: a17Image.src,
+  a18: a18Image.src,
+  a19: a19Image.src,
+};
+const site = (name) => localImages[name];
 const stock = (id) => `https://images.unsplash.com/photo-${id}?auto=format&fit=crop&q=80&w=800`;
 
 export const metadata = {

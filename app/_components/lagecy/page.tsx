@@ -979,11 +979,11 @@ export default function Page() {
       <section id="journey" className="dark section">
         <div className="wrap">
           <Heading label="The Journey" title={<>From Rajasthan to a <em>global enterprise</em></>} />
-          {/* <nav className="years" aria-label="Jump to a year in the journey">
+          <nav className="years" aria-label="Jump to a year in the journey">
             {journey.map(({ year }, i) => (
               <a key={year} href={`#year-${year}`} className={active === i ? "on" : ""}>{year}</a>
             ))}
-          </nav> */}
+          </nav>
           <div className="story">
             <div className="stage" aria-hidden="true">
               {journey.map((item, i) => (
