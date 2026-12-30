@@ -1,13 +1,13 @@
 import Navbar from "./_components/Navbar/page";
 import Footer from "./_components/Footer";
-import Hero from "./_components/Homepage/page";
+import Homepage from "./_components/Homepage/page";
 
 export default function HomePage() {
   return (
     <>
       <Navbar />
       <div className="page-preview" id="home">
-        <Hero />
+        <Homepage />
         <section className="closing-story" aria-labelledby="closing-story-heading">
           <img
             className="closing-story-image"

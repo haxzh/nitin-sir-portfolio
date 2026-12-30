@@ -40,7 +40,8 @@ import award1 from "../../_assets/Image/award1.png";
 import award2 from "../../_assets/Image/award2.jpeg";
 // import award3 from "../../_assets/Image/award3.png";
 import award4 from "../../_assets/Image/award4.png";
-import banner1 from "../../_assets/Image/banner1.png"
+import banner1 from "../../_assets/Image/banner1.png";
+// import banner1 from "../../_assets/Image/banner1.png"
 
 const awardImages = [
   award3.src,
