@@ -14,22 +14,28 @@ const stats = [
 
 const hubs = [
   {
-    code: "CA",
+    // code: "CA",
     country: "Canada",
+    image: "https://images.unsplash.com/photo-1517935706615-2717063c2225?auto=format&fit=crop&w=1200&q=85",
+    imageAlt: "Toronto skyline beside Lake Ontario",
     role: "Global Headquarters",
     text: "A stable, internationally trusted base that anchors corporate governance, operations and international strategy.",
     points: ["Corporate governance", "International strategy", "ONEX Properties headquarters"],
   },
   {
-    code: "AE",
+    // code: "AE",
     country: "Dubai, UAE",
+    image: "https://images.unsplash.com/photo-1512453979798-5ea266f8880c?auto=format&fit=crop&w=1200&q=85",
+    imageAlt: "Dubai skyline at dusk",
     role: "Operational Hub",
     text: "The major operational hub and global brand launch centre, driving regional growth and expansion into the wider Middle East.",
     points: ["ONEX Assets headquarters", "Seven Seas Hotel", "Global brand launch centre"],
   },
   {
-    code: "IN",
+    // code: "IN",
     country: "India",
+    image: "https://images.unsplash.com/photo-1524492412937-b28074a5d7da?auto=format&fit=crop&w=1200&q=85",
+    imageAlt: "The Taj Mahal in Agra, India",
     role: "Roots & Presence",
     text: "Where the journey began, with a continuing presence through ONEX Development and ONEX Assets.",
     points: ["Family business roots", "Education ventures", "ONEX Development"],
@@ -60,7 +66,9 @@ const css = `
 .gp-section { padding: 88px 0; }
 .gp h2 { font-size: clamp(2rem, 4vw, 3rem); line-height: 1.15; margin: 10px 0 40px; }
 .gp-hubs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
-.gp-hub { border: 1px solid #b8934a; padding: 36px 30px; }
+.gp-hub { overflow: hidden; border: 1px solid #b8934a; }
+.gp-hub-image { display: block; width: 100%; height: clamp(220px, 22vw, 280px); object-fit: cover; }
+.gp-hub-content { padding: 28px 30px 30px; }
 .gp-code { display: block; font-size: 3.6rem; font-weight: 300; line-height: 1; color: #b8934a; margin-bottom: 28px; }
 .gp-hub h3 { font-size: 1.8rem; margin: 6px 0 14px; }
 .gp-hub ul { list-style: none; margin: 24px 0 0; padding: 0; }
@@ -108,11 +116,20 @@ export default function GlobalPresencePage() {
           <div className="gp-hubs">
             {hubs.map((hub) => (
               <article className="gp-hub" key={hub.country}>
-                <span className="gp-code" aria-hidden="true">{hub.code}</span>
-                <p className="gp-eyebrow">{hub.role}</p>
-                <h3>{hub.country}</h3>
-                <p>{hub.text}</p>
-                <ul>{hub.points.map((point) => <li key={point}>{point}</li>)}</ul>
+                <img
+                  className="gp-hub-image"
+                  src={hub.image}
+                  alt={hub.imageAlt}
+                  loading="lazy"
+                  decoding="async"
+                />
+                <div className="gp-hub-content">
+                  <span className="gp-code" aria-hidden="true">{hub.code}</span>
+                  <p className="gp-eyebrow">{hub.role}</p>
+                  <h3>{hub.country}</h3>
+                  <p>{hub.text}</p>
+                  <ul>{hub.points.map((point) => <li key={point}>{point}</li>)}</ul>
+                </div>
               </article>
             ))}
           </div>
@@ -145,7 +162,7 @@ export default function GlobalPresencePage() {
       <section className="gp-cta">
         <p className="gp-eyebrow">Partner with us</p>
         <h2>Build locally. <em>Scale globally.</em></h2>
-        <Link href="/#contact">Get in touch ↗</Link>
+        {/* <Link href="/#contact">Get in touch ↗</Link> */}
       </section>
     </main>
   );

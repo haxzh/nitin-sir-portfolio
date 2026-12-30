@@ -1,4 +1,4 @@
-import { getPool, mapPost } from "../../../src/lib/blog-db";
+import { getPool, mapPost } from "../../_lib/blog-db";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";

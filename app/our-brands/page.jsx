@@ -1,6 +1,6 @@
-import Footer from "../../src/components/Footer";
-import LeadershipProfile from "../../src/components/Our-Brands/page";
-import Navbar from "../../src/components/Navbar/page";
+import Footer from "../_components/Footer";
+import LeadershipProfile from "../_components/Our-Brands/page";
+import Navbar from "../_components/Navbar/page";
 
 export default function LeadershipRoute() {
   return (

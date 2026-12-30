@@ -1,5 +1,5 @@
-import Navbar from "../../src/components/Navbar/page";
-import LegacyPage from "../../src/components/lagecy/page";
+import Navbar from "../_components/Navbar/page";
+import LegacyPage from "../_components/lagecy/page";
 
 export default function LegacyRoute() {
   return (

@@ -1,5 +1,5 @@
-import { requireAdmin } from "../../../../src/lib/admin-auth";
-import { getPool, mapPost, normalizePostSections, normalizePostSlug, POST_SECTIONS } from "../../../../src/lib/blog-db";
+import { requireAdmin } from "../../../_lib/admin-auth";
+import { getPool, mapPost, normalizePostSections, normalizePostSlug, POST_SECTIONS } from "../../../_lib/blog-db";
 import { randomUUID } from "node:crypto";
 
 export const runtime = "nodejs";

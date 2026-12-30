@@ -1,4 +1,4 @@
-import { createAdminToken } from "../../../../src/lib/admin-auth";
+import { createAdminToken } from "../../../_lib/admin-auth";
 
 export async function POST(request) {
   const adminPassword = process.env.ADMIN_PASSWORD || "";

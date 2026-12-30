@@ -2,10 +2,10 @@
 
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
-import founderPortrait from "../Image/Confident Indian Professional at Desk.png";
-import businessAreas from "../../businessAreas";
+import founderPortrait from "../../_assets/Image/Confident Indian Professional at Desk.png";
+import businessAreas from "../../_lib/businessAreas";
 
-// import banner1 from "../Image/banner1.png";
+// import banner1 from "../../_assets/Image/banner1.png";
 
 const slides = [
   // {
@@ -35,12 +35,12 @@ const slides = [
     alt: "Warm contemporary interior with a view outdoors",
   },
 ];
-import award3 from "../Image/award3.png";
-import award1 from "../Image/award1.png";
-import award2 from "../Image/award2.jpeg";
-// import award3 from "../Image/award3.png";
-import award4 from "../Image/award4.png";
-import banner1 from "../Image/banner1.png"
+import award3 from "../../_assets/Image/award3.png";
+import award1 from "../../_assets/Image/award1.png";
+import award2 from "../../_assets/Image/award2.jpeg";
+// import award3 from "../../_assets/Image/award3.png";
+import award4 from "../../_assets/Image/award4.png";
+import banner1 from "../../_assets/Image/banner1.png"
 
 const awardImages = [
   award3.src,

@@ -1,7 +1,7 @@
-import Navbar from "../src/components/Navbar/page";
-import Footer from "../src/components/Footer";
-import Hero from "../src/components/Homepage/page";
-import LenisProvider from "../src/components/LenisProvider";
+import Navbar from "./_components/Navbar/page";
+import Footer from "./_components/Footer";
+import Hero from "./_components/Homepage/page";
+import LenisProvider from "./_components/LenisProvider";
 
 export default function HomePage() {
   return (

@@ -1,10 +1,10 @@
 
 // import { useEffect, useState, type CSSProperties, type ReactNode, type SyntheticEvent } from "react";
-// import sirPortrait from "../Image/nittin-portrait.jpg";
-// import assetsCard from "../Image/onex-assets-card.jpg";
-// import partnersImage from "../Image/onex-partners.jpg";
-// import foundationPoster from "../Image/onex-foundation.jpg";
-// import fatherPortrait from "../Image/fatherimage.jpg";
+// import sirPortrait from "../../_assets/Image/nittin-portrait.jpg";
+// import assetsCard from "../../_assets/Image/onex-assets-card.jpg";
+// import partnersImage from "../../_assets/Image/onex-partners.jpg";
+// import foundationPoster from "../../_assets/Image/onex-foundation.jpg";
+// import fatherPortrait from "../../_assets/Image/fatherimage.jpg";
 
 // /* ───────────────────────── Images ───────────────────────── */
 
@@ -627,11 +627,11 @@
 "use client";
 
 import { useEffect, useState, type CSSProperties, type ReactNode, type SyntheticEvent } from "react";
-import sirPortrait from "../Image/nittin-portrait.jpg";
-import assetsCard from "../Image/onex-assets-card.jpg";
-import partnersImage from "../Image/onex-partners.jpg";
-import foundationPoster from "../Image/onex-foundation.jpg";
-import fatherPortrait from "../Image/fatherimage.jpg";
+import sirPortrait from "../../_assets/Image/nittin-portrait.jpg";
+import assetsCard from "../../_assets/Image/onex-assets-card.jpg";
+import partnersImage from "../../_assets/Image/onex-partners.jpg";
+import foundationPoster from "../../_assets/Image/onex-foundation.jpg";
+import fatherPortrait from "../../_assets/Image/fatherimage.jpg";
 
 /* ───────────────────────── Images ───────────────────────── */
 
@@ -1198,7 +1198,7 @@ export default function Page() {
         <div className="wrap reveal">
           <h2>Build Locally. <em>Scale Globally.</em></h2>
           <p>Connect with the ONEX Empire team about partnerships and opportunities.</p>
-          <a className="btn btn-gold" href={`mailto:${CONTACT_EMAIL}`}>Get in Touch</a>
+          {/* <a className="btn btn-gold" href={`mailto:${CONTACT_EMAIL}`}>Get in Touch</a> */}
         </div>
       </section>
 

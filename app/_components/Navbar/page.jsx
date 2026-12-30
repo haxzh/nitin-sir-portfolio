@@ -327,6 +327,7 @@ const menus = [
       [
         { label: "Leadership", href: "/leadership" },
         { label: "Legacy", href: "/legacy" },
+        { label: "Foundation", href: "/foundation" },
         // { label: "Future Ready", href: "#profile" },
       ],
       // [

@@ -1,12 +1,12 @@
-import sevenSeasHotel from "./components/Image/hospility.jpg";
-import campusSeat from "./components/Image/education.jpg";
-import development from "./components/Image/development.jpg";
-import financial from "./components/Image/finance.jpg";
-import propertyManagement from "./components/Image/projectmanaagement.jpg";
-import assestmanagement from "./components/Image/assestmanagement.jpg";
-import event from "./components/Image/event.jpg";
-import consulting from "./components/Image/consulting.jpg";
-import empire from "./components/Image/empire.jpg";
+import sevenSeasHotel from "../_assets/Image/hospility.jpg";
+import campusSeat from "../_assets/Image/education.jpg";
+import development from "../_assets/Image/development.jpg";
+import financial from "../_assets/Image/finance.jpg";
+import propertyManagement from "../_assets/Image/projectmanaagement.jpg";
+import assestmanagement from "../_assets/Image/assestmanagement.jpg";
+import event from "../_assets/Image/event.jpg";
+import consulting from "../_assets/Image/consulting.jpg";
+import empire from "../_assets/Image/empire.jpg";
 
 const businessAreas = [
   {

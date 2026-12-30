@@ -1,5 +1,5 @@
-import Navbar from "../../../src/components/Navbar/page";
-import RecognitionPage from "../../../src/components/Recognition/page";
+import Navbar from "../../_components/Navbar/page";
+import RecognitionPage from "../../_components/Recognition/page";
 
 export default async function LatestNewsRoute({ params }) {
   const { slug = [] } = await params;

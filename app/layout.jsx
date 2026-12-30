@@ -1,6 +1,6 @@
 import "lenis/dist/lenis.css";
-import "../src/index.css";
-import "../src/components/Admin/admin.css";
+import "./_styles/index.css";
+import "./_components/Admin/admin.css";
 
 export const metadata = {
   title: "Dr. Nittin K.A. | Building Global Legacies",

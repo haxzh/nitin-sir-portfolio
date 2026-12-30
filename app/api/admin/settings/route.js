@@ -1,5 +1,5 @@
-import { requireAdmin } from "../../../../src/lib/admin-auth";
-import { getPool } from "../../../../src/lib/blog-db";
+import { requireAdmin } from "../../../_lib/admin-auth";
+import { getPool } from "../../../_lib/blog-db";
 
 export const runtime = "nodejs";
 

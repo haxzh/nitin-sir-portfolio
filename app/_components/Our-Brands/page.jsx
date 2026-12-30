@@ -1,13 +1,13 @@
 // app/our-brand/page.jsx
-import development from "../Image/development.jpg";
-import education from "../Image/education.jpg";
-import hospitality from "../Image/hospility.jpg";
-import finance from "../Image/finance.jpg";
-import property from "../Image/projectmanaagement.jpg";
-import asset from "../Image/assestmanagement.jpg";
-import events from "../Image/event.jpg";
-import consulting from "../Image/consulting.jpg";
-import empire from "../Image/empire.jpg";
+import development from "../../_assets/Image/development.jpg";
+import education from "../../_assets/Image/education.jpg";
+import hospitality from "../../_assets/Image/hospility.jpg";
+import finance from "../../_assets/Image/finance.jpg";
+import property from "../../_assets/Image/projectmanaagement.jpg";
+import asset from "../../_assets/Image/assestmanagement.jpg";
+import events from "../../_assets/Image/event.jpg";
+import consulting from "../../_assets/Image/consulting.jpg";
+import empire from "../../_assets/Image/empire.jpg";
 
 export const metadata = {
   title: "Our Brands | Dr. Nittin K.A.",
