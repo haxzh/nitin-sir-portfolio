@@ -1,4 +1,5 @@
 import mysql from "mysql2/promise";
+import { defaultHomepageContent } from "./homepage-content";
 
 export const POST_SECTIONS = ["Blog", "Article", "News", "Gallery", "Reward"];
 
@@ -30,38 +31,27 @@ export const demoSettings = {
 let pool;
 let initialization;
 
-async function ensureDatabaseExists(config, database) {
-  try {
-    const connection = await mysql.createConnection({ ...config, database });
-    await connection.end();
-    return;
-  } catch (error) {
-    if (error.code !== "ER_BAD_DB_ERROR") throw error;
-  }
-
-  const bootstrap = await mysql.createConnection(config);
-  try {
-    await bootstrap.query(
-      `CREATE DATABASE IF NOT EXISTS \`${database}\` CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci`,
-    );
-  } finally {
-    await bootstrap.end();
-  }
-}
-
 async function initializeDatabase() {
-  const database = process.env.DB_NAME || "nitin_sir_portfolio";
+  const requiredVariables = ["DB_HOST", "DB_NAME", "DB_USER", "DB_PASSWORD"];
+  const missingVariables = requiredVariables.filter((name) => !process.env[name]);
+  if (missingVariables.length) {
+    throw new Error(`Missing required database environment variables: ${missingVariables.join(", ")}`);
+  }
+
+  const database = process.env.DB_NAME;
   if (!/^[A-Za-z0-9_]+$/.test(database)) {
     throw new Error("DB_NAME may contain only letters, numbers, and underscores.");
   }
   const config = {
-    host: process.env.DB_HOST || "127.0.0.1",
+    host: process.env.DB_HOST,
     port: Number(process.env.DB_PORT || 3306),
-    user: process.env.DB_USER || "root",
-    password: process.env.DB_PASSWORD || "",
+    user: process.env.DB_USER,
+    password: process.env.DB_PASSWORD,
     multipleStatements: false,
   };
-  await ensureDatabaseExists(config, database);
+
+  const connection = await mysql.createConnection({ ...config, database });
+  await connection.end();
 
   pool = mysql.createPool({ ...config, database, waitForConnections: true, connectionLimit: 10 });
   await pool.execute(`
@@ -89,6 +79,13 @@ async function initializeDatabase() {
   `);
   await pool.execute(`
     CREATE TABLE IF NOT EXISTS blog_settings (
+      id TINYINT PRIMARY KEY,
+      settings_json JSON NOT NULL,
+      updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
+    ) ENGINE=InnoDB
+  `);
+  await pool.execute(`
+    CREATE TABLE IF NOT EXISTS homepage_settings (
       id TINYINT PRIMARY KEY,
       settings_json JSON NOT NULL,
       updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
@@ -147,6 +144,13 @@ async function initializeDatabase() {
   if (Number(settingsRows[0].count) === 0) {
     await pool.execute("INSERT INTO blog_settings (id, settings_json) VALUES (1, ?)", [JSON.stringify(demoSettings)]);
   }
+  const [homepageRows] = await pool.execute("SELECT COUNT(*) AS count FROM homepage_settings");
+  if (Number(homepageRows[0].count) === 0) {
+    await pool.execute(
+      "INSERT INTO homepage_settings (id, settings_json) VALUES (1, ?)",
+      [JSON.stringify(defaultHomepageContent)],
+    );
+  }
   return pool;
 }
 
@@ -158,6 +162,41 @@ export function getPool() {
     });
   }
   return initialization;
+}
+
+export async function getHomepageContent() {
+  const pool = await getPool();
+  const [rows] = await pool.execute("SELECT settings_json FROM homepage_settings WHERE id = 1");
+  if (!rows.length) return defaultHomepageContent;
+  const storedContent = typeof rows[0].settings_json === "string"
+    ? JSON.parse(rows[0].settings_json)
+    : rows[0].settings_json;
+  if (!storedContent || typeof storedContent !== "object" || Array.isArray(storedContent)) {
+    throw new Error("Stored homepage settings must be a JSON object.");
+  }
+  const storedChairman = storedContent.chairman;
+  if (
+    storedChairman !== undefined
+    && (!storedChairman || typeof storedChairman !== "object" || Array.isArray(storedChairman))
+  ) {
+    throw new Error("Stored chairman portrait settings must be a JSON object.");
+  }
+  return {
+    ...defaultHomepageContent,
+    ...storedContent,
+    chairman: {
+      ...defaultHomepageContent.chairman,
+      ...(storedChairman || {}),
+    },
+  };
+}
+
+export async function saveHomepageContent(content) {
+  const pool = await getPool();
+  await pool.execute(
+    "INSERT INTO homepage_settings (id, settings_json) VALUES (1, ?) ON DUPLICATE KEY UPDATE settings_json = VALUES(settings_json)",
+    [JSON.stringify(content)],
+  );
 }
 
 export function mapPost(row) {

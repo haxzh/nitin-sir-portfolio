@@ -70,6 +70,11 @@ export default function AdminPage() {
   const [activeTab, setActiveTab] = useState("posts");
   const [posts, setPosts] = useState([]);
   const [settings, setSettings] = useState(DEFAULT_SETTINGS);
+  const [homepageContent, setHomepageContent] = useState(null);
+  const [homepageError, setHomepageError] = useState("");
+  const [homepageNotice, setHomepageNotice] = useState("");
+  const [homepageSaving, setHomepageSaving] = useState(false);
+  const [linkedinPostLink, setLinkedinPostLink] = useState("");
   const [draft, setDraft] = useState(EMPTY_POST);
   const [editingId, setEditingId] = useState(null);
   const [saved, setSaved] = useState(false);
@@ -95,6 +100,23 @@ export default function AdminPage() {
     }).catch(() => {});
   }, [authenticated, adminToken]);
 
+  useEffect(() => {
+    if (!authenticated) return undefined;
+    let active = true;
+    fetch("/api/admin/homepage", { headers: { "x-admin-token": adminToken } })
+      .then(async (response) => {
+        const result = await response.json();
+        if (!response.ok) throw new Error(result.error || "Could not load homepage settings.");
+        if (active) setHomepageContent(result);
+      })
+      .catch((error) => {
+        if (active) setHomepageError(error.message || "Could not load homepage settings.");
+      });
+    return () => {
+      active = false;
+    };
+  }, [authenticated, adminToken]);
+
   const submitLogin = async (event) => {
     event.preventDefault();
     try {
@@ -115,6 +137,14 @@ export default function AdminPage() {
     } catch {
       setLoginError("Could not connect to the admin API.");
     }
+  };
+
+  const logout = () => {
+    sessionStorage.removeItem("onex-admin-token");
+    setAdminToken("");
+    setAuthenticated(false);
+    setPassword("");
+    setLoginError("");
   };
 
   if (!authenticated) {
@@ -153,6 +183,83 @@ export default function AdminPage() {
     }).catch(() => {});
     setSaved(true);
     window.setTimeout(() => setSaved(false), 1800);
+  };
+
+  const saveHomepageContent = async (content = homepageContent, notice = "Homepage changes saved.") => {
+    if (!content) return false;
+    setHomepageSaving(true);
+    setHomepageError("");
+    setHomepageNotice("");
+    try {
+      const response = await fetch("/api/admin/homepage", {
+        method: "PUT",
+        headers: { "Content-Type": "application/json", "x-admin-token": adminToken },
+        body: JSON.stringify(content),
+      });
+      const result = await response.json();
+      if (!response.ok) throw new Error(result.error || "Could not save homepage changes.");
+      setHomepageContent(result);
+      setHomepageNotice(notice);
+      return true;
+    } catch (error) {
+      setHomepageError(error.message || "Could not connect to the homepage API.");
+      return false;
+    } finally {
+      setHomepageSaving(false);
+    }
+  };
+
+  const addLinkedInPost = async (event) => {
+    event.preventDefault();
+    setHomepageError("");
+    let url;
+    try {
+      url = new URL(linkedinPostLink.trim());
+    } catch {
+      setHomepageError("Paste the full LinkedIn post URL.");
+      return;
+    }
+    if (
+      url.protocol !== "https:"
+      || !(url.hostname === "linkedin.com" || url.hostname.endsWith(".linkedin.com"))
+    ) {
+      setHomepageError("Use a public linkedin.com post URL. Short lnkd.in links are not supported.");
+      return;
+    }
+    let path;
+    try {
+      path = decodeURIComponent(url.pathname);
+    } catch {
+      setHomepageError("That LinkedIn URL is not valid.");
+      return;
+    }
+    const activityId = path.match(/(?:activity-|urn:li:activity:)(\d{10,30})/i)?.[1];
+    if (!activityId) {
+      setHomepageError("That URL does not contain a LinkedIn post. Copy the link from an individual post.");
+      return;
+    }
+    if (homepageContent.linkedinPosts.some((post) => post.activityId === activityId)) {
+      setHomepageError("That LinkedIn post is already on the homepage.");
+      return;
+    }
+    const date = new Intl.DateTimeFormat("en", { dateStyle: "medium" }).format(new Date());
+    const nextContent = {
+      ...homepageContent,
+      linkedinPosts: [
+        { activityId, title: `LinkedIn post · ${date}` },
+        ...homepageContent.linkedinPosts,
+      ],
+    };
+    const added = await saveHomepageContent(nextContent, "LinkedIn post added and published.");
+    if (added) setLinkedinPostLink("");
+  };
+
+  const removeLinkedInPost = async (activityId) => {
+    const nextContent = {
+      ...homepageContent,
+      linkedinPosts: homepageContent.linkedinPosts.filter((post) => post.activityId !== activityId),
+    };
+    await saveHomepageContent(nextContent, "LinkedIn post removed from the homepage.");
   };
 
   const submitPost = async (event) => {
@@ -325,6 +432,7 @@ export default function AdminPage() {
         </a>
         <nav aria-label="Admin sections">
           <button type="button" className={activeTab === "posts" ? "is-active" : ""} onClick={() => setActiveTab("posts")}>Latest News posts</button>
+          <button type="button" className={activeTab === "homepage" ? "is-active" : ""} onClick={() => setActiveTab("homepage")}>Homepage</button>
           <button type="button" className={activeTab === "sections" ? "is-active" : ""} onClick={() => setActiveTab("sections")}>Page sections</button>
           <button type="button" className={activeTab === "appearance" ? "is-active" : ""} onClick={() => setActiveTab("appearance")}>Appearance</button>
         </nav>
@@ -338,8 +446,18 @@ export default function AdminPage() {
             <h1>Content administration</h1>
           </div>
           <div className="admin-actions">
+            <button type="button" className="admin-secondary" onClick={logout}>Log out</button>
             {/* <button type="button" className="admin-secondary" onClick={resetDemo}>Reset demo</button> */}
-            <button type="button" className="admin-primary" onClick={saveAll}>{saved ? "Saved" : "Save changes"}</button>
+            <button
+              type="button"
+              className="admin-primary"
+              onClick={activeTab === "homepage" ? () => saveHomepageContent() : saveAll}
+              disabled={activeTab === "homepage" && (!homepageContent || homepageSaving)}
+            >
+              {activeTab === "homepage"
+                ? homepageSaving ? "Saving..." : "Save changes"
+                : saved ? "Saved" : "Save changes"}
+            </button>
           </div>
         </header>
 
@@ -527,6 +645,318 @@ export default function AdminPage() {
             )}
           </div>
           </>
+        )}
+
+        {activeTab === "homepage" && (
+          <div className="admin-homepage-stack">
+            {homepageError && <p className="admin-form-error" role="alert">{homepageError}</p>}
+            {homepageNotice && <p className="admin-success-message" role="status">{homepageNotice}</p>}
+            {!homepageContent && !homepageError && <p className="admin-panel admin-homepage-loading">Loading homepage settings...</p>}
+            {homepageContent && (
+              <>
+                <div className="admin-panel">
+                  <div className="admin-panel-heading">
+                    <div>
+                      <h2>Chairman portrait</h2>
+                      <p>Change the photo shown beside the chairman's message on the homepage.</p>
+                    </div>
+                  </div>
+                  <div className="admin-homepage-list">
+                    <div className="admin-cover-preview admin-homepage-chairman-preview">
+                      {homepageContent.chairman.image
+                        ? <img src={homepageContent.chairman.image} alt="" />
+                        : <span>Portrait preview</span>}
+                    </div>
+                    <div className="admin-settings-grid">
+                      <label className="admin-field admin-field-wide">
+                        <span>Portrait image URL or site path</span>
+                        <input
+                          value={homepageContent.chairman.image}
+                          placeholder="https://... or /images/chairman.jpg"
+                          onChange={(event) => setHomepageContent({
+                            ...homepageContent,
+                            chairman: { ...homepageContent.chairman, image: event.target.value },
+                          })}
+                        />
+                        <small>Upload a local image to the site's public folder with cPanel File Manager, then enter its public path.</small>
+                      </label>
+                      <label className="admin-field admin-field-wide">
+                        <span>Image description (accessibility)</span>
+                        <input
+                          value={homepageContent.chairman.alt}
+                          onChange={(event) => setHomepageContent({
+                            ...homepageContent,
+                            chairman: { ...homepageContent.chairman, alt: event.target.value },
+                          })}
+                        />
+                      </label>
+                    </div>
+                  </div>
+                </div>
+
+                <div className="admin-panel">
+                  <div className="admin-panel-heading">
+                    <div>
+                      <h2>Homepage banner</h2>
+                      <p>Edit the existing hero slides without changing their design.</p>
+                    </div>
+                  </div>
+                  <div className="admin-homepage-list">
+                    {homepageContent.slides.map((slide, index) => (
+                      <section className="admin-homepage-item" key={`slide-${index}`}>
+                        <div className="admin-homepage-item-heading">
+                          <strong>Banner {index + 1}</strong>
+                          <button
+                            type="button"
+                            className="admin-delete"
+                            onClick={() => setHomepageContent({
+                              ...homepageContent,
+                              slides: homepageContent.slides.filter((_, slideIndex) => slideIndex !== index),
+                            })}
+                            disabled={homepageContent.slides.length <= 1}
+                          >
+                            Remove
+                          </button>
+                        </div>
+                        <div className="admin-settings-grid">
+                          {[
+                            ["eyebrow", "Banner label"],
+                            ["title", "Title"],
+                            ["titleAccent", "Highlighted title"],
+                          ].map(([key, label]) => (
+                            <label className="admin-field" key={key}>
+                              <span>{label}</span>
+                              <input
+                                value={slide[key]}
+                                onChange={(event) => setHomepageContent({
+                                  ...homepageContent,
+                                  slides: homepageContent.slides.map((item, slideIndex) => (
+                                    slideIndex === index ? { ...item, [key]: event.target.value } : item
+                                  )),
+                                })}
+                              />
+                            </label>
+                          ))}
+                          <label className="admin-field admin-field-wide">
+                            <span>Description</span>
+                            <textarea
+                              rows="3"
+                              value={slide.description}
+                              onChange={(event) => setHomepageContent({
+                                ...homepageContent,
+                                slides: homepageContent.slides.map((item, slideIndex) => (
+                                  slideIndex === index ? { ...item, description: event.target.value } : item
+                                )),
+                              })}
+                            />
+                          </label>
+                          <label className="admin-field admin-field-wide">
+                            <span>Banner image URL or site path</span>
+                            <input
+                              value={slide.image}
+                              placeholder="https://... or /images/banner.jpg"
+                              onChange={(event) => setHomepageContent({
+                                ...homepageContent,
+                                slides: homepageContent.slides.map((item, slideIndex) => (
+                                  slideIndex === index ? { ...item, image: event.target.value } : item
+                                )),
+                              })}
+                            />
+                            <small>For a local image, upload it to the site with cPanel File Manager and enter its public path.</small>
+                          </label>
+                          <label className="admin-field admin-field-wide">
+                            <span>Image description (accessibility)</span>
+                            <input
+                              value={slide.alt}
+                              onChange={(event) => setHomepageContent({
+                                ...homepageContent,
+                                slides: homepageContent.slides.map((item, slideIndex) => (
+                                  slideIndex === index ? { ...item, alt: event.target.value } : item
+                                )),
+                              })}
+                            />
+                          </label>
+                        </div>
+                      </section>
+                    ))}
+                    <button
+                      type="button"
+                      className="admin-secondary"
+                      onClick={() => setHomepageContent({
+                        ...homepageContent,
+                        slides: [...homepageContent.slides, {
+                          eyebrow: "NEW BANNER",
+                          title: "Banner title",
+                          titleAccent: "Highlighted title.",
+                          description: "Add a short description.",
+                          image: "",
+                          alt: "",
+                        }],
+                      })}
+                      disabled={homepageContent.slides.length >= 8}
+                    >
+                      Add banner
+                    </button>
+                  </div>
+                </div>
+
+                <div className="admin-panel">
+                  <div className="admin-panel-heading">
+                    <div>
+                      <h2>LinkedIn posts</h2>
+                      <p>Paste a public LinkedIn post link. Add saves it and publishes the post on the homepage.</p>
+                    </div>
+                  </div>
+                  <form className="admin-linkedin-add" onSubmit={addLinkedInPost}>
+                    <label className="admin-field">
+                      <span>LinkedIn post URL</span>
+                      <input
+                        type="url"
+                        value={linkedinPostLink}
+                        onChange={(event) => setLinkedinPostLink(event.target.value)}
+                        placeholder="https://www.linkedin.com/posts/..."
+                        required
+                      />
+                    </label>
+                    <button
+                      type="submit"
+                      className="admin-primary"
+                      disabled={!linkedinPostLink.trim() || homepageContent.linkedinPosts.length >= 30 || homepageSaving}
+                    >
+                      Add post
+                    </button>
+                  </form>
+                  <p className="admin-homepage-help">Use an individual public post URL, not a profile link or shortened lnkd.in link.</p>
+                  <div className="admin-homepage-list">
+                    {homepageContent.linkedinPosts.map((post) => (
+                      <div className="admin-linkedin-row" key={post.activityId}>
+                        <div>
+                          <strong>{post.title}</strong>
+                          <a
+                            href={`https://www.linkedin.com/embed/feed/update/urn:li:activity:${post.activityId}`}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                          >
+                            View embedded post
+                          </a>
+                        </div>
+                        <button
+                          type="button"
+                          className="admin-delete"
+                          onClick={() => removeLinkedInPost(post.activityId)}
+                        >
+                          Remove
+                        </button>
+                      </div>
+                    ))}
+                    {homepageContent.linkedinPosts.length === 0 && (
+                      <p className="admin-empty-posts">No LinkedIn posts added yet.</p>
+                    )}
+                  </div>
+                </div>
+
+                <div className="admin-panel">
+                  <div className="admin-panel-heading">
+                    <div>
+                      <h2>Awards &amp; recognition</h2>
+                      <p>Update the text, images, and captions in the existing awards carousel.</p>
+                    </div>
+                  </div>
+                  <div className="admin-settings-grid">
+                    <label className="admin-field">
+                      <span>Section label</span>
+                      <input
+                        value={homepageContent.awardsSection.eyebrow}
+                        onChange={(event) => setHomepageContent({
+                          ...homepageContent,
+                          awardsSection: { ...homepageContent.awardsSection, eyebrow: event.target.value },
+                        })}
+                      />
+                    </label>
+                    <label className="admin-field admin-field-wide">
+                      <span>Section heading</span>
+                      <input
+                        value={homepageContent.awardsSection.heading}
+                        onChange={(event) => setHomepageContent({
+                          ...homepageContent,
+                          awardsSection: { ...homepageContent.awardsSection, heading: event.target.value },
+                        })}
+                      />
+                    </label>
+                    <label className="admin-field admin-field-wide">
+                      <span>Section description</span>
+                      <textarea
+                        rows="3"
+                        value={homepageContent.awardsSection.description}
+                        onChange={(event) => setHomepageContent({
+                          ...homepageContent,
+                          awardsSection: { ...homepageContent.awardsSection, description: event.target.value },
+                        })}
+                      />
+                    </label>
+                  </div>
+                  <div className="admin-homepage-list">
+                    {homepageContent.awards.map((award, index) => (
+                      <section className="admin-homepage-item" key={`award-${index}`}>
+                        <div className="admin-homepage-item-heading">
+                          <strong>Award {index + 1}</strong>
+                          <button
+                            type="button"
+                            className="admin-delete"
+                            onClick={() => setHomepageContent({
+                              ...homepageContent,
+                              awards: homepageContent.awards.filter((_, awardIndex) => awardIndex !== index),
+                            })}
+                          >
+                            Remove
+                          </button>
+                        </div>
+                        <div className="admin-settings-grid">
+                          <label className="admin-field">
+                            <span>Card caption</span>
+                            <input
+                              value={award.title}
+                              onChange={(event) => setHomepageContent({
+                                ...homepageContent,
+                                awards: homepageContent.awards.map((item, awardIndex) => (
+                                  awardIndex === index ? { ...item, title: event.target.value } : item
+                                )),
+                              })}
+                            />
+                          </label>
+                          <label className="admin-field admin-field-wide">
+                            <span>Award image URL or site path</span>
+                            <input
+                              value={award.image}
+                              placeholder="https://... or /images/award.jpg"
+                              onChange={(event) => setHomepageContent({
+                                ...homepageContent,
+                                awards: homepageContent.awards.map((item, awardIndex) => (
+                                  awardIndex === index ? { ...item, image: event.target.value } : item
+                                )),
+                              })}
+                            />
+                            <small>For a local image, upload it to the site with cPanel File Manager and enter its public path.</small>
+                          </label>
+                        </div>
+                      </section>
+                    ))}
+                    <button
+                      type="button"
+                      className="admin-secondary"
+                      onClick={() => setHomepageContent({
+                        ...homepageContent,
+                        awards: [...homepageContent.awards, { title: `AWARD NAME 0${homepageContent.awards.length + 1}`, image: "" }],
+                      })}
+                      disabled={homepageContent.awards.length >= 30}
+                    >
+                      Add award
+                    </button>
+                  </div>
+                </div>
+              </>
+            )}
+          </div>
         )}
 
         {activeTab === "sections" && (

@@ -1,63 +1,10 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import Image from "next/image";
-import founderPortrait from "../../_assets/Image/Confident Indian Professional at Desk.png";
 import businessAreas from "../../_lib/businessAreas";
+import { defaultHomepageContent } from "../../_lib/homepage-content";
 
 // import banner1 from "../../_assets/Image/banner1.png";
-
-const slides = [
-  // {
-  //   eyebrow: "ONEX GROUP · GLOBAL ENTERPRISE",
-  //   title: "Purpose Led.",
-  //   titleAccent: "Performance Driven.",
-  //   description: "A global business ecosystem focused on excellence, innovation and creating lasting value.",
-  //   // image:"https://images.unsplash.com/photo-1505236858219-8359eb29e329?auto=format&fit=crop&w=1100&q=85",
-  //   image: "https://images.unsplash.com/photo-1505373877841-8d25f7d46678?auto=format&fit=crop&w=1100&q=85",
-  //   alt: "Modern city towers rising against the sky",
-  // },
-
-  {
-    eyebrow: "DESIGNING WHAT COMES NEXT",
-    title: "Shaping spaces.",
-    titleAccent: "Creating value.",
-    description: "A long-term view of development, opportunity and the communities we shape together.",
-    image: "https://images.unsplash.com/photo-1487958449943-2429e8be8625?auto=format&fit=crop&w=2400&q=90",
-    alt: "Contemporary architecture framed by greenery",
-  },
-  {
-    eyebrow: "GROWTH WITH PURPOSE",
-    title: "Creating opportunity",
-    titleAccent: "Across generations.",
-    description: "Building stronger connections between business, learning and a more inclusive future.",
-    image: "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=2400&q=90",
-    alt: "Warm contemporary interior with a view outdoors",
-  },
-];
-import award3 from "../../_assets/Image/award3.png";
-import award1 from "../../_assets/Image/award1.png";
-import award2 from "../../_assets/Image/award2.jpeg";
-// import award3 from "../../_assets/Image/award3.png";
-import award4 from "../../_assets/Image/award4.png";
-import banner1 from "../../_assets/Image/banner1.png";
-// import banner1 from "../../_assets/Image/banner1.png"
-
-const awardImages = [
-  award3.src,
-  award1.src,
-  award4.src,
-  award2.src,
-  banner1.src
-
-  
-  // "https://images.unsplash.com/photo-1505373877841-8d25f7d46678?auto=format&fit=crop&w=1100&q=85",
-  // "https://images.unsplash.com/photo-1492684223066-81342ee5ff30?auto=format&fit=crop&w=1100&q=85",
-  // "https://images.unsplash.com/photo-1511795409834-ef04bbd61622?auto=format&fit=crop&w=1100&q=85",
-  // "https://images.unsplash.com/photo-1511578314322-379afb476865?auto=format&fit=crop&w=1100&q=85",
-  // "https://images.unsplash.com/photo-1505236858219-8359eb29e329?auto=format&fit=crop&w=1100&q=85",
-  // "https://images.unsplash.com/photo-1464366400600-7168b8af9bc3?auto=format&fit=crop&w=1100&q=85",
-];
 
 const newsStories = [
   {
@@ -74,29 +21,6 @@ const newsStories = [
     category: "GLOBAL BUSINESS",
     title: "Creating opportunity through connection",
     image: "https://images.unsplash.com/photo-1492684223066-81342ee5ff30?auto=format&fit=crop&w=1200&q=85",
-  },
-];
-
-const linkedinPosts = [
-  {
-    activityId: "7521827953622609921",
-    title: "Dr. Nittin K.A. LinkedIn post about consistency and leadership",
-  },
-  {
-    activityId: "7521188535580725248",
-    title: "Dr. Nittin K.A. LinkedIn post about networking in Dubai",
-  },
-  {
-    activityId: "7519375467330678784",
-    title: "Dr. Nittin K.A. LinkedIn post about Dubai founders and taxation",
-  },
-  {
-    activityId: "7518289865415925760",
-    title: "Dr. Nittin K.A. LinkedIn post about the Dubai 2040 urban plan",
-  },
-  {
-    activityId: "7516846709021470721",
-    title: "Dr. Nittin K.A. LinkedIn post about business growth in Dubai",
   },
 ];
 
@@ -121,21 +45,41 @@ const latestNewsStories = [
 
 export default function Hero() {
   const [activeSlide, setActiveSlide] = useState(0);
+  const [homepageContent, setHomepageContent] = useState(defaultHomepageContent);
   const businessGridRef = useRef(null);
   const awardsSectionRef = useRef(null);
   const awardsTrackRef = useRef(null);
   const futureReadyGridRef = useRef(null);
   const latestNewsGridRef = useRef(null);
+  const slides = homepageContent.slides;
+  const displayedSlideIndex = slides.length ? Math.min(activeSlide, slides.length - 1) : 0;
+  const displayedSlide = slides[displayedSlideIndex] || defaultHomepageContent.slides[0];
 
   useEffect(() => {
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return undefined;
+    let active = true;
+    fetch("/api/homepage")
+      .then(async (response) => {
+        if (!response.ok) throw new Error("Could not load homepage content.");
+        const content = await response.json();
+        if (active) setHomepageContent(content);
+      })
+      .catch((error) => {
+        console.error("Could not load homepage content:", error);
+      });
+    return () => {
+      active = false;
+    };
+  }, []);
+
+  useEffect(() => {
+    if (slides.length < 2 || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return undefined;
 
     const timer = window.setInterval(() => {
       setActiveSlide((current) => (current + 1) % slides.length);
     }, 6500);
 
     return () => window.clearInterval(timer);
-  }, []);
+  }, [slides.length]);
 
   useEffect(() => {
     const grids = [
@@ -166,7 +110,7 @@ export default function Hero() {
 
     cards.forEach((card) => observer.observe(card));
     return () => observer.disconnect();
-  }, []);
+  }, [homepageContent.awards.length]);
 
   useEffect(() => {
     const section = awardsSectionRef.current;
@@ -219,7 +163,7 @@ export default function Hero() {
   }, []);
 
   const showSlide = (index) => {
-    setActiveSlide((index + slides.length) % slides.length);
+    if (slides.length) setActiveSlide((index + slides.length) % slides.length);
   };
 
   return (
@@ -229,19 +173,19 @@ export default function Hero() {
           {slides.map((slide, index) => (
             <div
               className={`hero-slide${index === activeSlide ? " is-active" : ""}`}
-              key={slide.title}
-              aria-hidden={index !== activeSlide}
+              key={`${slide.eyebrow}-${index}`}
+              aria-hidden={index !== displayedSlideIndex}
             >
-              <img src={slide.image} alt="" fetchPriority={index === 0 ? "high" : "auto"} />
+              <img src={slide.image} alt={slide.alt} fetchPriority={index === 0 ? "high" : "auto"} />
             </div>
           ))}
         </div>
         <div className="hero-shade" />
 
-        <div className="hero-content" key={slides[activeSlide].title}>
-          <span className="hero-kicker">{slides[activeSlide].eyebrow}</span>
-          <h1>{slides[activeSlide].title}<br /><em>{slides[activeSlide].titleAccent}</em></h1>
-          <p>{slides[activeSlide].description}</p>
+        <div className="hero-content" key={displayedSlide.title}>
+          <span className="hero-kicker">{displayedSlide.eyebrow}</span>
+          <h1>{displayedSlide.title}<br /><em>{displayedSlide.titleAccent}</em></h1>
+          <p>{displayedSlide.description}</p>
           <a className="hero-cta" href="#ventures">
             Discover more <span aria-hidden="true">↗</span>
           </a>
@@ -252,16 +196,16 @@ export default function Hero() {
             {slides.map((slide, index) => (
               <button
                 type="button"
-                key={slide.title}
-                className={`hero-dot${index === activeSlide ? " is-active" : ""}`}
+                key={`${slide.eyebrow}-${index}`}
+                className={`hero-dot${index === displayedSlideIndex ? " is-active" : ""}`}
                 aria-label={`Show slide ${index + 1}: ${slide.eyebrow}`}
-                aria-current={index === activeSlide ? "true" : undefined}
+                aria-current={index === displayedSlideIndex ? "true" : undefined}
                 onClick={() => showSlide(index)}
               />
             ))}
           </div>
           <span className="hero-counter" aria-hidden="true">
-            0{activeSlide + 1} <i /> 0{slides.length}
+            0{displayedSlideIndex + 1} <i /> 0{slides.length}
           </span>
           <div className="hero-arrows">
             <button type="button" aria-label="Previous slide" onClick={() => showSlide(activeSlide - 1)}>
@@ -321,10 +265,11 @@ export default function Hero() {
           </div>
         </div>
         <div className="chairman-photo">
-          <Image
-            src={founderPortrait}
-            alt="Dr. Nittin K.A. seated at his desk"
-            sizes="(max-width: 860px) 100vw, 40vw"
+          <img
+            src={homepageContent.chairman.image}
+            alt={homepageContent.chairman.alt}
+            loading="lazy"
+            decoding="async"
           />
           <div className="chairman-nameplate">
             <strong>Dr. Nittin K.A.</strong>
@@ -364,19 +309,19 @@ export default function Hero() {
           <div className="awards-viewport">
             <div className="awards-track" ref={awardsTrackRef}>
               <div className="awards-heading">
-                <span className="awards-kicker">Recognition</span>
-                <h2 id="awards-heading">AWARDS &amp; RECOGNITION</h2>
-                <p>A few moments of recognition from the journey. Award images and details can be updated later.</p>
+                <span className="awards-kicker">{homepageContent.awardsSection.eyebrow}</span>
+                <h2 id="awards-heading">{homepageContent.awardsSection.heading}</h2>
+                <p>{homepageContent.awardsSection.description}</p>
                 <span className="awards-scroll-hint">Scroll to explore <i aria-hidden="true">↓</i></span>
               </div>
-              {awardImages.map((image, index) => (
+              {homepageContent.awards.map((award, index) => (
                 <article
                   className="award-card scroll-reveal-card"
-                  key={image}
+                  key={`${award.image}-${index}`}
                   style={{ transitionDelay: `${index * 90}ms` }}
                 >
-                  <img src={image} alt="" loading="lazy" draggable="false" />
-                  <span>AWARD NAME 0{index + 1}</span>
+                  <img src={award.image} alt={award.title} loading="lazy" draggable="false" />
+                  <span>{award.title}</span>
                 </article>
               ))}
             </div>
@@ -420,7 +365,7 @@ export default function Hero() {
           </div>
           <div className="latest-news-feed-grid" ref={latestNewsGridRef}>
             <div className="news-social-feed" aria-label="LinkedIn posts from Dr. Nittin K.A.">
-              {linkedinPosts.map((post) => (
+              {homepageContent.linkedinPosts.map((post) => (
                 <iframe
                   className="news-linkedin-post"
                   src={`https://www.linkedin.com/embed/feed/update/urn:li:activity:${post.activityId}`}

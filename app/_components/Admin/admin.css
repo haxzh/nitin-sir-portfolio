@@ -355,6 +355,119 @@ body {
   color: #a33324;
 }
 
+.admin-homepage-stack {
+  display: grid;
+  gap: 16px;
+}
+
+.admin-homepage-loading {
+  padding: 24px;
+}
+
+.admin-success-message {
+  margin: 0;
+  padding: 12px 16px;
+  border: 1px solid #c8d9c2;
+  background: #f1f7ee;
+  color: #315d2d;
+  font-size: 13px;
+}
+
+.admin-homepage-list {
+  display: grid;
+  gap: 16px;
+  padding: 24px;
+}
+
+.admin-homepage-item {
+  display: grid;
+  gap: 16px;
+  border: 1px solid #e8e5dd;
+  background: #fff;
+}
+
+.admin-homepage-item-heading {
+  min-height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 16px;
+  border-bottom: 1px solid #e8e5dd;
+  font-size: 14px;
+}
+
+.admin-homepage-item .admin-settings-grid {
+  padding-top: 0;
+}
+
+.admin-homepage-item .admin-field small {
+  color: #77736b;
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+.admin-linkedin-add {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: end;
+  gap: 12px;
+  padding: 24px 24px 0;
+}
+
+.admin-linkedin-add .admin-primary {
+  min-height: 44px;
+}
+
+.admin-homepage-help {
+  margin: 10px 24px 0;
+  color: #77736b;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.admin-linkedin-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 14px 16px;
+  border: 1px solid #e8e5dd;
+}
+
+.admin-linkedin-row > div {
+  display: grid;
+  gap: 6px;
+  min-width: 0;
+}
+
+.admin-linkedin-row strong {
+  overflow-wrap: anywhere;
+  font-size: 13px;
+}
+
+.admin-linkedin-row a {
+  color: #967127;
+  font-size: 12px;
+}
+
+.admin-linkedin-row .admin-delete,
+.admin-homepage-item-heading .admin-delete {
+  min-height: 34px;
+  padding: 0 10px;
+  border: 1px solid #a98232;
+  background: #fff;
+  color: #967127;
+  cursor: pointer;
+  flex: 0 0 auto;
+}
+
+.admin-linkedin-row .admin-delete:disabled,
+.admin-homepage-item-heading .admin-delete:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
 .admin-post-row {
   min-height: 92px;
   display: grid;
@@ -655,6 +768,12 @@ body {
   object-fit: cover;
 }
 
+.admin-cover-preview.admin-homepage-chairman-preview {
+  width: min(220px, 100%);
+  height: 280px;
+  justify-self: start;
+}
+
 .admin-toggles label {
   display: flex;
   align-items: center;
@@ -697,6 +816,10 @@ body {
     grid-template-columns: 1fr 1fr;
   }
 
+  .admin-homepage-item .admin-settings-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
   .admin-editor-layout {
     grid-template-columns: minmax(0, 1fr);
   }
@@ -725,6 +848,14 @@ body {
 
   .admin-post-form,
   .admin-settings-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .admin-linkedin-add {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .admin-homepage-item .admin-settings-grid {
     grid-template-columns: minmax(0, 1fr);
   }
 

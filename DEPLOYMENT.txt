@@ -1,0 +1,53 @@
+GoDaddy Deluxe cPanel deployment
+
+This archive is a prebuilt Next.js standalone application. It runs on Node.js
+and uses its Node API routes and MySQL database; it is not a PHP-only or
+static-site package.
+
+Requirements
+- GoDaddy Linux Web Hosting with cPanel and "Setup Node.js App" available.
+- Node.js 20.9 or newer. Choose Node.js 22 if it is available in cPanel.
+- A cPanel MySQL database and user. Grant the user privileges to create/alter
+  tables and read/write data. The app initializes its own tables on first use.
+
+If "Setup Node.js App" is missing in cPanel, confirm with GoDaddy that Node.js
+applications are enabled for this specific hosting account before uploading.
+Do not deploy this Next.js app as static files or run "next dev" on the server.
+
+Deploy
+1. In cPanel, create a MySQL database and database user. Assign the user to
+   the database with the required privileges.
+2. Open cPanel and search for "Setup Node.js App". Create an application in
+   Production mode using Node.js 22 (or another offered version >=20.9).
+   Set the application root to a private folder such as
+   "apps/sir-portfolio", not "public_html". Select the domain/subdomain and
+   URL path for the app in the Node.js application settings.
+3. Upload this ZIP using cPanel File Manager and extract its contents directly
+   into the application root. "server.js" and "package.json" must be at the
+   root of that folder. Do not put a copy of this ZIP or a ".env" file under
+   "public_html".
+4. In the Node.js application's environment-variable settings, add:
+   ADMIN_PASSWORD=<choose-a-long-unique-password>
+   DB_HOST=<database-host-shown-by-GoDaddy>
+   DB_PORT=3306
+   DB_NAME=<full-cPanel-database-name>
+   DB_USER=<full-cPanel-database-user>
+   DB_PASSWORD=<database-user-password>
+   Keep these values in cPanel, not in the ZIP or in a public folder.
+5. Install production dependencies from the application root. In cPanel
+   Terminal, activate the Node.js environment using the command shown on the
+   Node.js application page, then run:
+   npm ci --omit=dev
+6. Set the application startup file to "server.js", save, and restart the
+   application in cPanel. The app reads cPanel's PORT environment variable;
+   do not hard-code a port.
+7. Test the homepage, /admin, and /api/homepage. Admin homepage changes and
+   blog content require a working database connection.
+8. To change the chairman portrait, open Admin > Homepage, enter an HTTPS
+   image URL or the public path of an image uploaded through cPanel File
+   Manager, then select "Save changes".
+
+The build was completed locally; production deployment does not run "next
+dev" or rebuild the app on the hosting server. cPanel must route the selected
+domain/path to the Node.js application. Do not replace that routing with a
+static-only document-root upload.
